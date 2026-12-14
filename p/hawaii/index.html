@@ -65,6 +65,24 @@ header.top.mini .topbar h1{font-size:14.5px}
 .tools button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;
  padding:7px 12px;border-radius:9px;font-size:13px;cursor:pointer}
 .tools button:active{background:rgba(255,255,255,.3)}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
 
 main{padding:16px 0 60px}
 section{margin:0 0 34px;scroll-margin-top:100px}
@@ -167,6 +185,7 @@ footer{padding:26px 14px 40px;color:var(--mut);font-size:13px;text-align:center;
 <body>
 <header class="top">
   <div class="wrap">
+    <a class="home-link" href="/">← Home</a>
     <div class="topbar">
       <h1>Hawaii Destination Encyclopedia<small>123 destinations · 6 islands + restricted archipelago · verified 13 Dec 2026</small></h1>
       <button id="clearTop" hidden>✕ Clear</button>

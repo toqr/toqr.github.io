@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>San Francisco Deep Research Guide 2026 – Pictures, What to Expect & Must-Knows</title>
+<style>
+  :root {
+    --ocean: #1a5f7a;
+    --ocean-dark: #0d3b4c;
+    --sand: #f0e6d2;
+    --palm: #2c5f2d;
+    --lava: #c44536;
+    --sky: #e8f1f5;
+    --text: #1a1a1a;
+    --muted: #444;
+    --card-bg: #ffffff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background: #faf9f7;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+  .hero {
+    position: relative;
+    background: linear-gradient(rgba(13,59,76,0.72), rgba(13,59,76,0.85)),
+                url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1600') center/cover no-repeat;
+    color: white;
+    padding: 5.5rem 1.5rem 4rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+  .hero p {
+    font-size: 1.22rem;
+    max-width: 740px;
+    margin: 0 auto 1.5rem;
+    opacity: 0.97;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    margin: 0.3rem;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+  }
+  h2 {
+    font-size: 1.95rem;
+    color: var(--ocean-dark);
+    margin: 3rem 0 1.1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 3px solid var(--sand);
+  }
+  h3 {
+    font-size: 1.4rem;
+    color: var(--palm);
+    margin: 2rem 0 0.8rem;
+  }
+  h4 { font-size: 1.15rem; margin: 1.4rem 0 0.5rem; color: var(--ocean); }
+  p, li { margin-bottom: 0.9rem; }
+  ul, ol { padding-left: 1.45rem; margin-bottom: 1.3rem; }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 1.8rem 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+  }
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .card-content { padding: 1.35rem; }
+  .card h3 { margin-top: 0; font-size: 1.25rem; }
+  .highlight {
+    background: var(--sky);
+    border-left: 5px solid var(--ocean);
+    padding: 1.25rem 1.4rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 1.8rem 0;
+  }
+  .warning {
+    background: #fff5f5;
+    border-left: 5px solid var(--lava);
+    padding: 1.25rem 1.4rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 1.8rem 0;
+  }
+  .must-know {
+    background: #fff8e6;
+    border-left: 5px solid #e6a817;
+    padding: 1.25rem 1.4rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 1.8rem 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0 2rem;
+    font-size: 0.95rem;
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  }
+  th, td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  th {
+    background: var(--ocean);
+    color: white;
+    font-weight: 600;
+  }
+  tr:nth-child(even) { background: #f9fbfd; }
+  .tag {
+    display: inline-block;
+    background: var(--sand);
+    color: #5c4a1f;
+    font-size: 0.78rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+    margin: 0 0.25rem 0.35rem 0;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .full-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 1.2rem 0;
+  }
+  .footer {
+    background: var(--ocean-dark);
+    color: #cce8f0;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    margin-top: 3.5rem;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 3.5rem 1rem 2.5rem; }
+    th, td { padding: 0.6rem 0.65rem; font-size: 0.88rem; }
+    .card img, .gallery img { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>San Francisco Deep Research Guide</h1>
+  <p>Pictures • What to Expect • What You Absolutely Need to Know • Neighborhoods • Experiences • Food</p>
+  <div>
+    <span class="badge">Updated December 2026</span>
+    <span class="badge">Visual Guide</span>
+    <span class="badge">Practical + Local Tips</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ABSOLUTE MUST KNOW -->
+  <h2>What You Absolutely Need to Know</h2>
+  <div class="must-know">
+    <strong>Read this section carefully before booking anything.</strong>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800" alt="Golden Gate Bridge">
+      <div class="card-content">
+        <h3>1. Book Alcatraz Early</h3>
+        <p>Alcatraz tickets sell out weeks (sometimes months) in advance, especially morning ferries. Book the official ferry from Pier 33 as soon as your dates are firm. This is the #1 planning rule for first-timers.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800" alt="Cable car">
+      <div class="card-content">
+        <h3>2. Layers Are Non-Negotiable</h3>
+        <p>San Francisco has microclimates. It can be 10–15°F different between the Mission and the Golden Gate. Summer is often the foggiest and coolest season near the water. Always bring a jacket or sweater, even in July.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800" alt="City street with hills">
+      <div class="card-content">
+        <h3>3. Hills Are Real</h3>
+        <p>Distances look short on a map but feel much longer. Comfortable walking shoes are essential. Group nearby neighborhoods together and use Muni, cable cars, or rideshares for bigger jumps.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1514214246283-d427a95c4d2b?w=800" alt="Street scene">
+      <div class="card-content">
+        <h3>4. You Don’t Need a Car</h3>
+        <p>Inside the city, a car is usually more hassle than help (parking is expensive and scarce). Use Muni (buses + Metro), cable cars, BART (for airport/East Bay), and rideshares. Clipper card or contactless payment works well.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" alt="Urban view">
+      <div class="card-content">
+        <h3>5. Safety Basics</h3>
+        <p>Most tourist areas are fine with normal big-city awareness. Be extra cautious in the Tenderloin and parts of SoMa, especially at night. Keep valuables secure and stay aware of surroundings. Crime stats improved in 2025, but common sense still applies.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800" alt="Food market">
+      <div class="card-content">
+        <h3>6. It’s Expensive</h3>
+        <p>Expect higher costs for lodging and dining than most U.S. cities. Mid-range daily budgets often run $200–280+ per person. Book hotels early and look at neighborhoods slightly outside the absolute center for better value.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Also essential:</strong> September–October usually offers the warmest, clearest weather (“Indian Summer”). Summer is cooler and foggier near the ocean. Cable cars are iconic but have long lines — ride early or late. Ferry Building Farmers Market (Tue/Thu/Sat) is excellent.
+  </div>
+
+  <!-- WHAT TO EXPECT -->
+  <h2>What to Expect</h2>
+
+  <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200" alt="Golden Gate Bridge panoramic" class="full-img">
+
+  <h3>Weather & Microclimates</h3>
+  <p>San Francisco rarely gets truly hot or freezing. Average highs range from the high 50s°F in winter to around 70°F in September/October. Fog (“Karl the Fog”) is famous, especially in summer near the Golden Gate and western neighborhoods. Inland areas like the Mission stay warmer and sunnier. Always carry a layer.</p>
+
+  <h3>Pace & Character</h3>
+  <p>The city is compact (about 47 square miles) but densely packed with distinct neighborhoods. You can walk a lot, but hills and transit transfers add time. It’s progressive, food-obsessed, tech-influenced, and full of independent shops, murals, and history. Expect a mix of tourist energy at the waterfront and more local vibes inland.</p>
+
+  <h3>Costs & Crowds</h3>
+  <p>Lodging and restaurants are pricey. Peak seasons and major conventions (especially around Moscone Center) drive hotel rates up sharply. Shoulder periods (spring and fall outside major events) often feel better. Crowds concentrate at Fisherman’s Wharf, cable car turnarounds, and the Golden Gate Bridge overlooks.</p>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600" alt="Cable car on hill">
+    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600" alt="Steep city street">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" alt="City skyline">
+    <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=600" alt="Market stalls">
+  </div>
+
+  <!-- NEIGHBORHOODS -->
+  <h2>Key Neighborhoods – Visual Overview</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=700" alt="Waterfront view">
+      <div class="card-content">
+        <h3>Fisherman’s Wharf & Embarcadero</h3>
+        <p><span class="tag">First-timers</span><span class="tag">Waterfront</span><span class="tag">Alcatraz</span></p>
+        <p>Pier 39 sea lions, historic ships, Alcatraz ferries, sourdough bread bowls, and bay views. Touristy but essential for many first visits. Flat and easy to walk.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=700" alt="Cable car and hills">
+      <div class="card-content">
+        <h3>Union Square / Nob Hill / Chinatown / North Beach</h3>
+        <p><span class="tag">Central</span><span class="tag">Walkable</span><span class="tag">Classic SF</span></p>
+        <p>Shopping, cable cars, theaters, the largest Chinatown in North America, Italian North Beach (City Lights Bookstore, cafes), and steep streets with views. Great first-timer base.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700" alt="Colorful street">
+      <div class="card-content">
+        <h3>Mission District</h3>
+        <p><span class="tag">Food</span><span class="tag">Murals</span><span class="tag">Local energy</span></p>
+        <p>Best burritos, vibrant street art (Balmy Alley, Clarion Alley), Dolores Park, nightlife, and a strong Latino cultural heart. Warmer and sunnier than the coast.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700" alt="Park and city">
+      <div class="card-content">
+        <h3>Golden Gate Park, Haight-Ashbury & Presidio</h3>
+        <p><span class="tag">Parks</span><span class="tag">Nature</span><span class="tag">History</span></p>
+        <p>Huge urban park (museums, gardens, bison), 1960s counterculture Haight, and the Presidio national park area with Crissy Field and Golden Gate Bridge access.</p>
+      </div>
+    </div>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200" alt="San Francisco hills and cable car" class="full-img">
+
+  <!-- EXPERIENCES -->
+  <h2>What to Experience</h2>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=500" alt="Golden Gate Bridge">
+    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500" alt="City streets">
+    <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=500" alt="Food market">
+    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=500" alt="Cable car">
+    <img src="https://images.unsplash.com/photo-1514214246283-d427a95c4d2b?w=500" alt="Urban scene">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Skyline view">
+  </div>
+
+  <h3>Top Experiences</h3>
+  <ul>
+    <li><strong>Golden Gate Bridge</strong> – Walk or bike across, or view from Crissy Field, Battery Spencer, or the south side overlooks. Fog can hide it completely — check conditions.</li>
+    <li><strong>Alcatraz Island</strong> – History, audio tour, and bay views. Book far ahead.</li>
+    <li><strong>Cable cars</strong> – Iconic and fun. Ride early or late to avoid the longest lines. Powell-Hyde and Powell-Mason lines are the most scenic.</li>
+    <li><strong>Ferry Building & Farmers Market</strong> – Excellent food hall and market (especially Saturday). Great for oysters, bread, cheese, and local produce.</li>
+    <li><strong>Neighborhood wandering</strong> – Chinatown → North Beach, Mission murals + burritos, Haight-Ashbury, Alamo Square (Painted Ladies), Twin Peaks or Coit Tower for views.</li>
+    <li><strong>Parks & open space</strong> – Golden Gate Park (half or full day), Presidio Tunnel Tops, Lands End trail for coastal drama.</li>
+  </ul>
+
+  <!-- FOOD -->
+  <h2>Food – What You’ll Actually Eat</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-content">
+        <h3>Must-Try Local Foods</h3>
+        <ul>
+          <li><strong>Mission burrito</strong> – Overstuffed, foil-wrapped. Classic debate: La Taqueria vs. El Farolito and others.</li>
+          <li><strong>Sourdough bread</strong> – Especially in a clam chowder bread bowl (tourist classic, still enjoyable).</li>
+          <li><strong>Dim sum & Chinatown bakeries</strong> – Egg tarts, barbecue pork buns, dumplings.</li>
+          <li><strong>Seafood</strong> – Dungeness crab (seasonal), oysters, cioppino.</li>
+          <li>Italian in North Beach, farmers market finds, and excellent coffee everywhere.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <h3>Practical Food Tips</h3>
+        <ul>
+          <li>Food is a highlight but not cheap. Mix fancy spots with casual taquerias and bakeries.</li>
+          <li>Ferry Building is a reliable high-quality stop.</li>
+          <li>Reservations help for popular restaurants, especially on weekends.</li>
+          <li>Many excellent options exist outside the most touristy blocks.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICAL -->
+  <h2>Practical Planning Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>Key Point</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Best weather months</td>
+        <td>September–October (warmest/clearest). Spring is also pleasant. Summer is cooler + foggier near water.</td>
+      </tr>
+      <tr>
+        <td>How long to stay</td>
+        <td>3–4 full days is a solid first visit. More if you want day trips (Napa, Point Reyes, etc.).</td>
+      </tr>
+      <tr>
+        <td>Best base for first-timers</td>
+        <td>Union Square / Nob Hill / North Beach area for walkability + transit access.</td>
+      </tr>
+      <tr>
+        <td>Getting around</td>
+        <td>Walk + Muni + cable cars + rideshares. No car needed inside the city.</td>
+      </tr>
+      <tr>
+        <td>Daily mid-range budget</td>
+        <td>Roughly $200–280+ per person (lodging, food, transit, activities).</td>
+      </tr>
+      <tr>
+        <td>Must-book ahead</td>
+        <td>Alcatraz (strongly). Popular restaurants and some experiences.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Final Advice</h2>
+  <p>San Francisco rewards neighborhood wandering more than rushing between isolated landmarks. Book Alcatraz early, pack layers, wear good walking shoes, and leave time to get lost in Chinatown, the Mission, or Golden Gate Park. The combination of dramatic setting, food culture, and distinct neighborhoods is what makes the city special.</p>
+
+  <p style="margin-top: 2rem; font-style: italic; color: var(--muted);">Have a great trip.</p>
+
+</div>
+
+<div class="footer">
+  <p>Deep visual research guide • December 2026<br>
+  Images via Unsplash (representative). Always verify current Alcatraz availability, transit fares, weather, and local conditions before travel.<br>
+  Travel with awareness and respect for the neighborhoods you visit.</p>
+</div>
+
+</body>
+</html>

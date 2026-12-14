@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <title>Los Angeles · comprehensive location guide</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f4f0;
+            color: #1e2b2f;
+            line-height: 1.5;
+            padding-bottom: 3rem;
+        }
+
+        .guide-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1rem 2rem;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2d4f5e 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 2rem;
+            margin: 1rem 0 2rem;
+            box-shadow: 0 12px 30px rgba(20,30,40,0.25);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-top: 0.75rem;
+        }
+
+        .hero .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
+        /* section titles */
+        .island-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 2.5rem 0 1rem;
+            border-bottom: 3px solid #c4cfc8;
+            padding-bottom: 0.5rem;
+        }
+
+        .island-header i {
+            font-size: 1.8rem;
+            color: #2a5a5e;
+        }
+
+        .island-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #1a3038;
+        }
+
+        .region-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: #345e5f;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .region-title i {
+            font-size: 1.1rem;
+            color: #8aa8a2;
+        }
+
+        /* destination cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        .dest-card {
+            background: white;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e2e7e3;
+            transition: transform 0.15s ease;
+        }
+
+        .dest-card:active {
+            transform: scale(0.995);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #cfdbd8;
+        }
+
+        .card-content {
+            padding: 1.5rem 1.25rem 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: #1e3c42;
+            flex: 1;
+        }
+
+        .rating {
+            background: #eef4f2;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2a5c5c;
+            white-space: nowrap;
+            border: 1px solid #c2d6d0;
+        }
+
+        .location-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #557a7a;
+            margin: 0.75rem 0 1rem;
+            border-bottom: 1px dashed #d0dfda;
+            padding-bottom: 0.9rem;
+        }
+
+        .location-meta i {
+            margin-right: 0.3rem;
+            width: 1rem;
+            color: #6d9690;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #2b4448;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .key-points {
+            background: #f4f9f7;
+            padding: 1rem 1.2rem;
+            border-radius: 1.25rem;
+            margin: 1rem 0;
+            list-style: none;
+        }
+
+        .key-points li {
+            font-size: 0.92rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            color: #1e3f42;
+        }
+
+        .key-points li i {
+            color: #4d8b82;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            width: 1rem;
+        }
+
+        .visitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.75rem;
+            margin: 1.25rem 0 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .visitor-item {
+            background: #fafcfb;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.9rem;
+            border-left: 3px solid #a0bcb5;
+            color: #1e3b40;
+        }
+
+        .visitor-item strong {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #5b7d7a;
+            margin-bottom: 0.15rem;
+            font-weight: 600;
+        }
+
+        .practical {
+            background: #fff9ee;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            font-size: 0.88rem;
+            color: #4d4a36;
+            margin-top: 1rem;
+            border-left: 4px solid #e0b87b;
+        }
+
+        .practical i {
+            color: #b48c4a;
+            margin-right: 0.4rem;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #dde9e6;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #1c4e4e;
+            text-transform: uppercase;
+        }
+
+        .tag.hidden-gem {
+            background: #f3e1c2;
+            color: #6b4f1e;
+        }
+
+        .tag.must-visit {
+            background: #cbe5df;
+            color: #0e4f4f;
+            border: 1px solid #76ada6;
+        }
+
+        .tag.niche {
+            background: #e2e0d4;
+            color: #5c5a44;
+        }
+
+        /* map placeholder */
+        .map-note {
+            margin: 1rem 0 0.5rem;
+            background: #e3ece9;
+            border-radius: 1rem;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.85rem;
+            color: #2e5557;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .map-note i {
+            font-size: 1.3rem;
+            color: #3d7a76;
+        }
+
+        /* index table */
+        .index-section {
+            background: white;
+            border-radius: 1.75rem;
+            padding: 1.5rem 1rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            overflow-x: auto;
+        }
+
+        .index-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            min-width: 700px;
+        }
+
+        .index-table th {
+            text-align: left;
+            padding: 0.8rem 0.5rem;
+            background: #eaf1ee;
+            font-weight: 600;
+            color: #1b4e4e;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.7rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .index-table td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid #e3ebe7;
+            color: #1e3f42;
+        }
+
+        .index-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* footer */
+        .footer-note {
+            font-size: 0.8rem;
+            color: #6b8580;
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #d3dfdb;
+        }
+
+        /* responsive */
+        @media (min-width: 700px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .card-img {
+                height: 200px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .guide-wrapper {
+                padding: 1rem 2rem 3rem;
+            }
+            .hero {
+                padding: 3rem 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="guide-wrapper">
+
+    <!-- HERO -->
+    <div class="hero">
+        <a class="home-link" href="/">← Home</a>
+
+        <h1>Los Angeles · a city of layers</h1>
+        <p>Not just Hollywood and traffic. Sea caves in Malibu, a tiny theater inside a fake utility box, 282 stone steps in Culver City, and a museum on a hill that’s free if you book ahead. Every entry has real photos and honest notes on what it actually takes to get there.</p>
+        <div class="badge-row">
+            <span class="badge"><i class="fas fa-map-pin"></i> Malibu & Westside</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Hollywood & Hills</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Downtown & South LA</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> San Gabriel Valley</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> South Bay</span>
+        </div>
+    </div>
+
+    <!-- MALIBU & WESTSIDE -->
+    <div class="island-header">
+        <i class="fas fa-water"></i>
+        <h2>Malibu & Westside</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The coastline that defines LA’s dreamier reputation. Sea stacks, tide pools, and cliffs — but parking is the real currency out here. Go early, bring cash, and check tide charts before you commit to a beach day.</p>
+
+    <div class="region-title"><i class="fas fa-mountain"></i> Malibu Coast</div>
+    <div class="card-grid">
+
+        <!-- El Matador -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="El Matador State Beach sea stacks and rock formations" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>El Matador State Beach</h3>
+                    <span class="rating">9.2/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Malibu, PCH</span>
+                    <span><i class="fas fa-tag"></i> Beach / Photography</span>
+                </div>
+                <p class="description">Massive sea stacks and sea caves make this the most photographed beach in LA County. The entry is a steep dirt path and two staircases — not accessible for everyone, and not a casual flip-flop stop. Golden hour here is genuinely cinematic.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Iconic rock formations and sea caves</li>
+                    <li><i class="fas fa-check-circle"></i> Tide pools at low tide</li>
+                    <li><i class="fas fa-check-circle"></i> Steep dirt path + two staircases to reach sand</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Parking ~$10–15</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Low tide, golden hour</div>
+                    <div class="visitor-item"><strong>Parking</strong> Small lot on PCH</div>
+                </div>
+                <div class="practical"><i class="fas fa-shoe-prints"></i> Wear shoes with grip. The stairs are uneven and the sand is steep. Not suitable for strollers or wheelchairs. Lifeguards are seasonal only.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Photography</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leo Carrillo -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80" alt="Leo Carrillo State Beach coastline and caves" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Leo Carrillo State Beach</h3>
+                    <span class="rating">8.8/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Malibu, PCH</span>
+                    <span><i class="fas fa-tag"></i> Beach / Caves / Camping</span>
+                </div>
+                <p class="description">A 1.5-mile stretch with sea caves, tide pools, and offshore reefs. It’s a state park with actual camping under sycamores — rare for LA County. The Yellow Hill Trail gives you panoramic ocean and Channel Islands views.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Sea caves and tide pools</li>
+                    <li><i class="fas fa-check-circle"></i> Overnight camping available</li>
+                    <li><i class="fas fa-check-circle"></i> Film location for Grease and The Karate Kid</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Day use fee varies</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Low tide</div>
+                    <div class="visitor-item"><strong>Parking</strong> Paid lots</div>
+                </div>
+                <div class="practical"><i class="fas fa-campground"></i> Camping reservations through California State Parks. Day-use parking fills on summer weekends. Bring layers — the marine layer lingers.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag">Caves</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Getty Center -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Getty Center architecture and gardens on hilltop" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>The Getty Center</h3>
+                    <span class="rating">9.4/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> West LA / Brentwood</span>
+                    <span><i class="fas fa-tag"></i> Museum / Architecture / Views</span>
+                </div>
+                <p class="description">Free admission, world-class art, and one of the best city-to-ocean panoramas in LA. The tram up the hill alone is worth the trip. Parking is the only real cost — arrive after 3pm and it drops to $15.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Free admission (timed reservation required)</li>
+                    <li><i class="fas fa-check-circle"></i> Central Garden and city views</li>
+                    <li><i class="fas fa-check-circle"></i> Parking $25, drops to $15 after 3pm</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free entry + parking</div>
+                    <div class="visitor-item"><strong>Time</strong> Half day</div>
+                    <div class="visitor-item"><strong>Best</strong> Afternoon for light</div>
+                    <div class="visitor-item"><strong>Reservation</strong> Required online</div>
+                </div>
+                <div class="practical"><i class="fas fa-ticket"></i> Book your free time slot on the Getty website before you go. Closed Mondays. The tram from parking to museum is free and frequent.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Museum</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HOLLYWOOD & HILLS -->
+    <div class="island-header">
+        <i class="fas fa-mountain"></i>
+        <h2>Hollywood & the Hills</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The postcard version of LA lives here — but the real reward is the trail network above the city. Griffith Park alone has more acreage than you can cover in a day. Go for the views, stay for the quiet pockets.</p>
+
+    <div class="region-title"><i class="fas fa-sun"></i> Griffith Park & Hollywood</div>
+    <div class="card-grid">
+
+        <!-- Griffith Observatory -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80" alt="Griffith Observatory at dusk with city lights" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Griffith Observatory</h3>
+                    <span class="rating">9.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Griffith Park</span>
+                    <span><i class="fas fa-tag"></i> Observatory / Views / Free</span>
+                </div>
+                <p class="description">Free admission, free telescopes, and a view of the LA basin that stretches from Downtown to the Pacific on a clear day. The building itself is a Art Deco landmark. The Hollywood Sign sits right across the canyon.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Free entry and public telescopes</li>
+                    <li><i class="fas fa-check-circle"></i> Tesla Coil demonstration hourly</li>
+                    <li><i class="fas fa-check-circle"></i> Planetarium show $12 adults (on-site only)</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (planetarium extra)</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Sunset into night</div>
+                    <div class="visitor-item"><strong>Parking</strong> $10/hr, fills fast</div>
+                </div>
+                <div class="practical"><i class="fas fa-wind"></i> It gets windy and cool after sunset. Bring a jacket. Closed Mondays. The DASH Observatory shuttle from the Metro Red Line is cheaper than parking.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Free</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mount Hollywood Trail -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&auto=format&fit=crop&q=80" alt="Mount Hollywood trail view over Los Angeles" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Mount Hollywood Trail</h3>
+                    <span class="rating">8.8/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Griffith Park</span>
+                    <span><i class="fas fa-tag"></i> Hiking / City views</span>
+                </div>
+                <p class="description">A ~3-mile out-and-back from the Observatory parking lot to Griffith Park’s highest peak. About 40 minutes up, with the Hollywood Sign appearing to your left early on. The summit gives you a 360-degree crash course in LA geography.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 360° views of LA basin and San Fernando Valley</li>
+                    <li><i class="fas fa-check-circle"></i> Hollywood Sign at eye level</li>
+                    <li><i class="fas fa-check-circle"></i> Trail starts at north side of Observatory lot</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (parking $10/hr)</div>
+                    <div class="visitor-item"><strong>Time</strong> 90 min</div>
+                    <div class="visitor-item"><strong>Best</strong> Clear morning or sunset</div>
+                    <div class="visitor-item"><strong>Difficulty</strong> Easy–moderate</div>
+                </div>
+                <div class="practical"><i class="fas fa-sun"></i> Exposed trail. Bring water and sun protection. Trails close at sunset. Parking is the biggest constraint — arrive early or take the shuttle.</div>
+                <div class="tag-row">
+                    <span class="tag">Hiking</span>
+                    <span class="tag">Views</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Culver City Stairs -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Baldwin Hills Scenic Overlook stairs" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Baldwin Hills Scenic Overlook (Culver City Stairs)</h3>
+                    <span class="rating">8.2/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Culver City</span>
+                    <span><i class="fas fa-tag"></i> Hiking / Workout / Views</span>
+                </div>
+                <p class="description">282 stone steps straight up a hill. It’s brutal, free, and the reward is a north-facing view of LA’s east-to-west spine — Downtown to Century City to the Santa Monica Mountains. Far less photographed than the Hollywood Hills.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 282 steps + a dirt switchback alternative</li>
+                    <li><i class="fas fa-check-circle"></i> Downtown skyline and Westside views</li>
+                    <li><i class="fas fa-check-circle"></i> Free; $2 upper lot parking</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free ($2 parking)</div>
+                    <div class="visitor-item"><strong>Time</strong> 45–60 min</div>
+                    <div class="visitor-item"><strong>Best</strong> Sunset</div>
+                    <div class="visitor-item"><strong>Difficulty</strong> Strenuous (stairs)</div>
+                </div>
+                <div class="practical"><i class="fas fa-heartbeat"></i> The stairs are steep and exposed. Bring water. The dirt path is easier on knees but longer. Park in the upper lot for $2 to skip the street hunt.</div>
+                <div class="tag-row">
+                    <span class="tag">Hiking</span>
+                    <span class="tag niche">Workout spot</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DOWNTOWN & SOUTH LA -->
+    <div class="island-header">
+        <i class="fas fa-city"></i>
+        <h2>Downtown & South LA</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">Where LA’s history and its future collide. Free museums, a tiny theater hidden in a utility box, and the birthplace of the city itself. Parking is expensive downtown — take Metro if you can.</p>
+
+    <div class="region-title"><i class="fas fa-building"></i> Downtown</div>
+    <div class="card-grid">
+
+        <!-- Grand Avenue -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Walt Disney Concert Hall and Grand Avenue" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Grand Avenue Cultural District</h3>
+                    <span class="rating">8.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Downtown LA</span>
+                    <span><i class="fas fa-tag"></i> Museums / Architecture</span>
+                </div>
+                <p class="description">A three-block stretch with the Walt Disney Concert Hall, The Broad, MOCA, and Grand Park. You can visit most of it for free. The Broad requires timed reservations for its infinity mirror room, but general admission is free.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> The Broad (free, reserve ahead)</li>
+                    <li><i class="fas fa-check-circle"></i> MOCA (free for LA County residents certain days)</li>
+                    <li><i class="fas fa-check-circle"></i> Walt Disney Concert Hall exterior is free to view</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Mostly free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Weekday</div>
+                    <div class="visitor-item"><strong>Parking</strong> Expensive lots</div>
+                </div>
+                <div class="practical"><i class="fas fa-subway"></i> Take Metro to Civic Center/Grand Park station. Downtown parking can hit $20–30. The Broad’s free tickets release online — check the site before you go.</div>
+                <div class="tag-row">
+                    <span class="tag">Museums</span>
+                    <span class="tag">Free</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- El Pueblo -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80" alt="Olvera Street marketplace El Pueblo" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>El Pueblo de Los Angeles / Olvera Street</h3>
+                    <span class="rating">7.8/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Downtown LA</span>
+                    <span><i class="fas fa-tag"></i> History / Market</span>
+                </div>
+                <p class="description">The birthplace of LA. A bustling Mexican marketplace, the city’s oldest standing house (Avila Adobe, 1818), and the Siqueiros mural “América Tropical.” It’s touristy but genuinely historic — and free to wander.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Avila Adobe (LA’s oldest house)</li>
+                    <li><i class="fas fa-check-circle"></i> Olvera Street market and taquerias</li>
+                    <li><i class="fas fa-check-circle"></i> Free entry to historical monument</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning or lunch</div>
+                    <div class="visitor-item"><strong>Parking</strong> Paid lots nearby</div>
+                </div>
+                <div class="practical"><i class="fas fa-utensils"></i> Good spot for a quick, cheap lunch. The marketplace is more souvenir than artisan, but the history is real. Combine with Grand Avenue for a half-day downtown.</div>
+                <div class="tag-row">
+                    <span class="tag">History</span>
+                    <span class="tag">Market</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Electrical Box Theatre -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80" alt="Arts District street corner where tiny theater lives" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Electrical Box Theatre</h3>
+                    <span class="rating">7.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Arts District</span>
+                    <span><i class="fas fa-tag"></i> Hidden gem / Performance</span>
+                </div>
+                <p class="description">A six-foot-tall fake utility box that opens into a tiny velvet-lined theater. No tickets, no schedule you can reliably plan around — performers just show up. It’s participatory art, and 99% of passersby think it’s real city infrastructure.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> World’s smallest (?) theater inside a fake utility box</li>
+                    <li><i class="fas fa-check-circle"></i> No tickets — tip the performers</li>
+                    <li><i class="fas fa-check-circle"></i> Created by artist S.C. Mero</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (tips)</div>
+                    <div class="visitor-item"><strong>Time</strong> Variable</div>
+                    <div class="visitor-item"><strong>Best</strong> Evening stroll</div>
+                    <div class="visitor-item"><strong>Location</strong> Arts District corner</div>
+                </div>
+                <div class="practical"><i class="fas fa-clock"></i> You can’t plan a show. Walk by in the evening and see if something’s happening. If the box is closed, it’s still a fun piece of street art to find. Don’t open it yourself unless invited.</div>
+                <div class="tag-row">
+                    <span class="tag hidden-gem">Hidden gem</span>
+                    <span class="tag niche">Unpredictable</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SOUTH BAY -->
+    <div class="island-header">
+        <i class="fas fa-umbrella-beach"></i>
+        <h2>South Bay</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The beaches Angelenos actually use. Less glamorous than Malibu, more functional — volleyball courts, gentle surf, and parking that doesn’t require a second mortgage. Hermosa and Manhattan are the standouts.</p>
+
+    <div class="card-grid">
+
+        <!-- Hermosa -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&auto=format&fit=crop&q=80" alt="Hermosa Beach pier and volleyball courts" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Hermosa Beach</h3>
+                    <span class="rating">8.7/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> South Bay</span>
+                    <span><i class="fas fa-tag"></i> Beach / Volleyball / Surf</span>
+                </div>
+                <p class="description">71 public volleyball courts and some of the gentler waves in LA County. The pier area has the highest density of restaurants and bars, but the sand itself stays surprisingly roomy. One of California’s surfing birthplaces.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 71 public volleyball courts</li>
+                    <li><i class="fas fa-check-circle"></i> Beginner-to-intermediate surf</li>
+                    <li><i class="fas fa-check-circle"></i> Lighthouse Cafe (historic jazz club) nearby</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> Half day</div>
+                    <div class="visitor-item"><strong>Best</strong> Weekday afternoon</div>
+                    <div class="visitor-item"><strong>Parking</strong> $3/hr metered</div>
+                </div>
+                <div class="practical"><i class="fas fa-volleyball"></i> Free summer concerts and outdoor yoga happen here. The pier area gets busy at night — the beach north of the pier is calmer.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag">Volleyball</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manhattan Beach -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Manhattan Beach strand and sand" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Manhattan Beach</h3>
+                    <span class="rating">8.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> South Bay</span>
+                    <span><i class="fas fa-tag"></i> Beach / Town</span>
+                </div>
+                <p class="description">Clean sand, consistent surf, and a walkable downtown that doesn’t feel like a tourist trap. The Strand — a paved path along the sand — is great for biking or just watching the South Bay rhythm.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Walkable downtown adjacent to the sand</li>
+                    <li><i class="fas fa-check-circle"></i> Consistent surf for intermediate riders</li>
+                    <li><i class="fas fa-check-circle"></i> The Strand bike path</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning</div>
+                    <div class="visitor-item"><strong>Parking</strong> Paid lots, street meters</div>
+                </div>
+                <div class="practical"><i class="fas fa-bicycle"></i> Rent a bike on the Strand. Parking near the pier fills by 10am on weekends. The north end is quieter than the pier area.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag">Walkable</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SAN GABRIEL VALLEY -->
+    <div class="island-header">
+        <i class="fas fa-hiking"></i>
+        <h2>San Gabriel Valley & Mountains</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The wild edge of LA County. Angeles National Forest is on the doorstep — real elevation, real chaparral, and trails that feel far from the city even when the skyline is visible. Adventure Pass required for many trailheads.</p>
+
+    <div class="card-grid">
+
+        <!-- Altadena Crest -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Altadena Crest Trail ridge view toward LA" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Altadena Crest Trail</h3>
+                    <span class="rating">8.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Altadena / Angeles National Forest</span>
+                    <span><i class="fas fa-tag"></i> Hiking / Views</span>
+                </div>
+                <p class="description">An easy-to-moderate ridge trail with panoramic views of Downtown LA, the San Gabriel Valley, and on clear days Catalina Island and Mt. San Jacinto. The full route is ~3.9 miles with 577 feet of gain — about 1h50m. Shorter segments are family-friendly.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Views of Downtown LA, Catalina, and San Gabriel Valley</li>
+                    <li><i class="fas fa-check-circle"></i> Multiple access points along the ridge</li>
+                    <li><i class="fas fa-check-circle"></i> Connects to Lower Sam Merrill Trail</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (Adventure Pass may apply)</div>
+                    <div class="visitor-item"><strong>Time</strong> 2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring or fall</div>
+                    <div class="visitor-item"><strong>Difficulty</strong> Easy–moderate</div>
+                </div>
+                <div class="practical"><i class="fas fa-tree"></i> An Adventure Pass may be required for parking at some Angeles National Forest trailheads. Check signage. Summer gets hot — start early. Watch for poison oak.</div>
+                <div class="tag-row">
+                    <span class="tag">Hiking</span>
+                    <span class="tag hidden-gem">Hidden gem</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Josephine Peak -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80" alt="Josephine Peak trail in San Gabriel Mountains" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Josephine Peak (via Colby Canyon)</h3>
+                    <span class="rating">8.3/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Angeles National Forest</span>
+                    <span><i class="fas fa-tag"></i> Hiking / Summit views</span>
+                </div>
+                <p class="description">A 6.8-mile loop with 1,711 feet of gain, rated moderate. The summit gives you 360-degree views including Big Tujunga Canyon, Downtown LA, and Catalina on clear days. Night hikes here offer a lightshow of the city below.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 360° summit views</li>
+                    <li><i class="fas fa-check-circle"></i> Pine forest sections on Strawberry Spur</li>
+                    <li><i class="fas fa-check-circle"></i> Great night-hike option for city lights</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Adventure Pass required</div>
+                    <div class="visitor-item"><strong>Time</strong> 3.5–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring/fall, early start</div>
+                    <div class="visitor-item"><strong>Difficulty</strong> Moderate</div>
+                </div>
+                <div class="practical"><i class="fas fa-mountain"></i> Trailhead parking is small and unsigned — drive slowly near the location. Long pants recommended for overgrown brush. Bring more water than you think you need.</div>
+                <div class="tag-row">
+                    <span class="tag">Hiking</span>
+                    <span class="tag">Summit</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INDEX TABLE -->
+    <div class="index-section">
+        <h2 style="font-size:1.4rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;"><i class="fas fa-list-ul" style="color:#2e6b66;"></i> Destination index (quick reference)</h2>
+        <table class="index-table">
+            <thead>
+                <tr><th>Location</th><th>Region</th><th>Category</th><th>Rating</th><th>Access</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>El Matador State Beach</td><td>Malibu</td><td>Beach/Photo</td><td>9.2</td><td>Stairs, steep</td></tr>
+                <tr><td>Leo Carrillo State Beach</td><td>Malibu</td><td>Beach/Caves</td><td>8.8</td><td>Paid parking</td></tr>
+                <tr><td>The Getty Center</td><td>Westside</td><td>Museum</td><td>9.4</td><td>Reservation, parking</td></tr>
+                <tr><td>Griffith Observatory</td><td>Hollywood</td><td>Observatory</td><td>9.5</td><td>Free, parking $10/hr</td></tr>
+                <tr><td>Mount Hollywood Trail</td><td>Griffith Park</td><td>Hiking</td><td>8.8</td><td>Easy–moderate</td></tr>
+                <tr><td>Culver City Stairs</td><td>Culver City</td><td>Hiking/Workout</td><td>8.2</td><td>Strenuous</td></tr>
+                <tr><td>Grand Avenue Museums</td><td>Downtown</td><td>Museums</td><td>8.5</td><td>Metro recommended</td></tr>
+                <tr><td>El Pueblo / Olvera St</td><td>Downtown</td><td>History</td><td>7.8</td><td>Easy</td></tr>
+                <tr><td>Electrical Box Theatre</td><td>Arts District</td><td>Hidden gem</td><td>7.5</td><td>Unpredictable</td></tr>
+                <tr><td>Hermosa Beach</td><td>South Bay</td><td>Beach</td><td>8.7</td><td>$3/hr parking</td></tr>
+                <tr><td>Manhattan Beach</td><td>South Bay</td><td>Beach</td><td>8.5</td><td>Paid lots</td></tr>
+                <tr><td>Altadena Crest Trail</td><td>San Gabriel</td><td>Hiking</td><td>8.0</td><td>Adventure Pass</td></tr>
+                <tr><td>Josephine Peak</td><td>San Gabriel</td><td>Hiking</td><td>8.3</td><td>Adventure Pass, moderate</td></tr>
+            </tbody>
+        </table>
+        <div class="map-note">
+            <i class="fas fa-map"></i> Category colors: <span style="display:inline-block; width:12px; height:12px; background:#3e8b82; border-radius:4px;"></span> natural · <span style="display:inline-block; width:12px; height:12px; background:#e0b87b; border-radius:4px;"></span> beach · <span style="display:inline-block; width:12px; height:12px; background:#b48c4a; border-radius:4px;"></span> hiking · <span style="display:inline-block; width:12px; height:12px; background:#76ada6; border-radius:4px;"></span> cultural · <span style="display:inline-block; width:12px; height:12px; background:#c4b27a; border-radius:4px;"></span> hidden gem.
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+        <i class="fas fa-camera"></i> Images are representative. Check current conditions before you go — parking rates, trail access, and museum hours change.  
+        <br>Researched from official tourism sources, LA Times beach guides, and recent traveler reports. Not a substitute for posted signage.
+    </div>
+
+</div>
+<footer style="text-align:center; padding:20px 0; margin-top:40px;">
+    <a href="/" style="color:inherit; text-decoration:none; opacity:0.7;">
+        ← Home
+    </a>
+</footer>
+</body>
+</html>

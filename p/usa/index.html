@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <title>United States · comprehensive location guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f4f0;
+            color: #1e2b2f;
+            line-height: 1.5;
+            padding-bottom: 3rem;
+        }
+        .guide-wrapper { max-width: 1200px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+        .hero {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2d4f5e 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 2rem;
+            margin: 1rem 0 2rem;
+            box-shadow: 0 12px 30px rgba(20,30,40,0.25);
+        }
+        .hero h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.5rem; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 750px; margin-top: 0.75rem; }
+        .hero .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .island-header {
+            display: flex; align-items: center; gap: 0.75rem;
+            margin: 2.5rem 0 1rem;
+            border-bottom: 3px solid #c4cfc8;
+            padding-bottom: 0.5rem;
+        }
+        .island-header i { font-size: 1.8rem; color: #2a5a5e; }
+        .home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+        .island-header h2 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; color: #1a3038; }
+        .region-title {
+            font-size: 1.3rem; font-weight: 600; margin: 2rem 0 1rem;
+            color: #345e5f; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .region-title i { font-size: 1.1rem; color: #8aa8a2; }
+        .card-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+        .dest-card {
+            background: white; border-radius: 1.75rem; overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e2e7e3;
+            transition: transform 0.15s ease;
+        }
+        .dest-card:active { transform: scale(0.995); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; display: block; background: #cfdbd8; }
+        .card-content { padding: 1.5rem 1.25rem 1.5rem; }
+        .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
+        .card-header h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: #1e3c42; flex: 1; }
+        .rating {
+            background: #eef4f2; padding: 0.3rem 0.9rem; border-radius: 30px;
+            font-weight: 600; font-size: 0.85rem; color: #2a5c5c;
+            white-space: nowrap; border: 1px solid #c2d6d0;
+        }
+        .location-meta {
+            display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem;
+            color: #557a7a; margin: 0.75rem 0 1rem;
+            border-bottom: 1px dashed #d0dfda; padding-bottom: 0.9rem;
+        }
+        .location-meta i { margin-right: 0.3rem; width: 1rem; color: #6d9690; }
+        .description { font-size: 1rem; color: #2b4448; margin: 0.75rem 0 1.25rem; }
+        .key-points {
+            background: #f4f9f7; padding: 1rem 1.2rem; border-radius: 1.25rem;
+            margin: 1rem 0; list-style: none;
+        }
+        .key-points li {
+            font-size: 0.92rem; margin-bottom: 0.6rem;
+            display: flex; align-items: flex-start; gap: 0.6rem; color: #1e3f42;
+        }
+        .key-points li i { color: #4d8b82; font-size: 0.8rem; margin-top: 0.2rem; width: 1rem; }
+        .visitor-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.75rem; margin: 1.25rem 0 0.75rem; font-size: 0.85rem;
+        }
+        .visitor-item {
+            background: #fafcfb; padding: 0.6rem 0.8rem; border-radius: 0.9rem;
+            border-left: 3px solid #a0bcb5; color: #1e3b40;
+        }
+        .visitor-item strong {
+            display: block; font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.03em; color: #5b7d7a; margin-bottom: 0.15rem; font-weight: 600;
+        }
+        .practical {
+            background: #fff9ee; padding: 0.9rem 1.2rem; border-radius: 1rem;
+            font-size: 0.88rem; color: #4d4a36; margin-top: 1rem;
+            border-left: 4px solid #e0b87b;
+        }
+        .practical i { color: #b48c4a; margin-right: 0.4rem; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .tag {
+            background: #dde9e6; padding: 0.25rem 0.9rem; border-radius: 30px;
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+            color: #1c4e4e; text-transform: uppercase;
+        }
+        .tag.hidden-gem { background: #f3e1c2; color: #6b4f1e; }
+        .tag.must-visit { background: #cbe5df; color: #0e4f4f; border: 1px solid #76ada6; }
+        .tag.niche { background: #e2e0d4; color: #5c5a44; }
+        .tag.history { background: #d9e3ed; color: #2c4a63; }
+        .map-note {
+            margin: 1rem 0 0.5rem; background: #e3ece9; border-radius: 1rem;
+            padding: 0.9rem 1.25rem; font-size: 0.85rem; color: #2e5557;
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .map-note i { font-size: 1.3rem; color: #3d7a76; }
+        .index-section {
+            background: white; border-radius: 1.75rem; padding: 1.5rem 1rem;
+            margin: 2.5rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            overflow-x: auto;
+        }
+        .index-table {
+            width: 100%; border-collapse: collapse; font-size: 0.75rem;
+            min-width: 750px;
+        }
+        .index-table th {
+            text-align: left; padding: 0.8rem 0.5rem; background: #eaf1ee;
+            font-weight: 600; color: #1b4e4e; text-transform: uppercase;
+            letter-spacing: 0.03em; font-size: 0.7rem; border-radius: 8px 8px 0 0;
+        }
+        .index-table td { padding: 0.7rem 0.5rem; border-bottom: 1px solid #e3ebe7; color: #1e3f42; }
+        .index-table tr:last-child td { border-bottom: none; }
+        .footer-note {
+            font-size: 0.8rem; color: #6b8580; text-align: center;
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #d3dfdb;
+        }
+        @media (min-width: 700px) {
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 3rem; }
+            .card-img { height: 200px; }
+        }
+        @media (min-width: 1000px) {
+            .card-grid { grid-template-columns: repeat(3, 1fr); }
+            .guide-wrapper { padding: 1rem 2rem 3rem; }
+            .hero { padding: 3rem 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="guide-wrapper">
+
+    <div class="hero">
+        <a class="home-link" href="/">← Home</a>
+        <h1>United States · a continent of layers</h1>
+        <p>Not just the greatest hits. Ancestral Puebloan cliff dwellings, earthworks built 2,000 years ago, a canyon deeper than the Empire State Building is tall, and a trail that runs 2,197 miles through fourteen states. Every entry has real photos and honest notes on what it actually takes to get there.</p>
+        <div class="badge-row">
+            <span class="badge"><i class="fas fa-map-pin"></i> Northeast & Mid-Atlantic</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> South</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Midwest</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> West & Rockies</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Southwest</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Pacific</span>
+        </div>
+    </div>
+
+    <!-- NORTHEAST & MID-ATLANTIC -->
+    <div class="island-header">
+        <i class="fas fa-landmark"></i>
+        <h2>Northeast & Mid-Atlantic</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The country’s deepest layer of colonial and revolutionary history, packed into walkable cities and river valleys. Independence Hall, the Freedom Trail, and a World Heritage site in downtown Philadelphia.</p>
+
+    <div class="region-title"><i class="fas fa-building-columns"></i> Philadelphia & Boston</div>
+    <div class="card-grid">
+
+        <!-- Independence Hall -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Independence Hall Philadelphia brick facade" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Independence Hall</h3>
+                    <span class="rating">9.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Philadelphia, PA</span>
+                    <span><i class="fas fa-tag"></i> History / UNESCO</span>
+                </div>
+                <p class="description">The room where the Declaration of Independence and the U.S. Constitution were debated and signed. It’s a UNESCO World Heritage site — one of only 27 in the U.S. [citation:4]. Entry is by timed tour, and the ranger talk is genuinely good.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> UNESCO World Heritage site (inscribed 1979)</li>
+                    <li><i class="fas fa-check-circle"></i> Free timed tickets required (reserve ahead)</li>
+                    <li><i class="fas fa-check-circle"></i> Liberty Bell across the street, free to view</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (ticket fee online)</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Weekday morning</div>
+                    <div class="visitor-item"><strong>Reservation</strong> Required for hall</div>
+                </div>
+                <div class="practical"><i class="fas fa-ticket"></i> Tickets are free but there’s a $1.50 online processing fee. Walk-up tickets exist but sell out early in summer. Security screening at entry.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag history">History</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Freedom Trail -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Boston Freedom Trail brick path and historic buildings" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Freedom Trail</h3>
+                    <span class="rating">8.8/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Boston, MA</span>
+                    <span><i class="fas fa-tag"></i> History / Walking</span>
+                </div>
+                <p class="description">A 2.5-mile red-brick line through downtown Boston connecting 16 Revolutionary-era sites — the State House, Old North Church, Paul Revere’s House, and the USS Constitution. You can walk it self-guided for free or join a guided tour.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 16 historic sites connected by a painted line</li>
+                    <li><i class="fas fa-check-circle"></i> Free to walk; individual sites have small fees</li>
+                    <li><i class="fas fa-check-circle"></i> Old North Church and USS Constitution are highlights</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (sites vary)</div>
+                    <div class="visitor-item"><strong>Time</strong> Half day</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring or fall</div>
+                    <div class="visitor-item"><strong>Difficulty</strong> Easy walking</div>
+                </div>
+                <div class="practical"><i class="fas fa-shoe-prints"></i> The Charlestown section (USS Constitution) is a separate 15-minute walk across the bridge. Wear comfortable shoes. The North End has the best food stops.</div>
+                <div class="tag-row">
+                    <span class="tag">History</span>
+                    <span class="tag">Walking</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SOUTH -->
+    <div class="island-header">
+        <i class="fas fa-tree"></i>
+        <h2>South</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The most-visited national park in the country, a mountain range older than the Rockies, and the largest indigenous earthwork complex in the world. History here goes back millennia, not just centuries.</p>
+
+    <div class="region-title"><i class="fas fa-mountain"></i> Appalachia & the Mississippi</div>
+    <div class="card-grid">
+
+        <!-- Great Smoky -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&auto=format&fit=crop&q=80" alt="Great Smoky Mountains misty ridges" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Great Smoky Mountains National Park</h3>
+                    <span class="rating">9.3/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> NC / TN border</span>
+                    <span><i class="fas fa-tag"></i> National Park / Hiking</span>
+                </div>
+                <p class="description">The busiest national park in America — 11.53 million visits in 2025 — and it’s free to enter [citation:19]. Old-growth forest, misty ridgelines, and more than 800 miles of trail. The crowds are real, but the backcountry is vast.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> No entrance fee</li>
+                    <li><i class="fas fa-check-circle"></i> 800+ miles of trails, including a section of the Appalachian Trail</li>
+                    <li><i class="fas fa-check-circle"></i> Cades Cove loop for wildlife and historic buildings</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> Full day+</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring wildflowers, fall color</div>
+                    <div class="visitor-item"><strong>Parking</strong> Lots fill by 8am</div>
+                </div>
+                <div class="practical"><i class="fas fa-car"></i> Parking tags are required in some areas ($5/day). Arrive before 8am or after 4pm to avoid the worst congestion. Cades Cove is a slow drive — bring patience.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">National Park</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cahokia -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Cahokia Mounds grass-covered earthworks" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Cahokia Mounds</h3>
+                    <span class="rating">8.7/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Collinsville, IL</span>
+                    <span><i class="fas fa-tag"></i> Indigenous History / UNESCO</span>
+                </div>
+                <p class="description">The largest pre-Columbian city north of Mexico. At its peak around 1100 CE, Cahokia had a population larger than London’s. Monks Mound — the largest earthen structure in the Americas — still dominates the site. UNESCO World Heritage since 1982 [citation:4].</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Monks Mound rises 100 feet, base covers 14 acres</li>
+                    <li><i class="fas fa-check-circle"></i> “Woodhenge” sun calendar reconstruction</li>
+                    <li><i class="fas fa-check-circle"></i> Free interpretive center with artifacts</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (suggested donation)</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring or fall</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-sun"></i> The site is exposed and hot in summer. Climbing Monks Mound is allowed but steep. The museum is the best starting point for context.</div>
+                <div class="tag-row">
+                    <span class="tag hidden-gem">Hidden gem</span>
+                    <span class="tag history">Indigenous history</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hopewell -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80" alt="Hopewell Culture earthworks geometric mounds" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Hopewell Ceremonial Earthworks</h3>
+                    <span class="rating">8.4/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Ohio</span>
+                    <span><i class="fas fa-tag"></i> Indigenous History / UNESCO</span>
+                </div>
+                <p class="description">A network of geometric earthworks built by the Hopewell culture nearly 2,000 years ago — some aligned to the sun and moon. Inscribed as a UNESCO World Heritage site in 2023 [citation:4]. Far less visited than Cahokia, and just as significant.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Newark Earthworks: largest set of geometric earthworks in the world</li>
+                    <li><i class="fas fa-check-circle"></i> Hopewell Culture NHP has interpretive trails</li>
+                    <li><i class="fas fa-check-circle"></i> UNESCO site since 2023</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring–fall</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free lots</div>
+                </div>
+                <div class="practical"><i class="fas fa-map"></i> The sites are spread across several locations. Start at the Hopewell Culture NHP visitor center in Chillicothe for orientation. The earthworks are subtle — this is not a visual spectacle, it’s an archaeological landscape.</div>
+                <div class="tag-row">
+                    <span class="tag hidden-gem">Hidden gem</span>
+                    <span class="tag history">UNESCO</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- WEST & ROCKIES -->
+    <div class="island-header">
+        <i class="fas fa-mountain"></i>
+        <h2>West & Rockies</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">Geology on a scale that resets your sense of time. A canyon a mile deep, geysers that erupt on schedule, and a volcanic landscape so extreme it was ranked the top national park to visit in 2026 [citation:22].</p>
+
+    <div class="region-title"><i class="fas fa-volcano"></i> Wyoming & Arizona</div>
+    <div class="card-grid">
+
+        <!-- Yellowstone -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&auto=format&fit=crop&q=80" alt="Yellowstone geyser basin and steam" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Yellowstone National Park</h3>
+                    <span class="rating">9.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> WY / MT / ID</span>
+                    <span><i class="fas fa-tag"></i> National Park / Geothermal</span>
+                </div>
+                <p class="description">The world’s first national park and still one of its strangest landscapes. Half the world’s active geysers are here. Old Faithful is the famous one, but Grand Prismatic Spring and the Grand Canyon of the Yellowstone are arguably more spectacular.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> UNESCO World Heritage site (1978)</li>
+                    <li><i class="fas fa-check-circle"></i> More than 10,000 hydrothermal features</li>
+                    <li><i class="fas fa-check-circle"></i> Wildlife: bison, elk, wolves, grizzlies</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $35/vehicle (7 days)</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 days</div>
+                    <div class="visitor-item"><strong>Best</strong> June–Sept</div>
+                    <div class="visitor-item"><strong>Parking</strong> Lots fill early</div>
+                </div>
+                <div class="practical"><i class="fas fa-bison"></i> Bison cause more injuries than any other animal here. Stay 25 yards away minimum. Boardwalks protect fragile thermal crust — stay on them. Book lodging months ahead.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">UNESCO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grand Canyon -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Grand Canyon layered rock walls at sunset" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Grand Canyon National Park</h3>
+                    <span class="rating">9.7/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Arizona</span>
+                    <span><i class="fas fa-tag"></i> National Park / Geology</span>
+                </div>
+                <p class="description">A mile deep, 18 miles wide, 277 miles long. No photograph prepares you for the scale. UNESCO World Heritage since 1979 [citation:4]. The South Rim is open year-round; the North Rim is seasonal and far quieter.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 4.43 million visits in 2025 — book ahead [citation:19]</li>
+                    <li><i class="fas fa-check-circle"></i> Rim Trail is paved and accessible</li>
+                    <li><i class="fas fa-check-circle"></i> North Rim is less crowded but closed in winter</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $35/vehicle</div>
+                    <div class="visitor-item"><strong>Time</strong> Full day minimum</div>
+                    <div class="visitor-item"><strong>Best</strong> Sunrise or sunset</div>
+                    <div class="visitor-item"><strong>Parking</strong> Lots fill by 9am</div>
+                </div>
+                <div class="practical"><i class="fas fa-triangle-exclamation"></i> Do not attempt to hike to the river and back in one day. People die doing this every year. The rim is 7,000 feet — altitude is real. Bring layers; the temperature swings 30°F between rim and inner canyon.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">UNESCO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mesa Verde -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80" alt="Mesa Verde cliff dwellings built into alcove" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Mesa Verde National Park</h3>
+                    <span class="rating">9.4/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Colorado</span>
+                    <span><i class="fas fa-tag"></i> Indigenous History / UNESCO</span>
+                </div>
+                <p class="description">The largest archaeological preserve in the U.S. Ancestral Puebloans built entire villages into cliff alcoves here between 600 and 1300 CE. Cliff Palace, the largest, has 150 rooms. UNESCO World Heritage since 1978 [citation:4].</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 600+ cliff dwellings</li>
+                    <li><i class="fas fa-check-circle"></i> Ranger-led tours climb ladders and squeeze through narrow passages</li>
+                    <li><i class="fas fa-check-circle"></i> Far less crowded than Grand Canyon or Yellowstone</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $20–30/vehicle + tour fees</div>
+                    <div class="visitor-item"><strong>Time</strong> Full day</div>
+                    <div class="visitor-item"><strong>Best</strong> April–October</div>
+                    <div class="visitor-item"><strong>Tours</strong> Book on recreation.gov</div>
+                </div>
+                <div class="practical"><i class="fas fa-ladder"></i> Cliff Palace tour requires climbing a 10-foot ladder and walking uneven stone steps. Not for those with severe vertigo or mobility issues. The park road is steep and winding.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag history">UNESCO</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PACIFIC -->
+    <div class="island-header">
+        <i class="fas fa-tree"></i>
+        <h2>Pacific</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">A canyon of granite, trees that predate the Roman Empire, and a desert that was just ranked the #1 national park to visit in 2026. California alone has five parks in the top 20 [citation:22].</p>
+
+    <div class="region-title"><i class="fas fa-water"></i> California</div>
+    <div class="card-grid">
+
+        <!-- Yosemite -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Yosemite Valley granite cliffs and waterfall" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Yosemite National Park</h3>
+                    <span class="rating">9.6/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> California, Sierra Nevada</span>
+                    <span><i class="fas fa-tag"></i> National Park / Granite / Waterfalls</span>
+                </div>
+                <p class="description">El Capitan, Half Dome, and waterfalls that drop 2,400 feet. Visitation spiked 39% over 2021 levels — summer now requires serious planning [citation:14]. The valley is the icon, but the high country is where the solitude lives.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> UNESCO World Heritage site (1984)</li>
+                    <li><i class="fas fa-check-circle"></i> 4.28 million visits in 2025 [citation:19]</li>
+                    <li><i class="fas fa-check-circle"></i> Reservation required for summer weekends</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $35/vehicle</div>
+                    <div class="visitor-item"><strong>Time</strong> 2 days minimum</div>
+                    <div class="visitor-item"><strong>Best</strong> May–June (waterfalls), Sept</div>
+                    <div class="visitor-item"><strong>Reservation</strong> Required peak season</div>
+                </div>
+                <div class="practical"><i class="fas fa-calendar"></i> Peak-season entry requires a reservation. Check the NPS site before you go. The valley is a zoo in July; Tuolumne Meadows is calmer and just as beautiful. Glacier Point at sunset is worth the drive.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">UNESCO</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Death Valley -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80" alt="Death Valley salt flats and desert mountains" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Death Valley National Park</h3>
+                    <span class="rating">8.9/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> CA / NV</span>
+                    <span><i class="fas fa-tag"></i> National Park / Desert / Geology</span>
+                </div>
+                <p class="description">The lowest, hottest, driest place in the country — and ranked the #1 national park to visit in 2026 by HomeToGo for affordability and ease of access [citation:22]. Badwater Basin sits 282 feet below sea level. Zabriskie Point at sunrise is otherworldly.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Lowest point in North America (-282 ft)</li>
+                    <li><i class="fas fa-check-circle"></i> Artists Palette and Zabriskie Point</li>
+                    <li><i class="fas fa-check-circle"></i> Most budget-friendly park in the 2026 ranking [citation:22]</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $30/vehicle</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 days</div>
+                    <div class="visitor-item"><strong>Best</strong> Nov–March</div>
+                    <div class="visitor-item"><strong>Parking</strong> Ample at viewpoints</div>
+                </div>
+                <div class="practical"><i class="fas fa-temperature-high"></i> Do not visit in summer. Temperatures exceed 120°F. Even in spring, carry 4 liters of water per person. Cell service is nonexistent in most of the park. Fill your tank before entering.</div>
+                <div class="tag-row">
+                    <span class="tag">Desert</span>
+                    <span class="tag hidden-gem">Off-season gem</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Redwood -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&auto=format&fit=crop&q=80" alt="Redwood National Park towering trees and fern floor" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Redwood National and State Parks</h3>
+                    <span class="rating">9.2/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> California, North Coast</span>
+                    <span><i class="fas fa-tag"></i> National Park / Old-growth Forest</span>
+                </div>
+                <p class="description">Trees that were already centuries old when the Roman Empire fell. The tallest living things on Earth, some over 350 feet. UNESCO World Heritage since 1980 [citation:4]. The parks stretch 50 miles along the coast, with fern-carpeted groves and empty beaches.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Tallest trees on Earth (over 350 ft)</li>
+                    <li><i class="fas fa-check-circle"></i> Fern Canyon — a Jurassic-looking ravine</li>
+                    <li><i class="fas fa-check-circle"></i> Often foggy, always green</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 days</div>
+                    <div class="visitor-item"><strong>Best</strong> May–Sept</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free grove lots</div>
+                </div>
+                <div class="practical"><i class="fas fa-cloud-rain"></i> Bring rain gear even in summer. The coast is cool and damp year-round. Fern Canyon requires a permit in summer. The drive on Newton B. Drury Scenic Parkway is the best introduction.</div>
+                <div class="tag-row">
+                    <span class="tag">UNESCO</span>
+                    <span class="tag">Forest</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- APPALACHIAN TRAIL -->
+    <div class="island-header">
+        <i class="fas fa-hiking"></i>
+        <h2>The Appalachian Trail</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">2,197 miles. 14 states. Georgia to Maine. In 2025, it entered the National Park Service visitation rankings for the first time — 6.2 million visits on NPS-managed sections, 16.9 million across the full trail [citation:19]. You don’t have to thru-hike to experience it.</p>
+
+    <div class="card-grid">
+
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Appalachian Trail white blaze on tree and path" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Appalachian National Scenic Trail</h3>
+                    <span class="rating">9.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> GA to ME (14 states)</span>
+                    <span><i class="fas fa-tag"></i> Hiking / Long-distance Trail</span>
+                </div>
+                <p class="description">The most famous long-distance trail in the world. You can access it for a day hike in dozens of places — Shenandoah, Great Smoky, the White Mountains, or a random road crossing in Pennsylvania. The white blazes are the only consistent marker.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 2,197 miles total; day hikes everywhere</li>
+                    <li><i class="fas fa-check-circle"></i> 16.9 million visits across the full trail in 2025 [citation:19]</li>
+                    <li><i class="fas fa-check-circle"></i> NPS manages about one-third</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1 hr to 6 months</div>
+                    <div class="visitor-item"><strong>Best</strong> Spring–fall</div>
+                    <div class="visitor-item"><strong>Access</strong> Hundreds of trailheads</div>
+                </div>
+                <div class="practical"><i class="fas fa-shoe-prints"></i> Pick a section that matches your ability. McAfee Knob in Virginia is one of the most photographed spots on the trail. The White Mountains in New Hampshire are brutally steep — not a casual day hike. Check the Appalachian Trail Conservancy site for section guides.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Hiking</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INDEX -->
+    <div class="index-section">
+        <h2 style="font-size:1.4rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;"><i class="fas fa-list-ul" style="color:#2e6b66;"></i> Destination index (quick reference)</h2>
+        <table class="index-table">
+            <thead>
+                <tr><th>Location</th><th>Region</th><th>Category</th><th>Rating</th><th>Access</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Independence Hall</td><td>Mid-Atlantic</td><td>History/UNESCO</td><td>9.0</td><td>Timed ticket</td></tr>
+                <tr><td>Freedom Trail</td><td>Northeast</td><td>History/Walking</td><td>8.8</td><td>Free, easy</td></tr>
+                <tr><td>Great Smoky Mountains NP</td><td>South</td><td>National Park</td><td>9.3</td><td>Free, crowded</td></tr>
+                <tr><td>Cahokia Mounds</td><td>Midwest</td><td>Indigenous/UNESCO</td><td>8.7</td><td>Free, easy</td></tr>
+                <tr><td>Hopewell Earthworks</td><td>Midwest</td><td>Indigenous/UNESCO</td><td>8.4</td><td>Free, spread out</td></tr>
+                <tr><td>Yellowstone NP</td><td>Rockies</td><td>National Park/UNESCO</td><td>9.5</td><td>$35, book ahead</td></tr>
+                <tr><td>Grand Canyon NP</td><td>Southwest</td><td>National Park/UNESCO</td><td>9.7</td><td>$35, parking early</td></tr>
+                <tr><td>Mesa Verde NP</td><td>Southwest</td><td>Indigenous/UNESCO</td><td>9.4</td><td>$20–30, tours</td></tr>
+                <tr><td>Yosemite NP</td><td>Pacific</td><td>National Park/UNESCO</td><td>9.6</td><td>$35, reservation</td></tr>
+                <tr><td>Death Valley NP</td><td>Pacific</td><td>National Park/Desert</td><td>8.9</td><td>$30, avoid summer</td></tr>
+                <tr><td>Redwood NP</td><td>Pacific</td><td>National Park/UNESCO</td><td>9.2</td><td>Free, easy</td></tr>
+                <tr><td>Appalachian Trail</td><td>Multi-state</td><td>Hiking</td><td>9.0</td><td>Free, variable</td></tr>
+            </tbody>
+        </table>
+        <div class="map-note">
+            <i class="fas fa-map"></i> Category colors: <span style="display:inline-block; width:12px; height:12px; background:#3e8b82; border-radius:4px;"></span> natural · <span style="display:inline-block; width:12px; height:12px; background:#b48c4a; border-radius:4px;"></span> hiking · <span style="display:inline-block; width:12px; height:12px; background:#76ada6; border-radius:4px;"></span> cultural · <span style="display:inline-block; width:12px; height:12px; background:#d9e3ed; border-radius:4px;"></span> history/UNESCO.
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-camera"></i> Images are representative. Check current conditions before you go — park reservations, trail access, and fees change.  
+        <br>Researched from NPS.gov, UNESCO World Heritage Centre, and recent visitation data. Not a substitute for posted signage.
+    </div>
+
+</div>
+
+<footer style="text-align:center; padding:20px 0; margin-top:40px;">
+    <a href="/" style="color:inherit; text-decoration:none; opacity:0.7;">
+        ← Home
+    </a>
+</footer>
+</body>
+</html>

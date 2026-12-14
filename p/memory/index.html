@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Play a quick game of Memory. Find all eight matching pairs.">
+  <title>Memory — Arcade</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #090d18;
+      --panel: #111827;
+      --line: #273449;
+      --text: #edf4ff;
+      --muted: #91a0b8;
+      --accent: #c084fc;
+      --cyan: #54f4dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      padding: 28px 18px;
+      background: radial-gradient(ellipse at 50% 40%, #14203a 0, transparent 58%), var(--background);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .game { width: min(100%, 620px); }
+    .topline, .controls, .help { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topline { margin-bottom: 20px; }
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 2px 0 0; font-size: clamp(30px, 7vw, 46px); font-weight: 800; letter-spacing: .13em; line-height: 1.1; }
+    .back { color: var(--muted); font-size: 14px; text-decoration: none; }
+    .back:hover, .back:focus-visible { color: var(--accent); }
+    .scorebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .stats { display: flex; gap: 28px; }
+    .stat { display: grid; }
+    .label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .value { color: var(--accent); font-size: 24px; font-variant-numeric: tabular-nums; font-weight: 750; line-height: 1.2; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 13px);
+    }
+    .card {
+      display: grid;
+      min-width: 0;
+      aspect-ratio: 1.18;
+      place-items: center;
+      padding: 0;
+      border: 1px solid #394765;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1a2840, #111a2b);
+      color: #b6c4df;
+      font-size: clamp(24px, 7vw, 40px);
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+    .card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); }
+    .card:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .card.revealed {
+      border-color: var(--accent);
+      background: #27203a;
+      color: #fff;
+      cursor: default;
+    }
+    .card.matched {
+      border-color: #54f4dc70;
+      background: #12302e;
+      color: var(--cyan);
+      cursor: default;
+    }
+    .controls { margin-top: 16px; }
+    #status { margin: 0; color: var(--muted); font-size: 14px; }
+    button#new-game {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--accent);
+      color: #1b1024;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button#new-game:hover { background: #d7adff; }
+    .help { margin-top: 16px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 560px) {
+      body { padding: 22px 14px; }
+      .topline { margin-bottom: 15px; }
+      .scorebar { padding: 10px 14px; }
+      .stats { gap: 18px; }
+      .card { border-radius: 9px; }
+      .controls { align-items: stretch; flex-direction: column; }
+      #new-game { width: 100%; }
+      .help { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <header class="topline">
+      <div><p class="eyebrow">One more round</p><h1>MEMORY</h1></div>
+      <a class="back" href="/">← Page directory</a>
+    </header>
+    <div class="scorebar" aria-label="Game progress">
+      <div class="stats">
+        <div class="stat"><span class="label">Moves</span><span class="value" id="moves" aria-live="polite">0</span></div>
+        <div class="stat"><span class="label">Pairs</span><span class="value" id="pairs" aria-live="polite">0 / 8</span></div>
+      </div>
+      <span class="label">Find the matches</span>
+    </div>
+    <section class="board" id="board" aria-label="Memory cards"></section>
+    <section class="controls" aria-label="Game controls">
+      <p id="status" role="status">Turn over two cards and find all eight pairs.</p>
+      <button id="new-game" type="button">New game</button>
+    </section>
+    <footer class="help">
+      <span>Tap or click a card to reveal it.</span>
+      <span>Fewer moves is better!</span>
+    </footer>
+  </main>
+  <script>
+    const board = document.querySelector("#board");
+    const movesLabel = document.querySelector("#moves");
+    const pairsLabel = document.querySelector("#pairs");
+    const status = document.querySelector("#status");
+    const symbols = ["🐙", "🚀", "🍓", "🪐", "🎧", "🐸", "🌈", "🍉"];
+    let cards = [];
+    let selected = [];
+    let moves = 0;
+    let matchedPairs = 0;
+    let locked = false;
+    let flipTimer = 0;
+
+    function shuffle(items) {
+      for (let index = items.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [items[index], items[other]] = [items[other], items[index]];
+      }
+      return items;
+    }
+
+    function updateCard(card) {
+      const visible = card.revealed || card.matched;
+      card.button.textContent = visible ? card.symbol : "?";
+      card.button.classList.toggle("revealed", card.revealed && !card.matched);
+      card.button.classList.toggle("matched", card.matched);
+      card.button.setAttribute("aria-label", visible ? `Card: ${card.symbol}` : "Hidden card");
+      card.button.setAttribute("aria-pressed", String(visible));
+      card.button.disabled = card.matched;
+    }
+
+    function newGame() {
+      window.clearTimeout(flipTimer);
+      selected = [];
+      moves = 0;
+      matchedPairs = 0;
+      locked = false;
+      movesLabel.textContent = "0";
+      pairsLabel.textContent = "0 / 8";
+      status.textContent = "Turn over two cards and find all eight pairs.";
+      cards = shuffle([...symbols, ...symbols].map((symbol, index) => ({
+        id: index,
+        symbol,
+        revealed: false,
+        matched: false,
+        button: null
+      })));
+      board.replaceChildren();
+      for (const card of cards) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "card";
+        button.textContent = "?";
+        button.setAttribute("aria-label", "Hidden card");
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => reveal(card));
+        card.button = button;
+        board.append(button);
+      }
+    }
+
+    function reveal(card) {
+      if (locked || card.revealed || card.matched) return;
+      card.revealed = true;
+      selected.push(card);
+      updateCard(card);
+      if (selected.length < 2) return;
+
+      moves++;
+      movesLabel.textContent = String(moves);
+      const [first, second] = selected;
+      if (first.symbol === second.symbol) {
+        first.matched = true;
+        second.matched = true;
+        updateCard(first);
+        updateCard(second);
+        matchedPairs++;
+        pairsLabel.textContent = `${matchedPairs} / 8`;
+        selected = [];
+        if (matchedPairs === symbols.length) {
+          status.textContent = `You found every pair in ${moves} ${moves === 1 ? "move" : "moves"}!`;
+        } else {
+          status.textContent = "It's a match! Find another pair.";
+        }
+        return;
+      }
+
+      locked = true;
+      status.textContent = "No match. Take another look.";
+      flipTimer = window.setTimeout(() => {
+        first.revealed = false;
+        second.revealed = false;
+        updateCard(first);
+        updateCard(second);
+        selected = [];
+        locked = false;
+        status.textContent = "Try another pair.";
+      }, 850);
+    }
+
+    document.querySelector("#new-game").addEventListener("click", newGame);
+    newGame();
+  </script>
+</body>
+</html>

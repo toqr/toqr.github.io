@@ -33,6 +33,24 @@ body::before{
     radial-gradient(520px 340px at 88% -8%,rgba(47,111,94,.07),transparent 70%),
     radial-gradient(460px 300px at 4% 4%,rgba(201,123,63,.06),transparent 72%);
 }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 @media(min-width:900px){.wrap{padding:0 40px}}
 
@@ -208,6 +226,7 @@ footer h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-tra
 
 <header class="topbar">
   <div class="wrap">
+    <a class="home-link" href="/">← Home</a>
     <div class="brand">Honolulu<span>.</span></div>
     <nav class="navlinks" id="nav">
       <a href="#scenes" title="Six neighborhood scenes">Scenes</a><a href="#distance" title="Drive times from Waikiki">Distance</a><a href="#downtown" title="Downtown &amp; the waterfront">Downtown</a>

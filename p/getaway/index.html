@@ -41,6 +41,24 @@ li{margin:.38em 0}
 .src{font-size:.9rem;color:#666}
 .top{font-size:.9rem;margin-top:1.7em}
 .top a{color:#797975}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
 footer{margin-top:3.5em;padding-top:1.1em;border-top:1px solid #e4e4e0;font-size:.9rem;color:#666}
 #lb{position:fixed;inset:0;z-index:60;background:#151515;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
 #lb[hidden]{display:none}
@@ -54,6 +72,7 @@ footer{margin-top:3.5em;padding-top:1.1em;border-top:1px solid #e4e4e0;font-size
 </head>
 <body>
 <header id="top">
+  <a class="home-link" href="/">← Home</a>
 <h1>Winter Getaway Guide</h1>
 </header>
 <nav><h2>Contents</h2>

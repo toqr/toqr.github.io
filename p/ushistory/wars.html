@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore American wars, military history, campaigns, battles, institutions, and constitutional war powers.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3C/svg%3E">
+  <link rel="stylesheet" href="presidents.css">
+  <link rel="stylesheet" href="wars.css">
+  <title>American Wars &amp; Military History | U.S. History</title>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <a class="back" href="index.html">← United States History Encyclopedia</a>
+    <p class="eyebrow">Conflict, citizenship, and military power · colonial era–present</p>
+    <h1>American Wars &amp; Military History</h1>
+    <p class="lede">Trace armed conflicts, military institutions, campaigns, and war powers across U.S. history—distinguishing declared wars from interventions, peace operations, and other deployments.</p>
+    <nav aria-label="Page sections" class="nav">
+      <a href="#conflicts">Conflicts</a><a href="#timeline">Timeline</a><a href="#compare">Compare</a>
+      <a href="#engagements">Campaigns &amp; battles</a><a href="#figures">Military figures</a>
+      <a href="#institutions">Institutions</a><a href="#war-powers">War powers</a>
+      <a href="#simulations">Simulations</a><a href="#sources">Sources</a>
+      <a href="atlas.html">Atlas</a><a href="presidents.html">Presidents</a>
+      <a href="congress.html">Congress</a><a href="supreme-court.html">Supreme Court</a>
+      <a href="timeline.html">Unified timeline</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <div class="notice"><strong>Research status and scope:</strong> authoritative military-history sites could not be accessed in this environment (DNS lookup failed for the Army history portal). Source URLs below are unaccessed research leads; conflict narratives and battle summaries are locally assembled and are not independently verified. Dates, casualty counts, treaty interpretations, and current operational status are intentionally qualified or omitted where not checked. Recent coverage is not a verified account of 2025–2026 developments.</div>
+  <section id="conflicts" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Conflict explorer</p><h2>Wars, interventions, and deployments</h2></div><span id="conflict-count" class="count"></span></div>
+    <p class="intro">Formal declarations are only one form of U.S. military action. This collection separately labels declared wars, undeclared conflicts, interventions, peace enforcement, and military assistance. Indigenous nations, civilians, and local political actors are represented as participants rather than background scenery.</p>
+    <div class="controls">
+      <label>Search conflicts<input id="conflict-search" type="search" placeholder="Conflict, place, administration, cause, or outcome"></label>
+      <label>Historical era<select id="conflict-era"><option value="">All eras</option></select></label>
+      <label>Conflict classification<select id="conflict-type"><option value="">All classifications</option></select></label>
+      <label>Status<select id="conflict-status"><option value="">All statuses</option></select></label>
+      <label>Outcome category<select id="conflict-outcome"><option value="">All outcomes</option></select></label>
+    </div>
+    <div class="wars-layout">
+      <div id="conflict-results" class="record-list" aria-live="polite"></div>
+      <article id="conflict-detail" class="panel detail-panel" aria-live="polite"><p>Select a conflict to view its background, objectives, outcomes, and connected records.</p></article>
+    </div>
+    <p class="data-note">Conflicts are a selected reference, not a complete catalog of military operations. The underlying encyclopedia conflict database also includes battle-level and regional conflict entries; this module preserves those IDs and adds a normalized overview for selected wars and deployments.</p>
+  </section>
+  <section id="timeline" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Chronology</p><h2>Military history timeline</h2></div><span id="timeline-count" class="count"></span></div>
+    <div class="time-control">
+      <label for="war-year">Explore year <strong id="war-year-label">1945</strong></label>
+      <input id="war-year" type="range" min="1636" max="2026" value="1945" step="1">
+      <div class="time-years"><span>1636</span><span>1775</span><span>1861</span><span>1941</span><span>2026</span></div>
+    </div>
+    <div id="timeline-results" class="timeline-list"></div>
+    <p class="data-note">The slider filters by the year ranges represented in this selected dataset. It does not imply continuous conflict coverage for every year.</p>
+  </section>
+  <section id="compare" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Historical comparison</p><h2>Compare conflicts</h2></div></div>
+    <p class="intro">Compare descriptions and classification, not a numerical score or ranking. Duration is calculated from the year fields in this locally assembled dataset.</p>
+    <div class="controls">
+      <label>Conflict A<select id="compare-conflict-a"></select></label>
+      <label>Conflict B<select id="compare-conflict-b"></select></label>
+    </div>
+    <div id="conflict-comparison" class="comparison-grid"></div>
+  </section>
+  <section id="engagements" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Operations and engagements</p><h2>Campaigns and battles</h2></div><span id="engagement-count" class="count"></span></div>
+    <div class="controls">
+      <label>Search campaigns and battles<input id="engagement-search" type="search" placeholder="Name, force, location, or significance"></label>
+      <label>Type<select id="engagement-type"><option value="">All types</option></select></label>
+      <label>Associated conflict<select id="engagement-conflict"><option value="">All conflicts</option></select></label>
+    </div>
+    <div id="engagement-results" class="record-list"></div>
+    <p class="data-note">This list focuses on selected engagements. Geographic links use existing atlas location IDs only; no new coordinates are created here. Locations and battle boundaries are approximate where the atlas says so.</p>
+  </section>
+  <section id="figures" class="section">
+    <div class="section-heading"><div><p class="eyebrow">People in military history</p><h2>Military and civilian figures</h2></div><span id="figure-count" class="count"></span></div>
+    <div class="controls">
+      <label>Search figures<input id="figure-search" type="search" placeholder="Name, role, period, or conflict"></label>
+      <label>Associated conflict<select id="figure-conflict"><option value="">All conflicts</option></select></label>
+    </div>
+    <div id="figure-results" class="record-list"></div>
+    <div id="unresolved-figures" class="callout"></div>
+  </section>
+  <section id="institutions" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Organization and service</p><h2>Military institutions</h2></div><span id="institution-count" class="count"></span></div>
+    <label class="search-label">Search institutions<input id="institution-search" type="search" placeholder="Army, Navy, Guard, Space Force, draft, civilian control"></label>
+    <div id="institution-results" class="entry-list"></div>
+  </section>
+  <section id="war-powers" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Constitutional and legal framework</p><h2>War powers, oversight, and civil liberties</h2></div><span id="war-powers-count" class="count"></span></div>
+    <label class="search-label">Search war-powers topics<input id="war-powers-search" type="search" placeholder="Congress, Commander in Chief, AUMF, treaties, habeas corpus"></label>
+    <div id="war-powers-results" class="entry-list"></div>
+    <p class="data-note">The scope of presidential and congressional authority is contested. This section links existing constitutional records and Supreme Court case IDs; it does not offer legal advice or claim every deployment has a settled authorization.</p>
+  </section>
+  <section id="simulations" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive learning</p><h2>Military history simulations</h2></div></div>
+    <p class="intro">These are simplified educational scenarios. Any numeric outputs in mobilization are illustrative units chosen by the user, not historical statistics or cost estimates.</p>
+    <div class="sim-grid">
+      <form id="war-powers-simulation" class="sim-card">
+        <h3>1. War powers scenario</h3><p>Consider a hypothetical overseas emergency and the constitutional roles of the elected branches.</p>
+        <label>Congressional action<select id="wp-congress"><option value="authorize">Congress passes a specific authorization</option><option value="oppose">Congress opposes the proposed operation</option><option value="silent">Congress has not passed a specific authorization</option></select></label>
+        <label>Presidential action<select id="wp-president"><option value="limited">President orders a limited operation and reports to Congress</option><option value="extended">President continues operations beyond an initial response</option><option value="withdraw">President ends the operation</option></select></label>
+        <label>Reported hostilities<select id="wp-hostilities"><option value="unclear">Scope of hostilities is disputed</option><option value="active">U.S. forces are engaged in sustained hostilities</option><option value="support">U.S. provides logistics and intelligence support</option></select></label>
+        <button type="submit">Explore institutional outcomes</button><output id="wp-result" aria-live="polite"></output>
+      </form>
+      <form id="mobilization-simulation" class="sim-card">
+        <h3>2. Mobilization tradeoffs</h3><p>Allocate hypothetical capacity points among personnel, production, logistics, and public spending.</p>
+        <label>Available capacity points<input id="mob-total" type="number" min="20" max="200" value="100"></label>
+        <label>Personnel allocation<input id="mob-personnel" type="number" min="0" max="100" value="30"></label>
+        <label>Industrial production<input id="mob-industry" type="number" min="0" max="100" value="30"></label>
+        <label>Logistics allocation<input id="mob-logistics" type="number" min="0" max="100" value="25"></label>
+        <label>Fiscal reserve<input id="mob-reserve" type="number" min="0" max="100" value="15"></label>
+        <button type="submit">Evaluate allocation</button><output id="mob-result" aria-live="polite"></output>
+      </form>
+      <form id="diplomacy-simulation" class="sim-card">
+        <h3>3. Alliance and diplomacy</h3><p>Explore how commitments and differing objectives can strengthen or strain a hypothetical coalition.</p>
+        <label>Scenario<select id="diplomacy-scenario"><option value="revolution">Revolutionary alliance</option><option value="world-war">World-war coalition</option><option value="coalition">Contemporary multilateral operation</option></select></label>
+        <label>Diplomatic approach<select id="diplomacy-approach"><option value="consult">Consult partners and negotiate shared aims</option><option value="unilateral">Act first and seek support later</option><option value="limited">Limit aims and define an exit condition</option></select></label>
+        <label>Coalition mandate<select id="diplomacy-mandate"><option value="broad">Broad shared mandate</option><option value="narrow">Narrow national mandate</option><option value="unclear">No agreed mandate</option></select></label>
+        <button type="submit">Explore diplomatic tradeoffs</button><output id="diplomacy-result" aria-live="polite"></output>
+      </form>
+      <form id="civil-liberties-simulation" class="sim-card">
+        <h3>4. Civil liberties during wartime</h3><p>Compare a hypothetical restriction with constitutional review and selected historical precedents.</p>
+        <label>Government measure<select id="rights-measure"><option value="speech">Restrict criticism of a military policy</option><option value="detention">Detain a person without an ordinary criminal trial</option><option value="search">Conduct a security search without an individualized warrant</option></select></label>
+        <label>Review setting<select id="rights-review"><option value="ordinary">Ordinary courts are open and can hear the claim</option><option value="closed">The person is held where ordinary courts cannot readily hear the claim</option></select></label>
+        <button type="submit">Explore rights and review</button><output id="rights-result" aria-live="polite"></output>
+      </form>
+      <form id="conflict-comparison-simulation" class="sim-card">
+        <h3>5. Conflict comparison exercise</h3><p>Compare two historical records by authorization, objectives, duration, domestic consequences, diplomacy, and outcome.</p>
+        <label>First conflict<select id="sim-conflict-a"></select></label>
+        <label>Second conflict<select id="sim-conflict-b"></select></label>
+        <button type="submit">Compare selected conflicts</button><output id="sim-comparison-result" aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+  <section id="sources" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Research trail</p><h2>Sources and verification status</h2></div><span id="source-count" class="count"></span></div>
+    <p class="callout">All links are marked as research leads unless specifically noted otherwise. The Army Center of Military History address was requested and failed DNS lookup; other portals were not accessed in this task. Source existence is not evidence that a specific claim was checked.</p>
+    <div id="source-list" class="entry-list"></div>
+  </section>
+  <footer class="footer"><p><a href="index.html">Encyclopedia</a> · <a href="timeline.html">Unified history timeline</a> · <a href="atlas.html">Historical atlas</a> · <a href="presidents.html">Presidential history</a> · <a href="congress.html">Congressional history</a> · <a href="supreme-court.html">Supreme Court history</a></p><p>Historical summaries distinguish facts from interpretation where possible and should be checked against primary records and scholarship before citation.</p></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/events.js"></script>
+<script src="data/figures.js"></script>
+<script src="data/legislation.js"></script>
+<script src="data/conflicts.js"></script>
+<script src="data/documents.js"></script>
+<script src="data/presidents.js"></script>
+<script src="data/parties.js"></script>
+<script src="data/constitution.js"></script>
+<script src="data/congressional-sessions.js"></script>
+<script src="data/congressional-sources.js"></script>
+<script src="data/congressional-legislation.js"></script>
+<script src="data/congressional-conflicts.js"></script>
+<script src="data/supreme-cases.js"></script>
+<script src="data/military-sources.js"></script>
+<script src="data/military-conflicts.js"></script>
+<script src="data/military-engagements.js"></script>
+<script src="data/military-figures.js"></script>
+<script src="data/military-institutions.js"></script>
+<script src="data/military-war-powers.js"></script>
+<script src="wars.js"></script>
+</body>
+</html>

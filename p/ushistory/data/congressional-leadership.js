@@ -1,0 +1,108 @@
+(() => {
+const US_CONGRESSIONAL_LEADERSHIP_ROWS = [
+["speaker-muhlenberg","Frederick Muhlenberg","House","Speaker",1789,1791,"Federalist"],
+["speaker-clay-1811","Henry Clay","House","Speaker",1811,1820,"Democratic-Republican / Whig"],
+["speaker-stevenson","Andrew Stevenson","House","Speaker",1827,1834,"Democratic"],
+["speaker-polk","James K. Polk","House","Speaker",1835,1839,"Democratic"],
+["speaker-cobb","Howell Cobb","House","Speaker",1849,1851,"Democratic"],
+["speaker-banks","Nathaniel P. Banks","House","Speaker",1856,1857,"American / Republican"],
+["speaker-orr","James L. Orr","House","Speaker",1857,1859,"Democratic"],
+["speaker-pennington","William Pennington","House","Speaker",1860,1861,"Republican"],
+["speaker-colfax","Schuyler Colfax","House","Speaker",1863,1869,"Republican"],
+["speaker-blaine","James G. Blaine","House","Speaker",1869,1875,"Republican"],
+["speaker-randall","Samuel J. Randall","House","Speaker",1876,1881,"Democratic"],
+["speaker-keifer","J. Warren Keifer","House","Speaker",1881,1883,"Republican"],
+["speaker-carlisle","John G. Carlisle","House","Speaker",1883,1889,"Democratic"],
+["speaker-reed-first","Thomas B. Reed","House","Speaker",1889,1891,"Republican"],
+["speaker-crisp","Charles F. Crisp","House","Speaker",1891,1895,"Democratic"],
+["speaker-reed-second","Thomas B. Reed","House","Speaker",1895,1899,"Republican"],
+["speaker-cannon","Joseph G. Cannon","House","Speaker",1903,1911,"Republican"],
+["speaker-clark","Champ Clark","House","Speaker",1911,1919,"Democratic"],
+["speaker-gillett","Frederick H. Gillett","House","Speaker",1919,1925,"Republican"],
+["speaker-longworth","Nicholas Longworth","House","Speaker",1925,1931,"Republican"],
+["speaker-garner","John Nance Garner","House","Speaker",1931,1933,"Democratic"],
+["speaker-rainey","Henry T. Rainey","House","Speaker",1933,1934,"Democratic"],
+["speaker-byrns","Joseph W. Byrns","House","Speaker",1935,1936,"Democratic"],
+["speaker-bankhead","William B. Bankhead","House","Speaker",1936,1940,"Democratic"],
+["speaker-rayburn-1","Sam Rayburn","House","Speaker",1940,1947,"Democratic"],
+["speaker-martin-1","Joseph W. Martin Jr.","House","Speaker",1947,1949,"Republican"],
+["speaker-rayburn-2","Sam Rayburn","House","Speaker",1949,1953,"Democratic"],
+["speaker-martin-2","Joseph W. Martin Jr.","House","Speaker",1953,1955,"Republican"],
+["speaker-rayburn-3","Sam Rayburn","House","Speaker",1955,1961,"Democratic"],
+["speaker-mccormack","John W. McCormack","House","Speaker",1962,1971,"Democratic"],
+["speaker-albert","Carl Albert","House","Speaker",1971,1977,"Democratic"],
+["speaker-oneill","Tip O'Neill","House","Speaker",1977,1987,"Democratic"],
+["speaker-wright","Jim Wright","House","Speaker",1987,1989,"Democratic"],
+["speaker-foley","Tom Foley","House","Speaker",1989,1995,"Democratic"],
+["speaker-gingrich","Newt Gingrich","House","Speaker",1995,1999,"Republican"],
+["speaker-hastert","Dennis Hastert","House","Speaker",1999,2007,"Republican"],
+["speaker-pelosi-1","Nancy Pelosi","House","Speaker",2007,2011,"Democratic"],
+["speaker-boehner","John Boehner","House","Speaker",2011,2015,"Republican"],
+["speaker-ryan","Paul Ryan","House","Speaker",2015,2019,"Republican"],
+["speaker-pelosi-2","Nancy Pelosi","House","Speaker",2019,2023,"Democratic"],
+["speaker-mccarthy","Kevin McCarthy","House","Speaker",2023,2023,"Republican"],
+["speaker-johnson","Mike Johnson","House","Speaker",2023,2026,"Republican"],
+["house-minority-rhodes","John Rhodes","House","Minority Leader",1973,1981,"Republican"],
+["house-minority-michel","Bob Michel","House","Minority Leader",1981,1995,"Republican"],
+["house-minority-gephardt","Dick Gephardt","House","Minority Leader",1995,2003,"Democratic"],
+["house-minority-pelosi","Nancy Pelosi","House","Minority Leader",2003,2007,"Democratic"],
+["house-minority-boehner","John Boehner","House","Minority Leader",2007,2011,"Republican"],
+["house-minority-pelosi-2","Nancy Pelosi","House","Minority Leader",2011,2019,"Democratic"],
+["house-minority-mccarthy","Kevin McCarthy","House","Minority Leader",2019,2023,"Republican"],
+["house-minority-jeffries","Hakeem Jeffries","House","Minority Leader",2023,2026,"Democratic"],
+["senate-leader-lodge","Henry Cabot Lodge","Senate","Majority Leader",1919,1924,"Republican"],
+["senate-leader-curtis","Charles Curtis","Senate","Majority Leader",1925,1929,"Republican"],
+["senate-leader-watson","James E. Watson","Senate","Majority Leader",1929,1933,"Republican"],
+["senate-leader-robinson","Joseph T. Robinson","Senate","Majority Leader",1933,1937,"Democratic"],
+["senate-leader-barkley","Alben W. Barkley","Senate","Majority Leader",1937,1949,"Democratic"],
+["senate-leader-lucas","Scott W. Lucas","Senate","Majority Leader",1949,1951,"Democratic"],
+["senate-leader-mcfarland","Ernest W. McFarland","Senate","Majority Leader",1951,1953,"Democratic"],
+["senate-leader-johnson","Lyndon B. Johnson","Senate","Majority Leader",1953,1961,"Democratic"],
+["senate-leader-mansfield","Mike Mansfield","Senate","Majority Leader",1961,1977,"Democratic"],
+["senate-leader-byrd","Robert C. Byrd","Senate","Majority Leader",1977,1981,"Democratic"],
+["senate-leader-baker","Howard Baker","Senate","Majority Leader",1981,1985,"Republican"],
+["senate-leader-dole","Bob Dole","Senate","Majority Leader",1985,1987,"Republican"],
+["senate-leader-byrd-2","Robert C. Byrd","Senate","Majority Leader",1987,1989,"Democratic"],
+["senate-leader-mitchell","George J. Mitchell","Senate","Majority Leader",1989,1995,"Democratic"],
+["senate-leader-dole-2","Bob Dole","Senate","Majority Leader",1995,1996,"Republican"],
+["senate-leader-lott","Trent Lott","Senate","Majority Leader",1996,2001,"Republican"],
+["senate-leader-daschle","Tom Daschle","Senate","Majority Leader",2001,2003,"Democratic"],
+["senate-leader-frist","Bill Frist","Senate","Majority Leader",2003,2007,"Republican"],
+["senate-leader-reid","Harry Reid","Senate","Majority Leader",2007,2015,"Democratic"],
+["senate-leader-mcconnell","Mitch McConnell","Senate","Majority Leader",2015,2021,"Republican"],
+["senate-leader-schumer","Chuck Schumer","Senate","Majority Leader",2021,2025,"Democratic"],
+["senate-leader-thune","John Thune","Senate","Majority Leader",2025,2026,"Republican"],
+["senate-minority-schumer","Chuck Schumer","Senate","Minority Leader",2025,2026,"Democratic"],
+["senate-minority-mcconnell","Mitch McConnell","Senate","Minority Leader",2021,2025,"Republican"],
+["protemp-byrd","Robert C. Byrd","Senate","President pro tempore",1989,2010,"Democratic"],
+["protemp-leahy","Patrick Leahy","Senate","President pro tempore",2012,2015,"Democratic"],
+["protemp-grassley","Chuck Grassley","Senate","President pro tempore",2019,2021,"Republican"],
+["protemp-murray","Patty Murray","Senate","President pro tempore",2023,2025,"Democratic"],
+["protemp-grassley-2","Chuck Grassley","Senate","President pro tempore",2025,2026,"Republican"],
+["figure-henry-clay","Henry Clay","House and Senate","Congressional figure",1806,1852,"Democratic-Republican / Whig"],
+["figure-jq-adams","John Quincy Adams","House","Congressional figure",1831,1848,"National Republican / Whig"],
+["figure-thaddeus-stevens","Thaddeus Stevens","House","Congressional figure",1849,1868,"Republican"],
+["figure-barbara-jordan","Barbara Jordan","House","Congressional figure",1973,1979,"Democratic"],
+["figure-john-lewis","John Lewis","House","Congressional figure",1987,2020,"Democratic"],
+["figure-daniel-webster","Daniel Webster","House and Senate","Congressional figure",1813,1852,"Federalist / Whig"]
+];
+
+window.US_CONGRESSIONAL_LEADERSHIP = US_CONGRESSIONAL_LEADERSHIP_ROWS.map(row => {
+  const [id,name,chamber,office,startYear,endYear,party] = row;
+  const linkedFigures = window.US_HISTORY_FIGURES
+    .filter(figure => figure.name.toLowerCase() === name.toLowerCase())
+    .map(figure => figure.id);
+  const linkedPresidents = window.US_PRESIDENTS
+    .filter(president => president.name.toLowerCase() === name.toLowerCase())
+    .map(president => president.id);
+  return {
+    id,name,chamber,office,startYear,endYear,party,
+    linkedFigureIds:linkedFigures,
+    linkedPresidentIds:linkedPresidents,
+    sourceIds:chamber === "Senate" || chamber === "House and Senate"
+      ? ["senate-leadership-chronology","congress-index"]
+      : ["house-party-divisions","house-session-history"],
+    verificationStatus:"Selected leadership chronology; dates, titles, and party affiliations require official record verification."
+  };
+});
+})();

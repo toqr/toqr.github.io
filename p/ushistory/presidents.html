@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore U.S. presidents, presidential elections, constitutional history, political parties, and an educational government simulator.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presidents.css">
+  <title>Presidential History &amp; Government Simulator | U.S. History</title>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <a class="back" href="index.html">← United States History Encyclopedia</a>
+    <p class="eyebrow">A companion reference · 1789–present</p>
+    <h1>Presidential History &amp; Government Simulator</h1>
+    <p class="lede">Browse all 45 people who have served as president, compare the 60 presidential elections from 1788 through 2024, and explore how constitutional processes work.</p>
+    <nav aria-label="Page sections" class="nav">
+      <a href="#presidents">Presidents</a><a href="#elections">Elections</a><a href="#government">Government simulator</a>
+      <a href="#constitution">Constitution</a><a href="#parties">Parties</a><a href="#timeline">Timeline</a><a href="#economy">Economic history</a>
+      <a href="congress.html">Congressional history</a>
+      <a href="supreme-court.html">Supreme Court &amp; judicial history</a>
+      <a href="wars.html">American wars &amp; military history</a>
+      <a href="timeline.html">Unified history timeline</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <div class="notice"><strong>Research note:</strong> this is a locally assembled educational summary, not newly verified external research. Electoral records here give leading Electoral College totals only; popular-vote and state-level results are not supplied. Verify historical claims against primary records before citation.</div>
+  <section id="presidents" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Executive branch</p><h2>Presidential directory</h2></div><span id="president-count" class="count"></span></div>
+    <div class="controls">
+      <label>Find a president<input id="president-search" type="search" placeholder="Name, party, policy, or issue"></label>
+      <label>Select a president<select id="president-select"></select></label>
+      <label>Compare with<select id="president-compare"></select></label>
+    </div>
+    <div id="president-cards" class="president-grid"></div>
+    <div class="data-note">Portraits are omitted because no image-source verification was conducted. Party labels describe the affiliation relevant to each administration and do not imply continuity with current platforms.</div>
+  </section>
+  <section id="elections" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Electoral history</p><h2>Presidential election explorer</h2></div><span id="election-count" class="count"></span></div>
+    <div class="controls"><label>Election year<select id="election-select"></select></label><label>Compare to another year<select id="election-compare"></select></label></div>
+    <div id="election-results" class="panel"></div>
+    <div id="election-comparison" class="panel"></div>
+    <div class="callout"><strong>Limits of this dataset:</strong> state-by-state outcomes, maps, popular-vote totals, and complete candidate slates are not represented. Early elections used changing rules and incomplete popular-vote returns; no values are inferred.</div>
+  </section>
+  <section id="government" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive learning</p><h2>Federal government simulator</h2></div></div>
+    <p class="intro">Try simplified scenarios to see how institutional checks interact. This simulation models thresholds using full chamber membership for teaching purposes. It is not a complete account of constitutional law, chamber procedure, or legal advice.</p>
+    <div class="sim-grid">
+      <form id="bill-simulator" class="sim-card">
+        <h3>Bill and veto</h3><p>Enter votes for a hypothetical bill.</p>
+        <label>House votes in favor<input id="house-votes" type="number" min="0" max="435" value="250"></label>
+        <label>Senate votes in favor<input id="senate-votes" type="number" min="0" max="100" value="60"></label>
+        <label>President's action<select id="presidential-action"><option value="sign">Signs</option><option value="veto">Vetoes</option></select></label>
+        <button type="submit">Run bill scenario</button><output id="bill-result" aria-live="polite"></output>
+      </form>
+      <form id="appointment-simulator" class="sim-card">
+        <h3>Cabinet appointment</h3><p>The President nominates; the Senate considers confirmation.</p>
+        <label>Senate votes to confirm<input id="confirmation-votes" type="number" min="0" max="100" value="52"></label>
+        <button type="submit">Run appointment scenario</button><output id="appointment-result" aria-live="polite"></output>
+      </form>
+      <form id="impeachment-simulator" class="sim-card">
+        <h3>Impeachment and conviction</h3><p>The House impeaches by simple majority; Senate conviction requires two thirds of members present. This scenario assumes all 100 senators participate.</p>
+        <label>House votes to impeach<input id="impeachment-house" type="number" min="0" max="435" value="218"></label>
+        <label>Senate votes to convict<input id="impeachment-senate" type="number" min="0" max="100" value="67"></label>
+        <button type="submit">Run impeachment scenario</button><output id="impeachment-result" aria-live="polite"></output>
+      </form>
+      <form id="amendment-simulator" class="sim-card">
+        <h3>Constitutional amendment</h3><p>Proposal requires two thirds of both chambers; ratification requires three fourths of states.</p>
+        <label>House proposal votes<input id="amendment-house" type="number" min="0" max="435" value="300"></label>
+        <label>Senate proposal votes<input id="amendment-senate" type="number" min="0" max="100" value="70"></label>
+        <label>States ratifying<input id="amendment-states" type="number" min="0" max="50" value="38"></label>
+        <button type="submit">Run amendment scenario</button><output id="amendment-result" aria-live="polite"></output>
+      </form>
+      <form id="review-simulator" class="sim-card">
+        <h3>Judicial review</h3><p>Explore a simplified court decision about a hypothetical law.</p>
+        <label>Hypothetical law<input id="review-law" type="text" value="A federal statute"></label>
+        <label>Illustrative court outcome<select id="review-outcome"><option value="uphold">Uphold the law</option><option value="strike">Find it unconstitutional</option></select></label>
+        <button type="submit">Show institutional effect</button><output id="review-result" aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+  <section id="constitution" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Constitutional reference</p><h2>Articles, amendments, and principles</h2></div><span id="constitution-count" class="count"></span></div>
+    <label class="search-label">Filter constitutional entries<input id="constitution-search" type="search" placeholder="Search article, amendment, right, principle"></label>
+    <div id="constitution-list" class="entry-list"></div>
+  </section>
+  <section id="parties" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Political development</p><h2>Party evolution</h2></div></div>
+    <p class="intro">Party names and coalitions changed over time. This overview treats realignments as historical processes, not as evidence that past and present platforms are identical.</p>
+    <div id="party-list" class="party-grid"></div>
+  </section>
+  <section id="timeline" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Chronology</p><h2>Presidential administrations</h2></div><span id="administration-count" class="count"></span></div>
+    <label class="search-label">Find an administration<input id="administration-search" type="search" placeholder="President, party, or year"></label>
+    <div id="administration-list" class="timeline-list"></div>
+  </section>
+  <section id="economy" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Economic history</p><h2>Crises, transformations, and policy</h2></div></div>
+    <p class="callout">No fabricated statistical series: this explorer uses qualitative context and marks where quantitative verification is needed. It is not an administration-by-administration economic scorecard.</p>
+    <div id="economy-list" class="entry-list"></div>
+  </section>
+  <footer class="footer"><p><a href="index.html">Return to the encyclopedia</a> · <a href="timeline.html">Unified history timeline</a> · <a href="atlas.html">Explore the historical atlas</a> · <a href="congress.html">Explore congressional history</a> · <a href="supreme-court.html">Explore Supreme Court and judicial history</a> · <a href="wars.html">Explore American wars and military history</a></p><p>Historical summaries are not a substitute for primary documents, official returns, or scholarly interpretation.</p></footer>
+</main>
+<script src="data/presidents.js"></script>
+<script src="data/elections.js"></script>
+<script src="data/administrations.js"></script>
+<script src="data/parties.js"></script>
+<script src="data/constitution.js"></script>
+<script src="data/economic-history.js"></script>
+<script src="presidents.js"></script>
+</body>
+</html>

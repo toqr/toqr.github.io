@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a unified chronological index of U.S. history records, from Indigenous North America through the present.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presidents.css">
+  <link rel="stylesheet" href="timeline.css">
+  <title>Unified U.S. History Timeline</title>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <a class="back" href="index.html">← United States History Encyclopedia</a>
+    <p class="eyebrow">A connected chronology · Indigenous North America through the present</p>
+    <h1>Unified American History Timeline</h1>
+    <p class="lede">Browse dated records from the encyclopedia and its presidential, congressional, judicial, military, legislative, and geographic modules. Each result points back to its authoritative platform record.</p>
+    <nav aria-label="Page sections" class="nav">
+      <a href="#explorer">Timeline explorer</a><a href="#entry-detail">Selected record</a>
+      <a href="#comparison">Compare periods</a><a href="#presidential-view">Presidential timeline</a>
+      <a href="#cause-effect">Documented connections</a><a href="#density">Dataset density</a>
+      <a href="#multi-category">Multiple categories</a>
+      <a href="index.html">Encyclopedia</a><a href="presidents.html">Presidents</a>
+      <a href="congress.html">Congress</a><a href="supreme-court.html">Supreme Court</a>
+      <a href="wars.html">Wars and military history</a><a href="atlas.html">Atlas</a>
+    </nav>
+  </div>
+</header>
+<main class="shell timeline-shell">
+  <div class="notice"><strong>Dataset scope:</strong> this is a navigational index of the records currently available in the platform, not a complete history or a measure of historical importance. Dates retain their source precision; year-only and approximate dates are not converted into invented days. Research status follows the source record and does not imply independent verification by this timeline.</div>
+
+  <section id="explorer" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Chronological discovery</p><h2>Explore records</h2></div><span id="timeline-count" class="count" aria-live="polite"></span></div>
+    <div class="timeline-presets" aria-label="Useful timeline views">
+      <button type="button" data-view="all" aria-pressed="true">All history</button>
+      <button type="button" data-view="political">Political history</button>
+      <button type="button" data-view="military">Military history</button>
+      <button type="button" data-view="legal">Legal and constitutional</button>
+      <button type="button" data-view="presidential">Presidential</button>
+      <button type="button" data-view="congressional">Congressional</button>
+      <button type="button" data-view="economic-social">Economic and social</button>
+    </div>
+    <div class="timeline-controls">
+      <label class="wide-control">Search titles, descriptions, people, laws, cases, and modules
+        <input id="timeline-search" type="search" placeholder="Try “Reconstruction”, “Voting Rights Act”, or a figure's name">
+      </label>
+      <label>Historical era<select id="era-filter"><option value="">All eras</option></select></label>
+      <label>Category<select id="category-filter"><option value="">All categories</option></select></label>
+      <label>Source module<select id="module-filter"><option value="">All modules</option></select></label>
+      <label>From year<input id="year-from" type="number" inputmode="numeric" placeholder="Earliest" min="0" max="2026"></label>
+      <label>Through year<input id="year-to" type="number" inputmode="numeric" placeholder="Latest" min="0" max="2026"></label>
+      <label>Decade<select id="decade-jump"><option value="">Choose a decade</option></select></label>
+      <label>Jump to year<input id="year-jump" type="number" inputmode="numeric" min="0" max="2026" placeholder="e.g. 1776"></label>
+      <button id="apply-year" type="button">Show year</button>
+      <label>President or administration<select id="president-filter"><option value="">All presidents</option></select></label>
+      <label>Congress<select id="congress-filter"><option value="">All Congresses</option></select></label>
+      <label>War or conflict<select id="conflict-filter"><option value="">All conflicts</option></select></label>
+      <label>Geographic region<select id="region-filter"><option value="">All regions</option></select></label>
+      <label>Historical figure<select id="figure-filter"><option value="">All figures</option></select></label>
+      <label>Legal / constitutional<select id="legal-filter"><option value="">All records</option><option value="legal">Legal or constitutional</option><option value="constitutional">Constitutional only</option></select></label>
+      <label>Verification status<select id="verification-filter"><option value="">All statuses</option></select></label>
+    </div>
+    <div class="filter-actions">
+      <button id="clear-search" type="button">Clear search only</button>
+      <button id="clear-years" type="button">Clear year range only</button>
+      <button id="clear-filters" type="button">Clear all filters</button>
+      <span id="year-range-status" role="status"></span>
+    </div>
+    <div class="timeline-layout">
+      <div>
+        <div class="list-heading"><h3>Chronological records</h3><span id="page-status" aria-live="polite"></span></div>
+        <ol id="timeline-list" class="timeline-list" aria-label="Filtered historical records"></ol>
+        <div class="pagination">
+          <button id="previous-page" type="button">Previous records</button>
+          <button id="next-page" type="button">Next records</button>
+        </div>
+      </div>
+      <aside class="timeline-detail" aria-label="Selected record">
+        <p>Select a record to see its date, context, relationships, and original source module.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="entry-detail" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Record detail</p><h2>Historical relationships</h2></div></div>
+    <p class="intro">The selected record's source data remains authoritative. Explicit source-recorded links are distinguished from administration or congressional overlap, which indicates chronology—not causation.</p>
+    <div id="relationship-explorer" class="relationship-explorer" aria-live="polite"><p>Select a timeline entry to inspect its connections.</p></div>
+  </section>
+
+  <section id="comparison" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive feature 1</p><h2>Compare historical periods</h2></div></div>
+    <p class="intro">Compare the records represented in two selectable platform eras. Counts describe database coverage, not the actual amount or importance of historical activity.</p>
+    <div class="tool-controls">
+      <label>First period<select id="compare-era-a"></select></label>
+      <label>Second period<select id="compare-era-b"></select></label>
+      <button id="run-comparison" type="button">Compare periods</button>
+    </div>
+    <div id="comparison-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section id="presidential-view" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive feature 2</p><h2>Presidential timeline</h2></div></div>
+    <p class="intro">Records are selected by their linked president or by dates overlapping an administration. Chronological overlap does not establish presidential responsibility or a causal relationship.</p>
+    <div class="tool-controls"><label>Administration<select id="administration-select"></select></label></div>
+    <div id="presidential-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section id="cause-effect" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive feature 3</p><h2>Documented connections and chronology</h2></div></div>
+    <p class="intro">Only relationships recorded in an existing source record are described as linked. Nearby entries are displayed separately as chronological context; sequence alone does not prove cause and effect.</p>
+    <div class="tool-controls"><label>Choose a record<select id="cause-entry-select"></select></label></div>
+    <div id="cause-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section id="density" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive feature 4</p><h2>Historical density in this dataset</h2></div></div>
+    <p class="intro"><strong>This view counts records currently in the platform, not historical activity, intensity, or significance.</strong> Approximate and year-only records with a known decade are grouped for display; upper-bound-only dates such as “before 1100” are omitted from decade counts.</p>
+    <div class="tool-controls">
+      <label>Start decade<select id="density-start"></select></label>
+      <label>End decade<select id="density-end"></select></label>
+      <label>Category<select id="density-category"><option value="">All categories</option></select></label>
+    </div>
+    <div id="density-output" class="density-chart" role="img" aria-label="Counts of platform records grouped by decade"></div>
+  </section>
+
+  <section id="multi-category" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive feature 5</p><h2>Multi-category timeline</h2></div></div>
+    <p class="intro">Select several categories to display their records together in chronological order and inspect where the platform's records overlap.</p>
+    <fieldset class="category-picker"><legend>Categories to display</legend><div id="multi-category-options"></div></fieldset>
+    <div class="tool-controls"><button id="select-all-categories" type="button">Select all</button><button id="clear-categories" type="button">Clear selection</button></div>
+    <div id="multi-category-output" class="tool-output" aria-live="polite"></div>
+  </section>
+
+  <section id="data-notes" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Method and limitations</p><h2>How this timeline is assembled</h2></div></div>
+    <div class="notice">
+      <p>The timeline projects dated records from the platform's existing datasets. Exact shared IDs are grouped into one entry with multiple source references; each source record remains attached, and date disagreements or alternate titles are reported rather than silently discarded. Presidential profiles, atlas locations, political parties, and source indexes enrich relationships but do not receive fabricated event dates. Records without an interpretable date are excluded with a reason.</p>
+      <p>Era boundaries are navigational groupings, not fixed historical truths. Events can cross boundaries and categories. Annual congressional session slots are represented by their existing Congress-term record; they are not asserted to be a complete official session calendar.</p>
+      <p id="coverage-summary"></p>
+      <p>Research status and citations reflect the existing records. No source is considered independently accessed merely because it has a URL. See each original module for its specific verification notes.</p>
+    </div>
+  </section>
+  <footer class="footer"><p><a href="index.html">Encyclopedia</a> · <a href="presidents.html">Presidential history</a> · <a href="congress.html">Congressional history</a> · <a href="supreme-court.html">Supreme Court history</a> · <a href="wars.html">Military history</a> · <a href="atlas.html">Historical atlas</a></p><p>Dates and summaries are navigational aids; consult original records and scholarship for research.</p></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/periods.js"></script>
+<script src="data/events.js"></script>
+<script src="data/figures.js"></script>
+<script src="data/legislation.js"></script>
+<script src="data/conflicts.js"></script>
+<script src="data/documents.js"></script>
+<script src="data/locations.js"></script>
+<script src="data/presidents.js"></script>
+<script src="data/elections.js"></script>
+<script src="data/administrations.js"></script>
+<script src="data/parties.js"></script>
+<script src="data/constitution.js"></script>
+<script src="data/economic-history.js"></script>
+<script src="data/congressional-sessions.js"></script>
+<script src="data/congressional-sources.js"></script>
+<script src="data/congressional-leadership.js"></script>
+<script src="data/congressional-legislation.js"></script>
+<script src="data/congressional-conflicts.js"></script>
+<script src="data/justices.js"></script>
+<script src="data/supreme-cases.js"></script>
+<script src="data/judicial-history.js"></script>
+<script src="data/judicial-sources.js"></script>
+<script src="data/military-sources.js"></script>
+<script src="data/military-conflicts.js"></script>
+<script src="data/military-engagements.js"></script>
+<script src="data/military-figures.js"></script>
+<script src="data/military-institutions.js"></script>
+<script src="data/military-war-powers.js"></script>
+<script src="timeline-data.js"></script>
+<script src="timeline.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-14T06:31:13.155Z",
+  "counts": {
+    "locations": 200,
+    "boundaryLayers": 12,
+    "movementVisualizations": 12,
+    "linkedEventReferences": 88,
+    "linkedFigureReferences": 46,
+    "linkedConflictReferences": 43,
+    "linkedDocumentReferences": 6
+  },
+  "errors": [],
+  "warnings": [
+    "location saratoga: figure name Horatio Gates may not exactly match database",
+    "location fortticonderoga: figure name Benedict Arnold may not exactly match database",
+    "location stlouis: figure name Lewis and Clark may not exactly match database",
+    "location suttermill: figure name James Marshall may not exactly match database",
+    "location cherokee-west: figure name Cherokee Nation may not exactly match database",
+    "location capitol: figure name Congress may not exactly match database"
+  ],
+  "passed": [
+    "No duplicate location IDs",
+    "Coordinates valid",
+    "Relationship references checked"
+  ]
+}

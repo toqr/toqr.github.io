@@ -1,0 +1,32 @@
+{
+  "justiceRosterEntries": 116,
+  "expandedJusticeProfiles": 24,
+  "landmarkCases": 44,
+  "voteBreakdownsVerified": 0,
+  "chiefJusticeEntries": 17,
+  "timelineEntries": 30,
+  "structureReferences": 12,
+  "sourcePortals": 14,
+  "crossDatabaseLinks": {
+    "presidents": 49,
+    "constitutional": 77,
+    "legislation": 8,
+    "documents": 7,
+    "events": 4,
+    "figures": 4,
+    "atlasLocations": 7,
+    "congressionalConflicts": 2
+  },
+  "timelineCaseLinks": 21,
+  "sourcesAccessed": 0,
+  "errors": [],
+  "warnings": [
+    "The Civil Rights Cases has an unresolved figure cross-reference: \"John Marshall Harlan\".",
+    "Plessy v. Ferguson has an unresolved figure cross-reference: \"John Marshall Harlan\".",
+    "Gideon v. Wainwright has an unresolved figure cross-reference: \"Clarence Gideon\".",
+    "Loving v. Virginia has an unresolved figure cross-reference: \"Mildred Loving\".",
+    "Loving v. Virginia has an unresolved figure cross-reference: \"Richard Loving\".",
+    "Roe v. Wade has an unresolved figure cross-reference: \"Harry Blackmun\".",
+    "Dobbs v. Jackson Women's Health Organization has an unresolved figure cross-reference: \"Samuel Alito\"."
+  ]
+}

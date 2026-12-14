@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f5f">
+  <title>United States Historical Atlas</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body class="atlas-body">
+<header class="atlas-topbar">
+  <a class="home-link" href="index.html">← Encyclopedia</a>
+  <a class="home-link" href="supreme-court.html">Supreme Court &amp; judicial history</a>
+  <a class="home-link" href="wars.html">American wars &amp; military history</a>
+  <a class="home-link" href="timeline.html">Unified history timeline</a>
+  <div><h1>United States Historical Atlas</h1><p>Geographic context for events, people, conflicts, and documents</p></div>
+</header>
+
+<main class="atlas-shell">
+  <aside class="atlas-controls" aria-label="Map controls">
+    <label for="atlasSearch">Search locations</label>
+    <input id="atlasSearch" type="search" placeholder="City, battlefield, port, landmark…">
+
+    <label for="periodFilter">Historical period</label>
+    <select id="periodFilter"><option value="">All periods</option></select>
+
+    <label for="categoryFilter">Geographic category</label>
+    <select id="categoryFilter"><option value="">All categories</option></select>
+
+    <label for="stateFilter">State or territory</label>
+    <select id="stateFilter"><option value="">All locations</option></select>
+
+    <fieldset>
+      <legend>Map layers</legend>
+      <div id="layerControls"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Movement visualizations</legend>
+      <div id="movementControls"></div>
+    </fieldset>
+
+    <div class="map-actions">
+      <button id="zoomIn" type="button">Zoom +</button>
+      <button id="zoomOut" type="button">Zoom −</button>
+      <button id="resetMap" type="button">Reset</button>
+    </div>
+  </aside>
+
+  <section class="atlas-workspace">
+    <div class="time-control">
+      <label for="timeSlider">Year <strong id="yearLabel">2026</strong></label>
+      <input id="timeSlider" type="range" min="1492" max="2026" value="2026" step="1">
+      <div class="time-years"><span>1492</span><span>1776</span><span>1865</span><span>1945</span><span>2026</span></div>
+    </div>
+    <div id="mapStatus" class="map-status" role="status">200 mapped locations</div>
+
+    <div class="map-frame" id="mapFrame">
+      <svg id="usMap" viewBox="0 0 960 560" role="img" aria-label="Interactive historical map of the United States">
+        <defs>
+          <filter id="markerShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".35"/>
+          </filter>
+        </defs>
+        <g id="mapViewport">
+          <rect x="0" y="0" width="960" height="560" fill="#dce7e9"/>
+          <path class="ocean" d="M0 0H960V560H0Z"/>
+          <path id="usOutline" class="country-outline" d="M80 105 L150 92 L214 99 L272 107 L326 101 L388 112 L430 127 L474 115 L522 124 L590 135 L656 142 L716 154 L775 186 L814 244 L842 310 L814 364 L768 397 L724 414 L670 408 L620 424 L563 412 L510 420 L454 404 L404 391 L350 386 L300 368 L250 350 L205 330 L163 296 L128 260 L105 210 Z"/>
+          <g id="boundariesLayer"></g>
+          <g id="movementsLayer"></g>
+          <g id="markerLayer"></g>
+        </g>
+      </svg>
+    </div>
+
+    <article id="detailPanel" class="atlas-detail" aria-live="polite">
+      <p>Select a marker to view geographic and historical details.</p>
+    </article>
+  </section>
+</main>
+
+<section class="atlas-viz">
+  <article><h2>Territorial comparison</h2><div id="territorialComparison" class="viz-row"></div></article>
+  <article><h2>Civil War geographic overview</h2><div id="civilWarOverview" class="viz-row"></div></article>
+  <article><h2>Port and railroad development</h2><div id="infrastructureOverview" class="viz-row"></div></article>
+  <article><h2>Major battle location comparison</h2><div id="battleOverview" class="viz-row"></div></article>
+  <article><h2>Population center changes</h2><p class="atlas-note">Illustrative only: geographic center estimates require Census Bureau source verification.</p><div id="populationCenters" class="viz-row"></div></article>
+  <article><h2>Historical urbanization</h2><p class="atlas-note">Illustrative only: no exact percent or ranking is claimed.</p><div id="urbanizationOverview" class="viz-row"></div></article>
+</section>
+
+<script src="data.js"></script>
+<script src="data/periods.js"></script>
+<script src="data/events.js"></script>
+<script src="data/figures.js"></script>
+<script src="data/legislation.js"></script>
+<script src="data/conflicts.js"></script>
+<script src="data/documents.js"></script>
+<script src="data/locations.js"></script>
+<script src="data/boundaries.js"></script>
+<script src="data/movements.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

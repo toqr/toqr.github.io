@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Supreme Court justices, landmark cases, judicial history, federal court structure, and educational simulations.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3C/svg%3E">
+  <link rel="stylesheet" href="presidents.css">
+  <link rel="stylesheet" href="supreme-court.css">
+  <title>Supreme Court &amp; Judicial History | U.S. History</title>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <a class="back" href="index.html">← United States History Encyclopedia</a>
+    <p class="eyebrow">Judicial branch · historical reference, source coverage through 2024</p>
+    <h1>Supreme Court &amp; Judicial History</h1>
+    <p class="lede">Explore the federal judiciary, selected Supreme Court decisions, Court composition by year, and constitutional processes.</p>
+    <nav aria-label="Page sections" class="nav">
+      <a href="#justices">Justices</a><a href="#cases">Cases</a><a href="#timeline">Judicial timeline</a>
+      <a href="#structure">Federal courts</a><a href="#simulations">Simulations</a><a href="#sources">Sources</a>
+      <a href="presidents.html">Presidents</a><a href="congress.html">Congress</a>
+      <a href="wars.html">American wars &amp; military history</a>
+      <a href="timeline.html">Unified history timeline</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <div class="notice"><strong>Research status:</strong> official Supreme Court and Federal Judicial Center pages could not be accessed in the earlier research attempt because DNS lookup failed. Entries are locally assembled summaries, not independently verified research. Appointment and confirmation dates, exact case votes, and full opinions are not claimed as checked; the current roster beyond the last locally documented appointments requires verification.</div>
+  <section id="justices" class="section">
+    <div class="section-heading"><div><p class="eyebrow">People and composition</p><h2>Justice directory and Court by year</h2></div><span id="justice-count" class="count"></span></div>
+    <p class="intro">The directory is an assembled historical name index with selected expanded biographies. Year-level service ranges are approximate navigation aids, not exact appointment or commission dates. No single ideological score is assigned.</p>
+    <div class="controls">
+      <label>Search justices<input id="justice-search" type="search" placeholder="Name, president, opinion, or judicial approach"></label>
+      <label>Appointing president<select id="justice-president"><option value="">All presidents</option></select></label>
+      <label>Explore Court in year<input id="court-year" type="range" min="1789" max="2024" value="2024"><output id="court-year-label" class="inline-output">2024</output></label>
+      <label>Compare with year<input id="compare-year" type="range" min="1789" max="2024" value="1954"><output id="compare-year-label" class="inline-output">1954</output></label>
+    </div>
+    <div class="era-grid">
+      <div class="panel"><h3 id="court-current-title">Court composition</h3><div id="court-current"></div></div>
+      <div class="panel"><h3 id="court-compare-title">Era comparison</h3><div id="court-compare"></div></div>
+    </div>
+    <div id="justice-results" class="record-list"></div>
+    <p class="data-note">Composition is computed from year-level service ranges in the assembled index. The Court's exact membership on a particular date, vacancies, recusals, and acting service are not represented. Roster completeness and 2025–2026 changes have not been independently checked.</p>
+  </section>
+  <section id="cases" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Opinions and precedent</p><h2>Landmark case explorer</h2></div><span id="case-count" class="count"></span></div>
+    <p class="intro">Selected cases span federalism, civil rights, speech, criminal procedure, executive authority, privacy, voting, and administrative law. Reported citations are research leads; exact citation and opinion details still require checking against the official U.S. Reports.</p>
+    <div class="controls">
+      <label>Search cases<input id="case-search" type="search" placeholder="Case, year, topic, justice, or outcome"></label>
+      <label>Case category<select id="case-category"><option value="">All categories</option></select></label>
+      <label>Constitutional topic<select id="case-topic"><option value="">All topics</option></select></label>
+    </div>
+    <div class="case-layout"><div id="case-results" class="record-list" aria-live="polite"></div><article id="case-detail" class="panel" aria-live="polite"><p>Select a case to explore its question, reasoning, context, consequences, and available cross-references.</p></article></div>
+  </section>
+  <section id="timeline" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Chronology and institutional change</p><h2>Judicial history timeline</h2></div><span id="timeline-count" class="count"></span></div>
+    <div class="controls">
+      <label>Historical period<select id="timeline-period"><option value="">All periods</option></select></label>
+      <label>Justice<select id="timeline-justice"><option value="">All justices</option></select></label>
+      <label>Constitutional topic<select id="timeline-topic"><option value="">All topics</option></select></label>
+      <label>Entry category<select id="timeline-category"><option value="">All categories</option></select></label>
+    </div>
+    <div id="timeline-results" class="timeline-list"></div>
+    <p class="data-note">Timeline entries are year-level signposts rather than a complete chronology. Items explicitly marked as needing identification or verification are not treated as settled statutory research.</p>
+  </section>
+  <section id="structure" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Constitutional structure</p><h2>Federal courts and judicial authority</h2></div></div>
+    <label class="search-label">Filter judicial reference<input id="structure-search" type="search" placeholder="Article III, jurisdiction, precedent, appointment, impeachment"></label>
+    <div id="structure-results" class="entry-list"></div>
+  </section>
+  <section id="simulations" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive learning</p><h2>Judicial process simulations</h2></div></div>
+    <p class="intro">These simplified exercises model selected constitutional ideas. They are not legal advice, complete court procedures, or predictions of real case outcomes.</p>
+    <div class="sim-grid">
+      <form id="case-simulation" class="sim-card">
+        <h3>1. A case reaches the Supreme Court</h3><p>Choose an entry route and consider whether the Court's jurisdiction is original or appellate.</p>
+        <label>Case route<select id="case-route"><option value="federal">Federal district court, then court of appeals</option><option value="state">State court, with a federal question</option><option value="original">A dispute in a limited original-jurisdiction category</option></select></label>
+        <label>Petition outcome<select id="petition-outcome"><option value="grant">Four or more Justices vote to hear the case</option><option value="deny">The Court denies review</option></select></label>
+        <button type="submit">Trace case route</button><output id="case-simulation-result" aria-live="polite"></output>
+      </form>
+      <form id="appointment-simulation" class="sim-card">
+        <h3>2. Judicial appointment</h3><p>The President nominates; the Senate considers whether to provide advice and consent.</p>
+        <label>Senators voting to confirm<input id="confirm-yes" type="number" min="0" max="100" value="55"></label>
+        <label>Senators present and voting<input id="confirm-present" type="number" min="1" max="100" value="100"></label>
+        <button type="submit">Simulate Senate vote</button><output id="appointment-simulation-result" aria-live="polite"></output>
+      </form>
+      <form id="interpretation-simulation" class="sim-card">
+        <h3>3. Constitutional interpretation</h3><p>Compare a few methods without treating them as mutually exclusive or mechanically outcome-determinative.</p>
+        <label>Example question<input id="interpretation-question" type="text" value="What does a constitutional guarantee mean in a new dispute?"></label>
+        <label>Emphasis<select id="interpretation-method"><option value="text">Text and ordinary meaning</option><option value="history">Historical context and practice</option><option value="precedent">Precedent and doctrinal continuity</option><option value="structure">Constitutional structure and practical consequences</option></select></label>
+        <button type="submit">Compare interpretive emphasis</button><output id="interpretation-result" aria-live="polite"></output>
+      </form>
+      <form id="court-route-simulation" class="sim-card">
+        <h3>4. Federal court pathway</h3><p>Follow one simplified civil case; actual routes vary with subject matter, jurisdiction, and statute.</p>
+        <label>Starting court<select id="route-start"><option value="district">Federal district court</option><option value="state">State trial court</option></select></label>
+        <label>Intermediate outcome<select id="route-appeal"><option value="affirm">Appeals court affirms</option><option value="reverse">Appeals court reverses or remands</option><option value="none">No appellate decision yet</option></select></label>
+        <label>Supreme Court action<select id="route-review"><option value="grant">Certiorari granted</option><option value="deny">Certiorari denied</option><option value="not-ready">No petition or jurisdictional basis yet</option></select></label>
+        <button type="submit">Show pathway</button><output id="route-simulation-result" aria-live="polite"></output>
+      </form>
+      <form id="precedent-simulation" class="sim-card">
+        <h3>5. Precedent and overruling</h3><p>Distinguishing a precedent differs from overruling it. Overruling normally requires a later case and a reasoned opinion.</p>
+        <label>Later court treatment<select id="precedent-treatment"><option value="follow">Follow the precedent</option><option value="distinguish">Distinguish because facts or law differ</option><option value="limit">Limit the rule's scope</option><option value="overrule">Overrule the precedent</option></select></label>
+        <label>Illustrative precedent<input id="precedent-name" type="text" value="Roe v. Wade"></label>
+        <button type="submit">Trace precedent change</button><output id="precedent-result" aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+  <section id="sources" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Research trail</p><h2>Sources and verification status</h2></div><span id="source-count" class="count"></span></div>
+    <p class="callout">Listed portals are research targets, not sources inspected for this page. The source list is provided so readers can verify records against authoritative materials; failed DNS lookups and unattempted URLs are identified individually.</p>
+    <div id="source-list" class="entry-list"></div>
+  </section>
+  <footer class="footer"><p><a href="index.html">Encyclopedia</a> · <a href="timeline.html">Unified history timeline</a> · <a href="atlas.html">Historical atlas</a> · <a href="presidents.html">Presidential history</a> · <a href="congress.html">Congressional history</a> · <a href="wars.html">American wars and military history</a></p><p>Consult official opinions, statutes, constitutional texts, and scholarly histories before citing a specific claim.</p></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/events.js"></script>
+<script src="data/figures.js"></script>
+<script src="data/legislation.js"></script>
+<script src="data/documents.js"></script>
+<script src="data/presidents.js"></script>
+<script src="data/constitution.js"></script>
+<script src="data/congressional-sessions.js"></script>
+<script src="data/congressional-legislation.js"></script>
+<script src="data/congressional-conflicts.js"></script>
+<script src="data/locations.js"></script>
+<script src="data/justices.js"></script>
+<script src="data/supreme-cases.js"></script>
+<script src="data/judicial-history.js"></script>
+<script src="data/judicial-sources.js"></script>
+<script src="supreme-court.js"></script>
+</body>
+</html>

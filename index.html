@@ -247,201 +247,262 @@ const pages = [
       }
     ];
 
-    const directory = document.querySelector("#directory");
-    const search = document.querySelector("#search");
-    const count = document.querySelector("#count");
-    const empty = document.querySelector("#empty");
-    const themeToggle = document.querySelector("#theme-toggle");
+  const directory = document.querySelector("#directory");
+  const search = document.querySelector("#search");
+  const count = document.querySelector("#count");
+  const empty = document.querySelector("#empty");
+  const themeToggle = document.querySelector("#theme-toggle");
+  const pageCollator = new Intl.Collator("en", {
+    sensitivity: "base",
+    numeric: true,
+    ignorePunctuation: true
+  });
 
-    function setTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      const nextTheme = theme === "dark" ? "light" : "dark";
-      const icon = theme === "dark"
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>';
-      const label = `Switch to ${nextTheme} mode`;
-      themeToggle.innerHTML = icon;
-      themeToggle.setAttribute("aria-label", label);
-      themeToggle.title = label;
-    }
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    const icon = theme === "dark"
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>';
+    const label = `Switch to ${nextTheme} mode`;
+    themeToggle.innerHTML = icon;
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+  }
 
-    let savedTheme = null;
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("page-directory-theme");
+  } catch {}
+
+  const initialTheme =
+    savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
+  setTheme(initialTheme);
+
+  if (savedTheme !== "dark" && savedTheme !== "light") {
     try {
-      savedTheme = localStorage.getItem("page-directory-theme");
+      localStorage.setItem("page-directory-theme", initialTheme);
     } catch {}
-    const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
-    setTheme(initialTheme);
-    if (savedTheme !== "dark" && savedTheme !== "light") {
-      try {
-        localStorage.setItem("page-directory-theme", initialTheme);
-      } catch {}
-    }
+  }
 
-    themeToggle.addEventListener("click", () => {
-      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      setTheme(nextTheme);
-      try {
-        localStorage.setItem("page-directory-theme", nextTheme);
-      } catch {}
-    });
+  themeToggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem("page-directory-theme", nextTheme);
+    } catch {}
+  });
 
-    function normalize(value) {
-      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    }
+  function normalize(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
 
-    function editDistance(a, b) {
-      const distances = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
-      for (let i = 0; i <= a.length; i++) distances[i][0] = i;
-      for (let j = 0; j <= b.length; j++) distances[0][j] = j;
+  function editDistance(a, b) {
+    const distances = Array.from(
+      { length: a.length + 1 },
+      () => Array(b.length + 1).fill(0)
+    );
 
-      for (let i = 1; i <= a.length; i++) {
-        for (let j = 1; j <= b.length; j++) {
+    for (let i = 0; i <= a.length; i++) distances[i][0] = i;
+    for (let j = 0; j <= b.length; j++) distances[0][j] = j;
+
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        distances[i][j] = Math.min(
+          distances[i - 1][j] + 1,
+          distances[i][j - 1] + 1,
+          distances[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+        );
+
+        if (
+          i > 1 &&
+          j > 1 &&
+          a[i - 1] === b[j - 2] &&
+          a[i - 2] === b[j - 1]
+        ) {
           distances[i][j] = Math.min(
-            distances[i - 1][j] + 1,
-            distances[i][j - 1] + 1,
-            distances[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+            distances[i][j],
+            distances[i - 2][j - 2] + 1
           );
-          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-            distances[i][j] = Math.min(distances[i][j], distances[i - 2][j - 2] + 1);
-          }
         }
       }
-
-      return distances[a.length][b.length];
     }
 
-    function fuzzyDistance(term, word, limit) {
-      let best = limit + 1;
-      const minLength = Math.max(1, term.length - limit);
-      const maxLength = Math.min(word.length, term.length + limit);
+    return distances[a.length][b.length];
+  }
 
-      for (let start = 0; start < word.length; start++) {
-        for (let length = minLength; length <= maxLength && start + length <= word.length; length++) {
-          const distance = editDistance(term, word.slice(start, start + length));
-          if (distance < best) best = distance;
-          if (best === 0) return 0;
-        }
+  function fuzzyDistance(term, word, limit) {
+    let best = limit + 1;
+    const minLength = Math.max(1, term.length - limit);
+    const maxLength = Math.min(word.length, term.length + limit);
+
+    for (let start = 0; start < word.length; start++) {
+      for (
+        let length = minLength;
+        length <= maxLength && start + length <= word.length;
+        length++
+      ) {
+        const distance = editDistance(term, word.slice(start, start + length));
+        if (distance < best) best = distance;
+        if (best === 0) return 0;
       }
-
-      return best;
     }
 
-    function pageScore(page, terms) {
-      const fields = [
-        { value: normalize(page.title), weight: 120, fuzzy: true },
-        { value: normalize(page.category), weight: 85, fuzzy: true },
-        { value: normalize(page.summary), weight: 50, fuzzy: false },
-        { value: normalize(page.path), weight: 30, fuzzy: false }
-      ];
-      let score = 0;
+    return best;
+  }
 
-      for (const term of terms) {
-        let bestMatch = 0;
-        const candidateFields = term.length <= 3 ? fields.slice(0, 2) : fields;
-        const typoLimit = term.length <= 7 ? 1 : 2;
+  function pageScore(page, terms) {
+    const fields = [
+      { value: normalize(page.title), weight: 120, fuzzy: true },
+      { value: normalize(page.category), weight: 85, fuzzy: true },
+      { value: normalize(page.summary), weight: 50, fuzzy: false },
+      { value: normalize(page.path), weight: 30, fuzzy: false }
+    ];
+    let score = 0;
 
-        for (const field of candidateFields) {
-          if (term.length <= 2) {
-            const words = field.value.match(/[a-z0-9]+/g) || [];
-            if (words.some(word => word.startsWith(term))) {
-              bestMatch = Math.max(bestMatch, field.weight);
-            }
-            continue;
-          }
+    for (const term of terms) {
+      let bestMatch = 0;
+      const candidateFields = term.length <= 3 ? fields.slice(0, 2) : fields;
+      const typoLimit = term.length <= 7 ? 1 : 2;
 
-          if (field.value.includes(term)) {
-            bestMatch = Math.max(bestMatch, field.weight);
-            continue;
-          }
-
-          if (term.length < 4 || !field.fuzzy) continue;
+      for (const field of candidateFields) {
+        if (term.length <= 2) {
           const words = field.value.match(/[a-z0-9]+/g) || [];
-          for (const word of words) {
-            const distance = fuzzyDistance(term, word, typoLimit);
-            if (distance <= typoLimit) {
-              bestMatch = Math.max(bestMatch, field.weight - distance * 20);
-            }
+          if (words.some(word => word.startsWith(term))) {
+            bestMatch = Math.max(bestMatch, field.weight);
+          }
+          continue;
+        }
+
+        if (field.value.includes(term)) {
+          bestMatch = Math.max(bestMatch, field.weight);
+          continue;
+        }
+
+        if (term.length < 4 || !field.fuzzy) continue;
+
+        const words = field.value.match(/[a-z0-9]+/g) || [];
+        for (const word of words) {
+          const distance = fuzzyDistance(term, word, typoLimit);
+          if (distance <= typoLimit) {
+            bestMatch = Math.max(bestMatch, field.weight - distance * 20);
           }
         }
-
-        if (!bestMatch) return 0;
-        score += bestMatch;
       }
 
-      return score;
+      if (!bestMatch) return 0;
+      score += bestMatch;
     }
 
-    function render() {
-      const terms = normalize(search.value.trim()).match(/[a-z0-9]+/g) || [];
-      const hasQuery = terms.length > 0;
-      const filtered = pages
-        .map((page, index) => ({ page, index, score: hasQuery ? pageScore(page, terms) : 1 }))
-        .filter(result => result.score > 0)
-        .sort((a, b) => b.score - a.score || a.index - b.index)
-        .map(result => result.page);
-      const groups = new Map();
+    return score;
+  }
 
-      for (const page of filtered) {
-        if (!groups.has(page.category)) groups.set(page.category, []);
-        groups.get(page.category).push(page);
-      }
+  function render() {
+    const terms = normalize(search.value.trim()).match(/[a-z0-9]+/g) || [];
+    const hasQuery = terms.length > 0;
 
-      directory.replaceChildren();
+    const filtered = pages
+      .map((page, index) => ({
+        page,
+        index,
+        score: hasQuery ? pageScore(page, terms) : 1
+      }))
+      .filter(result => result.score > 0)
+      .sort((a, b) => {
+        if (hasQuery && a.score !== b.score) return b.score - a.score;
+        return (
+          pageCollator.compare(a.page.title, b.page.title) ||
+          a.index - b.index
+        );
+      })
+      .map(result => result.page);
 
-      for (const [category, items] of groups) {
-        const section = document.createElement("section");
-        section.className = "group";
-
-        const heading = document.createElement("h2");
-        heading.textContent = category;
-        section.append(heading);
-
-        for (const page of items) {
-          const row = document.createElement("div");
-          row.className = "page";
-
-          const link = document.createElement("a");
-          link.href = page.path;
-          link.textContent = page.title;
-
-          const summary = document.createElement("p");
-          summary.textContent = page.summary;
-
-          row.append(link, summary);
-          section.append(row);
-        }
-
-        directory.append(section);
-      }
-
-      const resultLabel = `${filtered.length} ${filtered.length === 1 ? "page" : "pages"}`;
-      const totalLabel = `${pages.length} ${pages.length === 1 ? "page" : "pages"}`;
-      count.textContent = hasQuery ? `${resultLabel} / ${totalLabel}` : totalLabel;
-      empty.style.display = filtered.length ? "none" : "block";
+    const groups = new Map();
+    for (const page of filtered) {
+      if (!groups.has(page.category)) groups.set(page.category, []);
+      groups.get(page.category).push(page);
     }
 
-    search.addEventListener("input", render);
-    document.addEventListener("keydown", event => {
-      const target = event.target;
-      const isEditable = target instanceof HTMLElement && (
-        target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
-      );
+    directory.replaceChildren();
 
-      if (event.key === "/" && !isEditable && !event.ctrlKey && !event.metaKey && !event.altKey) {
-        event.preventDefault();
-        search.focus();
+    const categoryOrder = [...new Set(pages.map(page => page.category))];
+    for (const category of categoryOrder) {
+      const items = groups.get(category);
+      if (!items) continue;
+
+      const section = document.createElement("section");
+      section.className = "group";
+
+      const heading = document.createElement("h2");
+      heading.textContent = category;
+      section.append(heading);
+
+      for (const page of items) {
+        const row = document.createElement("div");
+        row.className = "page";
+
+        const link = document.createElement("a");
+        link.href = page.path;
+        link.textContent = page.title;
+
+        const summary = document.createElement("p");
+        summary.textContent = page.summary;
+
+        row.append(link, summary);
+        section.append(row);
       }
 
-      if (event.key === "Escape" && search.value && (document.activeElement === search || !isEditable)) {
-        search.value = "";
-        render();
-        event.preventDefault();
-      } else if (event.key === "Escape" && document.activeElement === search) {
-        search.blur();
-      }
-    });
-    render();
-  </script>
+      directory.append(section);
+    }
+
+    const resultLabel =
+      `${filtered.length} ${filtered.length === 1 ? "page" : "pages"}`;
+    const totalLabel =
+      `${pages.length} ${pages.length === 1 ? "page" : "pages"}`;
+    count.textContent = hasQuery
+      ? `${resultLabel} / ${totalLabel}`
+      : totalLabel;
+    empty.style.display = filtered.length ? "none" : "block";
+  }
+
+  search.addEventListener("input", render);
+  document.addEventListener("keydown", event => {
+    const target = event.target;
+    const isEditable = target instanceof HTMLElement && (
+      target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+    );
+
+    if (
+      event.key === "/" &&
+      !isEditable &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      search.focus();
+    }
+
+    if (
+      event.key === "Escape" &&
+      search.value &&
+      (document.activeElement === search || !isEditable)
+    ) {
+      search.value = "";
+      render();
+      event.preventDefault();
+    } else if (
+      event.key === "Escape" &&
+      document.activeElement === search
+    ) {
+      search.blur();
+    }
+  });
+
+  render();
+</script>
 </body>
 </html>
 

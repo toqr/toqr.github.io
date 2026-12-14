@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore U.S. congressional history, party control, legislative leaders, landmark laws, and constitutional simulations.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presidents.css">
+  <link rel="stylesheet" href="congress.css">
+  <title>Congressional History | U.S. History</title>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <a class="back" href="index.html">← United States History Encyclopedia</a>
+    <p class="eyebrow">Legislative branch · First Congress to present</p>
+    <h1>Congressional History</h1>
+    <p class="lede">Browse the numbered Congresses, selected leaders, landmark legislation, and major institutional conflicts from 1789 onward.</p>
+    <nav aria-label="Page sections" class="nav">
+      <a href="#sessions">Congress &amp; sessions</a><a href="#control">Party control</a><a href="#leadership">Leadership</a>
+      <a href="#legislation">Legislation</a><a href="#conflicts">Conflicts</a><a href="#simulations">Simulations</a><a href="#sources">Sources</a>
+      <a href="supreme-court.html">Supreme Court &amp; judicial history</a>
+      <a href="wars.html">American wars &amp; military history</a>
+      <a href="timeline.html">Unified history timeline</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <div class="notice"><strong>Research and coverage note:</strong> official congressional history pages could not be fetched in this environment because DNS lookup failed. Numbered Congress term dates are structured locally; annual session slots, selected leadership, and party-control summaries are not a complete official calendar or membership dataset. Source links are research targets, not sources inspected for this project.</div>
+  <section id="sessions" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Chronology</p><h2>Congressional sessions</h2></div><span id="congress-count" class="count"></span></div>
+    <div class="controls">
+      <label>Congress<select id="congress-select"></select></label>
+      <label>Annual year slot<select id="annual-session-select"></select></label>
+      <label>Search Congress records<input id="congress-search" type="search" placeholder="Congress number, year, party, or context"></label>
+    </div>
+    <div id="congress-detail" class="panel"></div>
+    <div id="congress-results" class="congress-index"></div>
+    <p class="data-note">Session records distinguish an annual year within a two-year Congress from an official numbered session. Exact convening and adjournment dates, special sessions, additional sessions, and complete calendars are not supplied where they have not been independently verified.</p>
+  </section>
+  <section id="control" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Institutional balance</p><h2>Party control</h2></div><span id="control-count" class="count"></span></div>
+    <div class="controls">
+      <label>Filter by House control<select id="house-control-filter"><option value="">All available records</option><option>Democratic</option><option>Republican</option><option>Variable</option></select></label>
+      <label>Filter by Senate control<select id="senate-control-filter"><option value="">All available records</option><option>Democratic</option><option>Republican</option><option>Variable</option></select></label>
+    </div>
+    <div class="table-wrap">
+      <table><caption>Selected Congresses with party control summarized; seat counts are not included.</caption>
+        <thead><tr><th scope="col">Congress</th><th scope="col">Years</th><th scope="col">House</th><th scope="col">Senate</th><th scope="col">Context / verification</th></tr></thead>
+        <tbody id="control-table"></tbody>
+      </table>
+    </div>
+    <p class="data-note">Most historical Congresses remain unpopulated pending source-level verification. Control can change mid-Congress due to vacancies, party switches, and the Vice President's tie-breaking vote.</p>
+  </section>
+  <section id="leadership" class="section">
+    <div class="section-heading"><div><p class="eyebrow">People and offices</p><h2>Congressional leadership</h2></div><span id="leader-count" class="count"></span></div>
+    <div class="controls">
+      <label>Search leaders<input id="leader-search" type="search" placeholder="Name, office, party, or year"></label>
+      <label>Chamber<select id="chamber-filter"><option value="">House and Senate</option><option>House</option><option>Senate</option><option>House and Senate</option></select></label>
+    </div>
+    <div id="leadership-list" class="congress-grid"></div>
+    <p class="data-note">This is a selected leadership and prominent-member index, not a complete roster of every Speaker, majority/minority leader, president pro tempore, committee chair, or member.</p>
+  </section>
+  <section id="legislation" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Federal lawmaking</p><h2>Major congressional legislation</h2></div><span id="legislation-count" class="count"></span></div>
+    <div class="controls">
+      <label>Search legislation<input id="legislation-search" type="search" placeholder="Title, sponsor, provision, or year"></label>
+      <label>Historical period<select id="legislation-period"><option value="">All periods</option></select></label>
+    </div>
+    <div id="legislation-list" class="entry-list"></div>
+    <p class="data-note">Detailed entries extend existing legislation IDs instead of duplicating the encyclopedia records. Sponsor names are shown only as legislative sponsors or leaders when reasonably identified; uncertain formal sponsorship is labeled.</p>
+  </section>
+  <section id="conflicts" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Oversight and institutional dispute</p><h2>Congressional conflicts</h2></div><span id="conflict-count" class="count"></span></div>
+    <label class="search-label">Search conflicts<input id="conflict-search" type="search" placeholder="Impeachment, shutdown, investigation, war powers"></label>
+    <div id="conflict-list" class="entry-list"></div>
+  </section>
+  <section id="timeline" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Chronological view</p><h2>Legislative timeline</h2></div></div>
+    <label class="search-label">Filter timeline<input id="timeline-search" type="search" placeholder="Year, development, president, or law"></label>
+    <div id="congress-timeline" class="timeline-list"></div>
+  </section>
+  <section id="simulations" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Interactive civics</p><h2>Legislative process simulations</h2></div></div>
+    <p class="intro">These simplified exercises illustrate institutional steps, not all chamber rules, constitutional questions, or current legal advice. Full membership is assumed for voting thresholds unless noted.</p>
+    <div class="sim-grid">
+      <form id="bill-form" class="sim-card">
+        <h3>Pass a bill</h3><p>A bill must pass both chambers in identical form before presentment.</p>
+        <label>House yes votes<input id="bill-house" type="number" min="0" max="435" value="230"></label>
+        <label>Senate yes votes<input id="bill-senate" type="number" min="0" max="100" value="55"></label>
+        <button type="submit">Run bill scenario</button><output id="bill-output" aria-live="polite"></output>
+      </form>
+      <form id="filibuster-form" class="sim-card">
+        <h3>Cloture and filibuster</h3><p>For most legislation, cloture generally requires three-fifths of senators duly chosen and sworn (usually 60).</p>
+        <label>Senate votes for cloture<input id="cloture-votes" type="number" min="0" max="100" value="58"></label>
+        <label>Proceeding type<select id="cloture-type"><option value="ordinary">Ordinary legislation</option><option value="reconciliation">Budget reconciliation (simplified)</option><option value="nomination">Executive/judicial nomination (simplified)</option></select></label>
+        <button type="submit">Run cloture scenario</button><output id="cloture-output" aria-live="polite"></output>
+      </form>
+      <form id="veto-form" class="sim-card">
+        <h3>Override a presidential veto</h3><p>A veto override needs two-thirds of each chamber; this example assumes full membership.</p>
+        <label>House override votes<input id="override-house" type="number" min="0" max="435" value="290"></label>
+        <label>Senate override votes<input id="override-senate" type="number" min="0" max="100" value="67"></label>
+        <button type="submit">Run veto scenario</button><output id="veto-output" aria-live="polite"></output>
+      </form>
+      <form id="impeachment-form" class="sim-card">
+        <h3>Impeachment</h3><p>House impeachment is by majority; Senate conviction requires two thirds of members present.</p>
+        <label>House votes to impeach<input id="impeach-house" type="number" min="0" max="435" value="218"></label>
+        <label>Senate votes to convict<input id="impeach-senate" type="number" min="0" max="100" value="67"></label>
+        <button type="submit">Run impeachment scenario</button><output id="impeach-output" aria-live="polite"></output>
+      </form>
+      <form id="shutdown-form" class="sim-card">
+        <h3>Appropriations and shutdown</h3><p>A funding gap may occur when appropriations or continuing authority lapse. Select a simplified outcome.</p>
+        <label>Funding status<select id="funding-status"><option value="gap">Appropriations lapse; no continuing resolution</option><option value="cr">Continuing resolution enacted</option><option value="appropriations">Appropriations enacted before deadline</option></select></label>
+        <label>Funding gap duration, days<input id="gap-days" type="number" min="0" max="365" value="0"></label>
+        <button type="submit">Run funding scenario</button><output id="shutdown-output" aria-live="polite"></output>
+      </form>
+    </div>
+  </section>
+  <section id="sources" class="section">
+    <div class="section-heading"><div><p class="eyebrow">Research trail</p><h2>Official source portals</h2></div></div>
+    <p class="intro">These URLs identify authoritative places to verify session calendars, party divisions, leadership, bill histories, enrolled laws, and constitutional text. The links were not successfully fetched in this environment.</p>
+    <div id="source-list" class="source-list"></div>
+  </section>
+  <footer class="footer"><p><a href="index.html">Encyclopedia</a> · <a href="timeline.html">Unified history timeline</a> · <a href="atlas.html">Historical atlas</a> · <a href="presidents.html">Presidential history</a> · <a href="supreme-court.html">Supreme Court and judicial history</a> · <a href="wars.html">American wars and military history</a></p><p>Use official House and Senate records and the Statutes at Large to verify specific dates, votes, membership, sponsors, and legal text.</p></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/events.js"></script>
+<script src="data/figures.js"></script>
+<script src="data/legislation.js"></script>
+<script src="data/documents.js"></script>
+<script src="data/presidents.js"></script>
+<script src="data/parties.js"></script>
+<script src="data/constitution.js"></script>
+<script src="data/congressional-sessions.js"></script>
+<script src="data/congressional-sources.js"></script>
+<script src="data/congressional-leadership.js"></script>
+<script src="data/congressional-legislation.js"></script>
+<script src="data/congressional-conflicts.js"></script>
+<script src="congress.js"></script>
+</body>
+</html>

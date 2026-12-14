@@ -1,0 +1,37 @@
+.wars-layout,.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.record-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:10px;margin-top:14px}
+.conflict-record,.engagement-record,.military-figure,.institution-entry,.war-power-entry{min-width:0;overflow-wrap:anywhere}
+.conflict-record h3,.engagement-record h3,.military-figure h3,.institution-entry h3,.war-power-entry h3{margin:0 0 4px;font:700 1.16rem Georgia,serif}
+.conflict-record p,.engagement-record p,.military-figure p,.institution-entry p,.war-power-entry p{margin:6px 0}
+.conflict-record .meta,.engagement-record .meta,.military-figure .meta,.institution-entry .meta,.war-power-entry .meta{font-size:.88rem;color:var(--muted)}
+.detail-panel{position:sticky;top:12px;max-height:82vh;overflow:auto;overflow-wrap:anywhere}
+.detail-panel h3{margin-top:0;font:700 1.45rem Georgia,serif}
+.detail-panel h4{margin:15px 0 3px;color:var(--blue)}
+.detail-panel p{margin:5px 0}
+.cross-links,.record-actions,.source-links{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.cross-links a,.record-actions a,.source-links a,.record-actions button{border:1px solid #8da1ae;border-radius:4px;padding:4px 8px;background:#fff;color:var(--navy);font:inherit;font-size:.86rem;text-decoration:none;cursor:pointer}
+.cross-links a:hover,.record-actions a:hover,.source-links a:hover,.record-actions button:hover{background:var(--pale)}
+.timeline-entry{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:12px;align-items:start}
+.timeline-entry h3{margin:0;font:700 1.1rem Georgia,serif}
+.timeline-entry p{margin:5px 0}
+.timeline-year{color:var(--blue);font-weight:750}
+.comparison-grid .panel{min-width:0;overflow-wrap:anywhere}
+.comparison-grid h3{margin:0 0 8px;font:700 1.24rem Georgia,serif}
+.comparison-grid dl{display:grid;grid-template-columns:minmax(110px,.55fr) minmax(0,1fr);gap:6px 12px;margin:0}
+.comparison-grid dt{font-weight:750;color:var(--muted)}
+.comparison-grid dd{margin:0}
+.time-control{display:grid;grid-template-columns:1fr;gap:5px;padding:13px 15px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.time-years{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.time-control input{padding:0}
+.verification-tag{display:inline-block;margin:4px 0;padding:2px 7px;border-radius:4px;background:#fff2cf;color:#604400;font-size:.8rem;font-weight:700}
+.source-entry{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:10px;overflow-wrap:anywhere}
+.source-entry h3{margin:0;font-size:1rem}
+.source-entry p{margin:4px 0}
+.source-entry .verification{font-size:.9rem;color:var(--muted)}
+.sim-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr))}
+.sim-card output{overflow-wrap:anywhere}
+.sim-card input,.sim-card select{min-width:0}
+.unresolved-list{margin:7px 0 0;padding-left:1.2rem}
+.empty{padding:16px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+@media(max-width:780px){.wars-layout,.comparison-grid{grid-template-columns:1fr}.detail-panel{position:static;max-height:none}}
+@media(max-width:600px){.timeline-entry{grid-template-columns:1fr;gap:3px}.source-entry{grid-template-columns:1fr}.comparison-grid dl{grid-template-columns:1fr;gap:2px}.comparison-grid dd{margin-bottom:7px}}

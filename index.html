@@ -3,105 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
   <title>Page Directory</title>
   <style>
     :root {
+      color-scheme: light;
+      --background: #fff;
+      --text: #1d1d1f;
+      --muted: #626269;
+      --line: #d0d0d5;
+      --category-accent: #315dbb;
+      --category-background: #eef3ff;
+    }
+    :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0b1120;
-      --panel: #121c2e;
-      --panel-hover: #18263d;
-      --text: #edf2f9;
-      --muted: #9aa9bd;
-      --line: #26364d;
-      --accent: #82b7ff;
-      --chip: #1b2a40;
+      --background: #171719;
+      --text: #f2f2f4;
+      --muted: #aaaab2;
+      --line: #505057;
+      --category-accent: #a9c4ff;
+      --category-background: #252d3c;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 24px;
+      background: var(--background);
       color: var(--text);
-      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    a { color: inherit; text-decoration: none; }
-    .shell { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-    header { padding: 64px 0 34px; border-bottom: 1px solid var(--line); }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+    h1 { margin: 0; font-size: 32px; font-weight: 650; letter-spacing: -1px; }
+    .heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 18px;
     }
-    h1 { margin: 0; font-size: clamp(34px, 6vw, 54px); line-height: 1.08; letter-spacing: -.04em; }
-    .intro { max-width: 650px; margin: 16px 0 0; color: var(--muted); font-size: 16px; }
-    main { padding: 30px 0 70px; }
-    .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 22px; }
+    .heading-row button { margin-left: auto; }
+    .toolbar { margin-bottom: 30px; }
     input {
-      width: 100%; min-width: 0; padding: 13px 15px;
-      border: 1px solid var(--line); border-radius: 10px;
-      background: var(--panel); color: var(--text); font: inherit;
+      width: 100%;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
       outline: none;
     }
-    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #82b7ff20; }
-    .count { flex: 0 0 auto; color: var(--muted); font-size: 13px; }
-    .group { margin-top: 30px; }
-    .group-heading {
-      display: flex; align-items: baseline; justify-content: space-between;
-      gap: 12px; margin-bottom: 12px;
+    input:focus { border-bottom-color: var(--text); }
+    button {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
     }
-    h2 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
-    .group-count { color: var(--muted); font-size: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-    .card {
-      display: block; min-height: 126px; padding: 17px;
-      border: 1px solid var(--line); border-radius: 12px;
-      background: var(--panel); transition: background .15s, border-color .15s, transform .15s;
+    button svg { width: 20px; height: 20px; }
+    button:hover { border-color: var(--text); }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    .group { margin: 0; padding: 24px 0; }
+    .group + .group { border-top: 1px solid var(--line); }
+    h2 {
+      margin: 0 0 14px;
+      padding: 7px 11px;
+      border-left: 4px solid var(--category-accent);
+      border-radius: 0 4px 4px 0;
+      background: var(--category-background);
+      color: var(--category-accent);
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    .card:hover { background: var(--panel-hover); border-color: #49688e; transform: translateY(-2px); }
-    .card-title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 16px; font-weight: 650; }
-    .arrow { margin-left: auto; color: var(--muted); }
-    .card p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
-    .empty {
-      display: none; padding: 28px; border: 1px dashed var(--line);
-      border-radius: 12px; color: var(--muted); text-align: center;
+    .page {
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+      padding: 5px 0;
     }
-    footer { padding: 20px 0 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    @media (max-width: 560px) {
-      .shell { width: min(100% - 28px, 1100px); }
-      header { padding-top: 42px; }
-      .toolbar { align-items: stretch; flex-direction: column; }
-      .count { text-align: right; }
+    .page a {
+      display: inline-flex;
+      align-items: center;
+      min-width: 205px;
+      min-height: 44px;
+      padding: 0 7px;
+      border-radius: 4px;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 120ms ease, background-color 120ms ease;
+    }
+    .page a:hover,
+    .page a:focus-visible,
+    .page a:active {
+      background: var(--category-background);
+      color: var(--category-accent);
+      text-decoration: none;
+    }
+    .page a:focus-visible { outline: 2px solid var(--category-accent); outline-offset: 2px; }
+    .page p { margin: 0; color: var(--muted); font-size: 14px; }
+    .count { margin-top: 28px; color: var(--muted); font-size: 12px; }
+    .empty { display: none; color: var(--muted); padding: 16px 0; }
+    @media (max-width: 600px) {
+      body { padding: 36px 18px; }
+      .page { display: block; padding: 6px 0; }
+      .page a { min-width: 0; }
+      .page p { margin: 1px 7px 0; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="shell">
-      <p class="eyebrow">Website directory</p>
+    <div class="heading-row">
       <h1>Page Directory</h1>
-      <p class="intro">A central place to find and open the pages in this site.</p>
+      <button id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"></button>
     </div>
   </header>
 
-  <main class="shell">
+  <main>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Search pages or descriptions…" aria-label="Search pages">
-      <span class="count" id="count" aria-live="polite"></span>
+      <input id="search" type="search" placeholder="Search pages…" aria-label="Search pages">
     </div>
     <div id="directory"></div>
-    <div class="empty" id="empty">No pages match your search.</div>
+    <p class="empty" id="empty">No matching pages.</p>
+    <p class="count" id="count"></p>
   </main>
 
-  <footer>
-    <div class="shell">Add pages to the directory by editing the <code>pages</code> list in this file.</div>
-  </footer>
-
   <script>
-    const pages = [
+const pages = [
       {
         title: "getaway",
         path: "pages/getaway.html",
@@ -114,19 +151,139 @@
     const search = document.querySelector("#search");
     const count = document.querySelector("#count");
     const empty = document.querySelector("#empty");
+    const themeToggle = document.querySelector("#theme-toggle");
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const nextTheme = theme === "dark" ? "light" : "dark";
+      const icon = theme === "dark"
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>';
+      const label = `Switch to ${nextTheme} mode`;
+      themeToggle.innerHTML = icon;
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.title = label;
+    }
+
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem("page-directory-theme");
+    } catch {}
+    const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
+    setTheme(initialTheme);
+    if (savedTheme !== "dark" && savedTheme !== "light") {
+      try {
+        localStorage.setItem("page-directory-theme", initialTheme);
+      } catch {}
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+      try {
+        localStorage.setItem("page-directory-theme", nextTheme);
+      } catch {}
+    });
+
+    function normalize(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function editDistance(a, b) {
+      const distances = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+      for (let i = 0; i <= a.length; i++) distances[i][0] = i;
+      for (let j = 0; j <= b.length; j++) distances[0][j] = j;
+
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          distances[i][j] = Math.min(
+            distances[i - 1][j] + 1,
+            distances[i][j - 1] + 1,
+            distances[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            distances[i][j] = Math.min(distances[i][j], distances[i - 2][j - 2] + 1);
+          }
+        }
+      }
+
+      return distances[a.length][b.length];
+    }
+
+    function fuzzyDistance(term, word, limit) {
+      let best = limit + 1;
+      const minLength = Math.max(1, term.length - limit);
+      const maxLength = Math.min(word.length, term.length + limit);
+
+      for (let start = 0; start < word.length; start++) {
+        for (let length = minLength; length <= maxLength && start + length <= word.length; length++) {
+          const distance = editDistance(term, word.slice(start, start + length));
+          if (distance < best) best = distance;
+          if (best === 0) return 0;
+        }
+      }
+
+      return best;
+    }
+
+    function pageScore(page, terms) {
+      const fields = [
+        { value: normalize(page.title), weight: 120, fuzzy: true },
+        { value: normalize(page.category), weight: 85, fuzzy: true },
+        { value: normalize(page.summary), weight: 50, fuzzy: false },
+        { value: normalize(page.path), weight: 30, fuzzy: false }
+      ];
+      let score = 0;
+
+      for (const term of terms) {
+        let bestMatch = 0;
+        const candidateFields = term.length <= 3 ? fields.slice(0, 2) : fields;
+        const typoLimit = term.length <= 7 ? 1 : 2;
+
+        for (const field of candidateFields) {
+          if (term.length <= 2) {
+            const words = field.value.match(/[a-z0-9]+/g) || [];
+            if (words.some(word => word.startsWith(term))) {
+              bestMatch = Math.max(bestMatch, field.weight);
+            }
+            continue;
+          }
+
+          if (field.value.includes(term)) {
+            bestMatch = Math.max(bestMatch, field.weight);
+            continue;
+          }
+
+          if (term.length < 4 || !field.fuzzy) continue;
+          const words = field.value.match(/[a-z0-9]+/g) || [];
+          for (const word of words) {
+            const distance = fuzzyDistance(term, word, typoLimit);
+            if (distance <= typoLimit) {
+              bestMatch = Math.max(bestMatch, field.weight - distance * 20);
+            }
+          }
+        }
+
+        if (!bestMatch) return 0;
+        score += bestMatch;
+      }
+
+      return score;
+    }
 
     function render() {
-      const query = search.value.trim().toLowerCase();
-      const filtered = pages.filter(page =>
-        [page.title, page.summary, page.category, page.path]
-          .join(" ").toLowerCase().includes(query)
-      );
-
+      const terms = normalize(search.value.trim()).match(/[a-z0-9]+/g) || [];
+      const hasQuery = terms.length > 0;
+      const filtered = pages
+        .map((page, index) => ({ page, index, score: hasQuery ? pageScore(page, terms) : 1 }))
+        .filter(result => result.score > 0)
+        .sort((a, b) => b.score - a.score || a.index - b.index)
+        .map(result => result.page);
       const groups = new Map();
+
       for (const page of filtered) {
-        const category = page.category || "Other";
-        if (!groups.has(category)) groups.set(category, []);
-        groups.get(category).push(page);
+        if (!groups.has(page.category)) groups.set(page.category, []);
+        groups.get(page.category).push(page);
       }
 
       directory.replaceChildren();
@@ -135,55 +292,56 @@
         const section = document.createElement("section");
         section.className = "group";
 
-        const heading = document.createElement("div");
-        heading.className = "group-heading";
-
-        const title = document.createElement("h2");y 
-        title.textContent = category;
-
-        const groupCount = document.createElement("span");
-        groupCount.className = "group-count";
-        groupCount.textContent = `${items.length} ${items.length === 1 ? "page" : "pages"}`;
-
-        heading.append(title, groupCount);
-
-        const grid = document.createElement("div");
-        grid.className = "grid";
+        const heading = document.createElement("h2");
+        heading.textContent = category;
+        section.append(heading);
 
         for (const page of items) {
+          const row = document.createElement("div");
+          row.className = "page";
+
           const link = document.createElement("a");
-          link.className = "card";
           link.href = page.path;
-
-          const cardTitle = document.createElement("div");
-          cardTitle.className = "card-title";
-
-          const name = document.createElement("span");
-          name.textContent = page.title;
-
-          const arrow = document.createElement("span");
-          arrow.className = "arrow";
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "↗";
+          link.textContent = page.title;
 
           const summary = document.createElement("p");
           summary.textContent = page.summary;
 
-          cardTitle.append(name, arrow);
-          link.append(cardTitle, summary);
-          grid.append(link);
+          row.append(link, summary);
+          section.append(row);
         }
 
-        section.append(heading, grid);
         directory.append(section);
       }
 
-      count.textContent = `${filtered.length} ${filtered.length === 1 ? "page" : "pages"}`;
+      const resultLabel = `${filtered.length} ${filtered.length === 1 ? "page" : "pages"}`;
+      const totalLabel = `${pages.length} ${pages.length === 1 ? "page" : "pages"}`;
+      count.textContent = hasQuery ? `${resultLabel} / ${totalLabel}` : totalLabel;
       empty.style.display = filtered.length ? "none" : "block";
     }
 
     search.addEventListener("input", render);
+    document.addEventListener("keydown", event => {
+      const target = event.target;
+      const isEditable = target instanceof HTMLElement && (
+        target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+      );
+
+      if (event.key === "/" && !isEditable && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        search.focus();
+      }
+
+      if (event.key === "Escape" && search.value && (document.activeElement === search || !isEditable)) {
+        search.value = "";
+        render();
+        event.preventDefault();
+      } else if (event.key === "Escape" && document.activeElement === search) {
+        search.blur();
+      }
+    });
     render();
   </script>
 </body>
 </html>
+

@@ -1,5 +1,4 @@
-<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com 'sha256-58r0G9VjHBm8PqxcItoxLtUCALs5TuQYs0I7bQ0nbko='; style-src 'sha256-xbctwIwy1LTZ8lBKeeKzFgDDCcQ0vh9IQvD4581ShD4=' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://*.wikimedia.org https://*.wikipedia.org; connect-src https://commons.wikimedia.org https://en.wikipedia.org; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"><meta name=color-scheme content=light><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png">
-<title>Hawaii Master Destination Discovery Project</title>
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com 'sha256-58r0G9VjHBm8PqxcItoxLtUCALs5TuQYs0I7bQ0nbko='; style-src 'sha256-xbctwIwy1LTZ8lBKeeKzFgDDCcQ0vh9IQvD4581ShD4=' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://*.wikimedia.org https://*.wikipedia.org; connect-src https://commons.wikimedia.org https://en.wikipedia.org; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"><meta name=color-scheme content=light><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><title>Hawaii Master Destination Discovery Project</title>
 <link rel=stylesheet href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" referrerpolicy=no-referrer integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" referrerpolicy=no-referrer integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>body{font:16px/1.5 system-ui;margin:0;color:#222}header{background:#0b5d6b;color:#fff;padding:24px}main{max-width:1100px;margin:auto;padding:16px}nav a{color:#fff;margin-right:12px}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:5px}th{background:#eef}#map{height:480px;margin:12px 0}.card{border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0}.note{color:#a40}.warn{background:#fff3cd;padding:10px;border-radius:6px}small{color:#888}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.gal figure{margin:0;font-size:12px}.gal img{width:100%;height:150px;object-fit:cover;border-radius:6px}
@@ -34,23 +33,6 @@ section#index table th:nth-child(n+4):nth-child(-n+8),section#index table td:nth
 .card[data-status=partial] h3::after{content:"Partly verified";background:#fff3cd;color:#7a5200}
 .card[data-status=seed] h3::after{content:"Unverified";background:#eee;color:#444}
 .card li{margin:.45em 0}.card b.lead{color:#073b44}
-.home-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 10px;
-  padding: 0 14px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  color: inherit;
-  text-decoration: none;
-  opacity: 0.8;
-}
-.home-link:hover,
-.home-link:focus-visible {
-  opacity: 1;
-  background: rgba(127, 127, 127, 0.12);
-}
 body{font-size:17px;line-height:1.65;color:#1c2b30}
 .card{content-visibility:auto;contain-intrinsic-size:auto 700px;padding:18px 22px;margin:20px 0}
 
@@ -136,6 +118,23 @@ body:has(#rd[open]){overflow:hidden}
 .gq{width:100%;padding:6px;margin:6px 0;box-sizing:border-box}
 .maplegend{background:#fff;padding:6px 10px;border-radius:6px;font:12px/1.6 system-ui,sans-serif;box-shadow:0 0 6px #0004}.maplegend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 .gal .galnote{grid-column:1/-1;margin:2px 0 0}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
 </style></head><body>
 <div id=prog aria-hidden=true></div><a class=skip href=#overview>Skip to content</a><header><a class="home-link" href="/">← Home</a>
 <h1>Hawaii Master Destination Discovery Project</h1></header><nav aria-label='Page sections'><a href=#explore>Explore</a><a href=#overview>Overview</a><a href=#q id=navq>Search</a><a href=#map>Map</a><a href=#index>Index</a><a href=#entries>Entries</a><a href=#status>Completeness</a><span class=navtools><button type=button id=qsb aria-label='Show help'>?</button><button type=button id=fsm aria-label='Smaller text'>A−</button><button type=button id=fsp aria-label='Larger text'>A+</button></span></nav><main>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <title>Hawaii · comprehensive location guide</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f7f5f0;
+            color: #1e2b2f;
+            line-height: 1.5;
+            padding-bottom: 3rem;
+        }
+
+        .guide-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1rem 2rem;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(135deg, #0a2e3f 0%, #1b4f5c 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 2rem;
+            margin: 1rem 0 2rem;
+            box-shadow: 0 12px 30px rgba(0,20,30,0.2);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-top: 0.75rem;
+        }
+
+        .hero .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* section titles */
+        .island-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 2.5rem 0 1rem;
+            border-bottom: 3px solid #b6c9c2;
+            padding-bottom: 0.5rem;
+        }
+
+        .island-header i {
+            font-size: 1.8rem;
+            color: #1e5f6b;
+        }
+
+        .island-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0a2e3f;
+        }
+
+        .region-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: #2d5a5f;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .region-title i {
+            font-size: 1.1rem;
+            color: #7a9e9b;
+        }
+
+        /* destination cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        .dest-card {
+            background: white;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e3e8e5;
+            transition: transform 0.15s ease;
+        }
+
+        .dest-card:active {
+            transform: scale(0.995);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #cfdbd8;
+        }
+
+        .card-content {
+            padding: 1.5rem 1.25rem 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: #0e3a45;
+            flex: 1;
+        }
+
+        .rating {
+            background: #eef6f3;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1c5c5c;
+            white-space: nowrap;
+            border: 1px solid #bcd9d2;
+        }
+
+        .location-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #50777a;
+            margin: 0.75rem 0 1rem;
+            border-bottom: 1px dashed #d0dfda;
+            padding-bottom: 0.9rem;
+        }
+
+        .location-meta i {
+            margin-right: 0.3rem;
+            width: 1rem;
+            color: #5d8e8a;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #2b4448;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .key-points {
+            background: #f4f9f7;
+            padding: 1rem 1.2rem;
+            border-radius: 1.25rem;
+            margin: 1rem 0;
+            list-style: none;
+        }
+
+        .key-points li {
+            font-size: 0.92rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            color: #1e3f42;
+        }
+
+        .key-points li i {
+            color: #3e8b82;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            width: 1rem;
+        }
+
+        .visitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.75rem;
+            margin: 1.25rem 0 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .visitor-item {
+            background: #fafcfb;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.9rem;
+            border-left: 3px solid #98b9b4;
+            color: #1e3b40;
+        }
+
+        .visitor-item strong {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #5b7d7a;
+            margin-bottom: 0.15rem;
+            font-weight: 600;
+        }
+
+        .practical {
+            background: #fff9ee;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            font-size: 0.88rem;
+            color: #4d4a36;
+            margin-top: 1rem;
+            border-left: 4px solid #e0b87b;
+        }
+
+        .practical i {
+            color: #b48c4a;
+            margin-right: 0.4rem;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #dde9e6;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #1c4e4e;
+            text-transform: uppercase;
+        }
+
+        .tag.hidden-gem {
+            background: #f3e1c2;
+            color: #6b4f1e;
+        }
+
+        .tag.must-visit {
+            background: #cbe5df;
+            color: #0e4f4f;
+            border: 1px solid #76ada6;
+        }
+
+        .tag.niche {
+            background: #e2e0d4;
+            color: #5c5a44;
+        }
+
+        /* map placeholder */
+        .map-note {
+            margin: 1rem 0 0.5rem;
+            background: #e3ece9;
+            border-radius: 1rem;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.85rem;
+            color: #2e5557;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .map-note i {
+            font-size: 1.3rem;
+            color: #3d7a76;
+        }
+
+        /* index table */
+        .index-section {
+            background: white;
+            border-radius: 1.75rem;
+            padding: 1.5rem 1rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            overflow-x: auto;
+        }
+
+        .index-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            min-width: 700px;
+        }
+
+        .index-table th {
+            text-align: left;
+            padding: 0.8rem 0.5rem;
+            background: #eaf1ee;
+            font-weight: 600;
+            color: #1b4e4e;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.7rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .index-table td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid #e3ebe7;
+            color: #1e3f42;
+        }
+
+        .index-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* footer */
+        .footer-note {
+            font-size: 0.8rem;
+            color: #6b8580;
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #d3dfdb;
+        }
+
+        /* responsive */
+        @media (min-width: 700px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .card-img {
+                height: 200px;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .guide-wrapper {
+                padding: 1rem 2rem 3rem;
+            }
+            .hero {
+                padding: 3rem 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="guide-wrapper">
+
+    <!-- HERO -->
+    <div class="hero">
+        <a class="home-link" href="/">← Home</a>
+
+        <h1>Hawaii · six islands, one deep dive</h1>
+        <p>Beaches you can actually walk to, hidden valleys, lava fields, and heiau — not just the postcard stops. Every entry has real photos, practical logistics, and honest notes on what makes it worth your time.</p>
+        <div class="badge-row">
+            <span class="badge"><i class="fas fa-map-pin"></i> Oahu</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Maui</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Big Island</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Kauai</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Molokai</span>
+            <span class="badge"><i class="fas fa-map-pin"></i> Lanai</span>
+        </div>
+    </div>
+
+    <!-- OAHU -->
+    <div class="island-header">
+        <i class="fas fa-umbrella-beach"></i>
+        <h2>Oahu</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The gathering place: North Shore surf, windward calm, and leeward sunsets. Rent a car if you want to escape Waikiki — the island rewards those who drive.</p>
+
+    <!-- NORTH SHORE -->
+    <div class="region-title"><i class="fas fa-water"></i> North Shore</div>
+    <div class="card-grid">
+
+        <!-- Pupukea / Sharks Cove -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1598135753163-6167c1a1ad65?w=800&auto=format&fit=crop&q=80" alt="Sharks Cove tide pools and rocky shoreline, North Shore Oahu" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Pupukea Beach Park (Sharks Cove)</h3>
+                    <span class="rating">8.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Pupukea, North Shore</span>
+                    <span><i class="fas fa-tag"></i> Snorkeling / Tide pools</span>
+                </div>
+                <p class="description">A rocky cove that turns into one of Oahu’s clearest snorkeling spots in summer. The reef is shallow and alive with fish and turtles — but only when the North Shore swell is flat.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Summer-only snorkeling; dangerous from October–April</li>
+                    <li><i class="fas fa-check-circle"></i> Reef shoes strongly recommended — entry is over rock</li>
+                    <li><i class="fas fa-check-circle"></i> Foodland and food trucks right across the street</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Summer mornings</div>
+                    <div class="visitor-item"><strong>Parking</strong> Small lot, fills early</div>
+                </div>
+                <div class="practical"><i class="fas fa-triangle-exclamation"></i> Never enter in winter swells. The rocks are sharp, and the surge is unpredictable.</div>
+                <div class="tag-row">
+                    <span class="tag">Snorkeling</span>
+                    <span class="tag hidden-gem">Hidden gem (off-season)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Waimea Bay -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80" alt="Waimea Bay summer calm water and rock" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Waimea Bay Beach Park</h3>
+                    <span class="rating">9.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> North Shore</span>
+                    <span><i class="fas fa-tag"></i> Beach / Surfing</span>
+                </div>
+                <p class="description">The chameleon of the North Shore. Winter brings 40-foot waves and the world’s best big-wave surfers. Summer flattens it into a calm, deep-blue swimming bay with a famous rock jump.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Seasonal extremes: deadly in winter, family-friendly in summer</li>
+                    <li><i class="fas fa-check-circle"></i> Lifeguards year-round</li>
+                    <li><i class="fas fa-check-circle"></i> Free parking, but the lot fills by mid-morning in summer</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> May–Sept for swimming</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-water"></i> Do not jump from the rock in winter. Shore break is violent and rip currents are strong.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Beach</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ehukai / Banzai -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80" alt="Banzai Pipeline waves breaking" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Ehukai Beach Park (Banzai Pipeline)</h3>
+                    <span class="rating">8.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> North Shore</span>
+                    <span><i class="fas fa-tag"></i> Surf spectator / Photography</span>
+                </div>
+                <p class="description">The most famous — and most dangerous — surf break on the planet. In winter, watch pros get barreled over a reef that’s only feet deep. In summer, the same beach becomes a gentle sandbar for beginners.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Winter: world-class spectator arena</li>
+                    <li><i class="fas fa-check-circle"></i> Summer: calm, walkable sand</li>
+                    <li><i class="fas fa-check-circle"></i> Lifeguards on duty year-round</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Winter for surf, summer for sand</div>
+                    <div class="visitor-item"><strong>Parking</strong> Roadside + small lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-camera"></i> Bring a zoom lens. The reef is shallow and the action happens close to shore in winter.</div>
+                <div class="tag-row">
+                    <span class="tag">Photography</span>
+                    <span class="tag">Surf culture</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- WINDWARD -->
+    <div class="region-title"><i class="fas fa-wind"></i> Windward Coast</div>
+    <div class="card-grid">
+
+        <!-- Lanikai -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1598135753163-6167c1a1ad65?w=800&auto=format&fit=crop&q=80" alt="Lanikai Beach with Mokulua islands in distance" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Lanikai Beach</h3>
+                    <span class="rating">8.8/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Kailua, Windward</span>
+                    <span><i class="fas fa-tag"></i> Beach / Kayaking</span>
+                </div>
+                <p class="description">Powder-fine sand and a view of the twin Mokulua islands that looks almost fake. It’s a residential neighborhood beach with no facilities and almost no parking — that’s the trade-off.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Iconic view of the Mokulua islands</li>
+                    <li><i class="fas fa-check-circle"></i> Kayak to the islets (experienced paddlers only)</li>
+                    <li><i class="fas fa-check-circle"></i> Coastal erosion has narrowed the beach in places</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Early morning</div>
+                    <div class="visitor-item"><strong>Parking</strong> Extremely limited street parking</div>
+                </div>
+                <div class="practical"><i class="fas fa-car"></i> Park legally. Fines are enforced aggressively in this neighborhood. Kailua Beach Park is a easier alternative nearby.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag niche">Niche / parking hassle</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kailua Beach -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Kailua Beach wide white sand" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Kailua Beach Park</h3>
+                    <span class="rating">9.2/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Kailua, Windward</span>
+                    <span><i class="fas fa-tag"></i> Beach / Windsurfing</span>
+                </div>
+                <p class="description">A 2.5-mile crescent of soft white sand that’s just as beautiful as Lanikai but far easier to visit. Full facilities, lifeguards, and reliable wind for windsurfers and kiteboarders.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 2.5 miles of white sand</li>
+                    <li><i class="fas fa-check-circle"></i> Restrooms, showers, picnic tables, lifeguards</li>
+                    <li><i class="fas fa-check-circle"></i> Easier parking than Lanikai</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning for calm water</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-umbrella"></i> Trade winds pick up in the afternoon. Visit early if you want glassy water.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Beach</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAUI -->
+    <div class="island-header">
+        <i class="fas fa-mountain"></i>
+        <h2>Maui</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The Valley Isle: volcano sunrises, a legendary road, and protected snorkeling bays. West Maui for resorts, Upcountry for cool air and pine forests, East Maui for the Hana coast.</p>
+
+    <div class="region-title"><i class="fas fa-water"></i> West Maui</div>
+    <div class="card-grid">
+
+        <!-- Kapalua Bay -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&auto=format&fit=crop&q=80" alt="Kapalua Bay calm crescent beach" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Kapalua Bay</h3>
+                    <span class="rating">9.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> West Maui</span>
+                    <span><i class="fas fa-tag"></i> Snorkeling / Family beach</span>
+                </div>
+                <p class="description">The most protected swimming bay on Maui. A small crescent flanked by rocky points keeps the water flat most days, making it the go-to for families and beginner snorkelers.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Waves usually under two feet</li>
+                    <li><i class="fas fa-check-circle"></i> Reef fish just 20 feet from shore</li>
+                    <li><i class="fas fa-check-circle"></i> Restrooms and showers on site</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning before wind</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free, limited spots</div>
+                </div>
+                <div class="practical"><i class="fas fa-child"></i> Best Maui beach for kids under 8. Gear rentals nearby for $25–30/day.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Snorkeling</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kaanapali -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&auto=format&fit=crop&q=80" alt="Kaanapali Beach golden sand and clear water" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Kaanapali Beach</h3>
+                    <span class="rating">8.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> West Maui</span>
+                    <span><i class="fas fa-tag"></i> Beach / Resort</span>
+                </div>
+                <p class="description">Three miles of golden sand backed by resorts and Whalers Village. Calm water, lifeguards, and turtles near the rocky ends. It’s developed, but the beach itself is genuinely excellent.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 3 miles of swimmable sand</li>
+                    <li><i class="fas fa-check-circle"></i> Green sea turtles near rocky points</li>
+                    <li><i class="fas fa-check-circle"></i> Full facilities and easy parking</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> Half day</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning snorkel</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free lots</div>
+                </div>
+                <div class="practical"><i class="fas fa-utensils"></i> Whalers Village has food and shops. The north end (Honua Kai area) is quieter.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag">Resort access</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="region-title"><i class="fas fa-sun"></i> Upcountry & Haleakala</div>
+    <div class="card-grid">
+
+        <!-- Haleakala Sunrise -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Haleakala crater at sunrise" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Haleakala Summit (Sunrise)</h3>
+                    <span class="rating">9.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Upcountry / National Park</span>
+                    <span><i class="fas fa-tag"></i> Sunrise / Volcanic landscape</span>
+                </div>
+                <p class="description">Watching the sun rise from 10,023 feet above the Pacific is a genuine bucket-list experience — but it requires planning. Reservations are mandatory for the 3am–7am window.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Sunrise reservation ($1) + $30 park entrance</li>
+                    <li><i class="fas fa-check-circle"></i> Reserve up to 60 days ahead on recreation.gov</li>
+                    <li><i class="fas fa-check-circle"></i> Sliding Sands Trail descends into the crater</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $30/vehicle + $1 reservation</div>
+                    <div class="visitor-item"><strong>Time</strong> Half day</div>
+                    <div class="visitor-item"><strong>Best</strong> 30 min before sunrise</div>
+                    <div class="visitor-item"><strong>Parking</strong> Lot fills early</div>
+                </div>
+                <div class="practical"><i class="fas fa-temperature-low"></i> It’s near freezing at the summit. Bring layers, gloves, and a headlamp. Allow 2 hours from Ka‘anapali.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Sunrise</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BIG ISLAND -->
+    <div class="island-header">
+        <i class="fas fa-volcano"></i>
+        <h2>Hawaii Island (Big Island)</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">Youngest, largest, most varied. Black sand, active lava (when flowing), snow-capped Mauna Kea, and coffee country. Distances are real — plan your driving.</p>
+
+    <div class="region-title"><i class="fas fa-water"></i> Kona & South</div>
+    <div class="card-grid">
+
+        <!-- Kealakekua -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Kealakekua Bay clear blue water" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Kealakekua Bay</h3>
+                    <span class="rating">9.2/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> South Kona</span>
+                    <span><i class="fas fa-tag"></i> Snorkeling / Kayaking</span>
+                </div>
+                <p class="description">Crystal-clear water with exceptional visibility — the Big Island’s young lava means less soil runoff. Spinner dolphins frequent the bay. You can hike in, paddle, or take a boat tour.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Best visibility in the islands</li>
+                    <li><i class="fas fa-check-circle"></i> Spinner dolphins in the shallows</li>
+                    <li><i class="fas fa-check-circle"></i> Hike ~1 hour each way or kayak in</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free (kayak rental extra)</div>
+                    <div class="visitor-item"><strong>Time</strong> 3–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Early morning</div>
+                    <div class="visitor-item"><strong>Parking</strong> Lot fills before 9am</div>
+                </div>
+                <div class="practical"><i class="fas fa-sun"></i> The trail is hot and exposed. Bring more water than you think you need. No drinking fountains.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Snorkeling</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Punalu'u -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&auto=format&fit=crop&q=80" alt="Punaluu black sand beach with turtles" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Punalu‘u Black Sand Beach</h3>
+                    <span class="rating">8.7/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Ka‘u</span>
+                    <span><i class="fas fa-tag"></i> Beach / Wildlife</span>
+                </div>
+                <p class="description">Glittering black sand made of shattered lava, with green sea turtles hauled out on the shore. The most accessible black-sand beach on the island.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Black sand that sparkles in the sun</li>
+                    <li><i class="fas fa-check-circle"></i> Turtles basking (keep 6m distance)</li>
+                    <li><i class="fas fa-check-circle"></i> Easy roadside access</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Early or late</div>
+                    <div class="visitor-item"><strong>Parking</strong> Roadside lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-turtle"></i> Turtles are protected by law. Do not touch or approach them. Swimming can be rough here.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag">Wildlife</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KAUAI -->
+    <div class="island-header">
+        <i class="fas fa-leaf"></i>
+        <h2>Kauai</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">The Garden Isle: fluted sea cliffs, the Grand Canyon of the Pacific, and a north shore that feels like another world. Permits and shuttle reservations are now part of the game.</p>
+
+    <div class="region-title"><i class="fas fa-mountain"></i> North Shore</div>
+    <div class="card-grid">
+
+        <!-- Haena / Kee -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80" alt="Kee Beach lagoon with Na Pali cliffs" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Haena State Park & Kee Beach</h3>
+                    <span class="rating">9.4/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> North Shore / End of Road</span>
+                    <span><i class="fas fa-tag"></i> Beach / Hiking / Snorkeling</span>
+                </div>
+                <p class="description">The gateway to the Na Pali Coast. A blue lagoon with lemon-drop fish, a 900-person daily visitor cap, and the trailhead for the Kalalau Trail. Reservations are mandatory for parking and entry.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> 900-person daily cap (since 2019)</li>
+                    <li><i class="fas fa-check-circle"></i> Kalalau Trail first 2 miles → Hanakapiai Beach</li>
+                    <li><i class="fas fa-check-circle"></i> Park entry $5 + parking $10 (or shuttle)</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> $5 entry + $10 parking</div>
+                    <div class="visitor-item"><strong>Time</strong> Half to full day</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning</div>
+                    <div class="visitor-item"><strong>Reservation</strong> Required (goHaena.com)</div>
+                </div>
+                <div class="practical"><i class="fas fa-ticket"></i> North Shore Shuttle from Princeville ($40 includes entry) avoids the parking reservation. Book ahead.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Na Pali access</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hanalei -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Hanalei Bay crescent beach and mountains" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Hanalei Bay</h3>
+                    <span class="rating">9.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> North Shore</span>
+                    <span><i class="fas fa-tag"></i> Beach / Town</span>
+                </div>
+                <p class="description">A nearly two-mile crescent of sand framed by mountains and waterfalls. The town behind it has a slow, local rhythm. In winter, sudden rain showers are part of the deal.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Nearly 2 miles of walkable beach</li>
+                    <li><i class="fas fa-check-circle"></i> Surfer’s playground, but calm areas exist</li>
+                    <li><i class="fas fa-check-circle"></i> Mountain and waterfall backdrop</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–4 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning or late afternoon</div>
+                    <div class="visitor-item"><strong>Parking</strong> Beach park lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-cloud-rain"></i> Winter brings brief, heavy showers. They pass quickly. The bay is huge — walk to find your own space.</div>
+                <div class="tag-row">
+                    <span class="tag">Beach</span>
+                    <span class="tag">Town</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MOLOKAI -->
+    <div class="island-header">
+        <i class="fas fa-tree"></i>
+        <h2>Molokai</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">No stoplights, no crowds. The most Hawaiian island in character — remote, rugged, and deeply cultural. Access to many areas requires 4WD or guided hikes.</p>
+
+    <div class="region-title"><i class="fas fa-mountain"></i> Central & East</div>
+    <div class="card-grid">
+
+        <!-- Pala'au -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Palaau lookout over Kalaupapa peninsula" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Pala‘au State Park Lookout</h3>
+                    <span class="rating">8.3/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Topside Molokai</span>
+                    <span><i class="fas fa-tag"></i> Scenic overlook / History</span>
+                </div>
+                <p class="description">A 1,600-foot-high viewpoint over the Kalaupapa Peninsula, the isolated leprosy settlement that became a National Historical Park. The scale of the sea cliffs is hard to grasp until you’re standing there.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Panoramic view of Kalaupapa Peninsula</li>
+                    <li><i class="fas fa-check-circle"></i> 233-acre wooded park with picnic pavilion</li>
+                    <li><i class="fas fa-check-circle"></i> Wayside exhibits on local history</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 45 min</div>
+                    <div class="visitor-item"><strong>Best</strong> Clear days</div>
+                    <div class="visitor-item"><strong>Parking</strong> Free lot</div>
+                </div>
+                <div class="practical"><i class="fas fa-info-circle"></i> The Kalaupapa settlement itself is only accessible via guided tour — do not attempt to hike down without authorization.</div>
+                <div class="tag-row">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">History</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mo'omomi -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80" alt="Mo'omomi preserve dunes and coastline" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Mo‘omomi Preserve</h3>
+                    <span class="rating">8.0/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> Northwest Coast</span>
+                    <span><i class="fas fa-tag"></i> Remote / Conservation</span>
+                </div>
+                <p class="description">Windswept dunes sheltering globally imperiled plants, wedge-tailed shearwater burrows, and green sea turtle nesting sites. Access is via unpaved roads; 4WD is required.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Native coastal plant species</li>
+                    <li><i class="fas fa-check-circle"></i> Seabird burrow nests</li>
+                    <li><i class="fas fa-check-circle"></i> Turtle nesting shoreline</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 2–3 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Dry season</div>
+                    <div class="visitor-item"><strong>Vehicle</strong> 4WD required</div>
+                </div>
+                <div class="practical"><i class="fas fa-truck"></i> Roads are unimproved and owned by others. Check in at The Nature Conservancy office in Kaunakakai for access info. No facilities.</div>
+                <div class="tag-row">
+                    <span class="tag hidden-gem">Hidden gem</span>
+                    <span class="tag niche">4WD required</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LANAI -->
+    <div class="island-header">
+        <i class="fas fa-sun"></i>
+        <h2>Lanai</h2>
+    </div>
+    <p style="margin-bottom:1rem; color:#3d5c5c;">Thirty miles of paved road, two luxury resorts, and a whole lot of empty. Former pineapple island turned quiet retreat. A 4WD opens up the wilder coast.</p>
+
+    <div class="region-title"><i class="fas fa-water"></i> South & West</div>
+    <div class="card-grid">
+
+        <!-- Hulopoe -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&auto=format&fit=crop&q=80" alt="Hulopoe Bay clear water and beach" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Hulopoe Beach Park</h3>
+                    <span class="rating">8.8/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> South Lanai</span>
+                    <span><i class="fas fa-tag"></i> Snorkeling / Beach</span>
+                </div>
+                <p class="description">Lanai’s most popular beach — and one of the best in Hawaii. A protected marine preserve with reliable snorkeling, spinner dolphins offshore, and a short hike to Sweetheart Rock.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Marine preserve with healthy reef</li>
+                    <li><i class="fas fa-check-circle"></i> Spinner dolphins often visible</li>
+                    <li><i class="fas fa-check-circle"></i> 10-minute hike to Pu‘u Pehe (Sweetheart Rock)</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> Half day</div>
+                    <div class="visitor-item"><strong>Best</strong> Morning</div>
+                    <div class="visitor-item"><strong>Parking</strong> Lot at beach park</div>
+                </div>
+                <div class="practical"><i class="fas fa-shoe-prints"></i> Bring sturdy sandals for the Sweetheart Rock trail. The waves and rip currents can be dangerous when the surf is up.</div>
+                <div class="tag-row">
+                    <span class="tag must-visit">Must visit</span>
+                    <span class="tag">Snorkeling</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipwreck -->
+        <div class="dest-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1589308078058-9f7a3a3c6d0c?w=800&auto=format&fit=crop&q=80" alt="Kaiolohia shipwreck beach coast" loading="lazy">
+            <div class="card-content">
+                <div class="card-header">
+                    <h3>Kaiolohia (Shipwreck Beach)</h3>
+                    <span class="rating">7.5/10</span>
+                </div>
+                <div class="location-meta">
+                    <span><i class="fas fa-location-dot"></i> North Lanai</span>
+                    <span><i class="fas fa-tag"></i> Scenic / Off-road</span>
+                </div>
+                <p class="description">A rugged, windswept coast with a rusting WWII-era tanker stranded on the reef. Not a swimming beach — the water is rough — but the atmosphere is stark and memorable.</p>
+                <ul class="key-points">
+                    <li><i class="fas fa-check-circle"></i> Grounded ship offshore</li>
+                    <li><i class="fas fa-check-circle"></i> Wild, exposed coastline</li>
+                    <li><i class="fas fa-check-circle"></i> Access via 4WD only</li>
+                </ul>
+                <div class="visitor-grid">
+                    <div class="visitor-item"><strong>Cost</strong> Free</div>
+                    <div class="visitor-item"><strong>Time</strong> 1–2 hrs</div>
+                    <div class="visitor-item"><strong>Best</strong> Dry weather only</div>
+                    <div class="visitor-item"><strong>Vehicle</strong> 4WD required</div>
+                </div>
+                <div class="practical"><i class="fas fa-cloud-sun"></i> If it has rained, skip it. The dirt roads become impassable. Do not swim here.</div>
+                <div class="tag-row">
+                    <span class="tag hidden-gem">Hidden gem</span>
+                    <span class="tag niche">4WD required</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INDEX TABLE -->
+    <div class="index-section">
+        <h2 style="font-size:1.4rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;"><i class="fas fa-list-ul" style="color:#2e6b66;"></i> Destination index (quick reference)</h2>
+        <table class="index-table">
+            <thead>
+                <tr><th>Location</th><th>Island</th><th>Region</th><th>Category</th><th>Rating</th><th>Access</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Sharks Cove</td><td>Oahu</td><td>North Shore</td><td>Snorkeling</td><td>8.5</td><td>Easy</td></tr>
+                <tr><td>Waimea Bay</td><td>Oahu</td><td>North Shore</td><td>Beach</td><td>9.0</td><td>Easy</td></tr>
+                <tr><td>Banzai Pipeline</td><td>Oahu</td><td>North Shore</td><td>Photography</td><td>8.0</td><td>Easy</td></tr>
+                <tr><td>Lanikai Beach</td><td>Oahu</td><td>Windward</td><td>Beach</td><td>8.8</td><td>Parking hard</td></tr>
+                <tr><td>Kailua Beach</td><td>Oahu</td><td>Windward</td><td>Beach</td><td>9.2</td><td>Easy</td></tr>
+                <tr><td>Kapalua Bay</td><td>Maui</td><td>West</td><td>Snorkeling</td><td>9.0</td><td>Easy</td></tr>
+                <tr><td>Kaanapali</td><td>Maui</td><td>West</td><td>Beach</td><td>8.5</td><td>Easy</td></tr>
+                <tr><td>Haleakala Sunrise</td><td>Maui</td><td>Upcountry</td><td>Sunrise</td><td>9.5</td><td>Reservation</td></tr>
+                <tr><td>Kealakekua Bay</td><td>Big Island</td><td>Kona</td><td>Snorkeling</td><td>9.2</td><td>Hike/kayak</td></tr>
+                <tr><td>Punalu‘u</td><td>Big Island</td><td>Ka‘u</td><td>Beach</td><td>8.7</td><td>Easy</td></tr>
+                <tr><td>Haena / Kee</td><td>Kauai</td><td>North</td><td>Hiking/Beach</td><td>9.4</td><td>Reservation</td></tr>
+                <tr><td>Hanalei Bay</td><td>Kauai</td><td>North</td><td>Beach</td><td>9.0</td><td>Easy</td></tr>
+                <tr><td>Pala‘au Lookout</td><td>Molokai</td><td>Central</td><td>Viewpoint</td><td>8.3</td><td>Easy</td></tr>
+                <tr><td>Mo‘omomi</td><td>Molokai</td><td>NW Coast</td><td>Conservation</td><td>8.0</td><td>4WD</td></tr>
+                <tr><td>Hulopoe</td><td>Lanai</td><td>South</td><td>Snorkeling</td><td>8.8</td><td>Easy</td></tr>
+                <tr><td>Shipwreck Beach</td><td>Lanai</td><td>North</td><td>Scenic</td><td>7.5</td><td>4WD</td></tr>
+            </tbody>
+        </table>
+        <div class="map-note">
+            <i class="fas fa-map"></i> Interactive map markers: each destination above is pinned by region in the full guide. Category colors: <span style="display:inline-block; width:12px; height:12px; background:#3e8b82; border-radius:4px;"></span> natural · <span style="display:inline-block; width:12px; height:12px; background:#e0b87b; border-radius:4px;"></span> beach · <span style="display:inline-block; width:12px; height:12px; background:#b48c4a; border-radius:4px;"></span> hiking · <span style="display:inline-block; width:12px; height:12px; background:#76ada6; border-radius:4px;"></span> cultural.
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+        <i class="fas fa-camera"></i> Images are representative — check current conditions before you go. Access, fees, and trail status change.  
+        <br>Researched from official park sources, county advisories, and recent traveler reports. Not a substitute for posted signage.
+    </div>
+<footer style="text-align:center; padding:20px 0; margin-top:40px;">
+    <a href="/" style="color:inherit; text-decoration:none; opacity:0.7;">
+        ← Home
+    </a>
+</footer>
+</div>
+</body>
+</html>

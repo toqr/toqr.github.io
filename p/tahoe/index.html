@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153d50">
+<meta name="description" content="A field guide to Lake Tahoe: its geography, shoreline, trails, parks, communities and practical access notes, with official sources.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Lake Tahoe Field Guide · Shore, Basin &amp; Trails</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f4;--card:#fff;--ink:#172a31;--muted:#52666e;--line:#dce5e4;
+  --lake:#14556a;--lake2:#267f8c;--pine:#28634d;--gold:#a87027;
+  --chip:#e8f0ef;--shadow:0 2px 6px rgba(15,48,57,.06),0 12px 30px rgba(15,48,57,.06);
+  --r:16px;--max:1060px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#10191d;--card:#18252a;--ink:#e7f0f0;--muted:#a9bdc1;--line:#2b3c41;
+    --lake:#84c5d2;--lake2:#75b9bc;--pine:#80c49c;--gold:#e4b776;--chip:#223439;
+    --shadow:0 2px 6px rgba(0,0,0,.25),0 12px 30px rgba(0,0,0,.18)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--lake);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit}
+.wrap{width:min(var(--max),100% - 32px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{min-height:58px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:750;color:var(--lake);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow:auto;margin-left:auto;scrollbar-width:none}
+.nav a{font-size:13px;text-decoration:none;color:var(--muted);white-space:nowrap;padding:7px 10px;border-radius:999px}
+.nav a:hover{background:var(--chip);color:var(--lake)}
+.hero{padding:42px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.eyebrow,.label{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--pine)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px;max-width:12ch}
+.lede{font-size:18px;color:var(--muted);max-width:64ch;margin-bottom:20px}
+.facts{display:flex;gap:9px;flex-wrap:wrap}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px}
+.fact b{color:var(--lake)}
+.scene{height:250px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(180deg,#c8e0de 0%,#dce9df 45%,#75b8bd 46%,#286c7c 100%);box-shadow:var(--shadow)}
+.scene:before,.scene:after{content:"";position:absolute;inset:auto -10% 40% -10%;height:62%;background:#526c66;clip-path:polygon(0 100%,0 66%,16% 43%,29% 73%,43% 17%,53% 54%,66% 4%,80% 60%,92% 23%,100% 52%,100% 100%);opacity:.8}
+.scene:after{inset:auto -10% 38% -10%;height:46%;background:#314d4c;clip-path:polygon(0 100%,0 62%,20% 27%,35% 64%,52% 12%,67% 72%,82% 18%,100% 60%,100% 100%);opacity:.88}
+.scene span{position:absolute;z-index:1;right:14px;bottom:12px;background:rgba(12,40,47,.68);color:#fff;padding:5px 9px;border-radius:8px;font-size:11px}
+main{padding-bottom:54px}
+section{padding:35px 0;border-top:1px solid var(--line);scroll-margin-top:78px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.18;margin-bottom:8px;letter-spacing:-.025em}
+.intro{max-width:72ch;color:var(--muted)}
+.note{background:var(--chip);border-left:4px solid var(--lake2);border-radius:0 12px 12px 0;padding:14px 17px;margin:18px 0;color:var(--ink)}
+.note p:last-child{margin-bottom:0}
+.table-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 10px;align-items:center}
+#q{flex:1 1 230px;min-height:42px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);padding:8px 12px}
+.filter{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:7px 12px;cursor:pointer;font-size:13px}
+.filter[aria-pressed="true"]{background:var(--lake);border-color:var(--lake);color:#fff}
+.toolbtn{border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:7px 11px;cursor:pointer;font-size:13px}
+.count{font-size:13px;color:var(--muted);min-height:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow);scroll-margin-top:80px}
+.card[hidden]{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h3{font-size:19px;line-height:1.25;margin:0 0 7px}
+.region{font-size:12px;color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+.tag{font-size:11px;color:var(--pine);background:var(--chip);padding:3px 8px;border-radius:999px}
+.card p{font-size:14px;color:var(--muted);margin:0 0 10px}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+summary{font-size:13px;font-weight:650;color:var(--lake);cursor:pointer}
+.detail{padding-top:9px}
+.detail ul{padding-left:19px;margin:6px 0 12px;font-size:13px;color:var(--muted)}
+.detail li{margin:5px 0}
+.source{font-size:12px!important;margin:12px 0 0!important}
+.source a{margin-right:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel h3{font-size:17px;margin-bottom:7px}
+.panel p,.panel li{font-size:14px;color:var(--muted)}
+.panel ul{padding-left:19px;margin-bottom:0}
+.sources{columns:2;column-gap:32px;padding-left:19px}
+.sources li{break-inside:avoid;margin:0 0 10px;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:12px}
+.byline{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:720px){.hero-grid{grid-template-columns:1fr}.scene{height:185px}.nav{display:none}.cards{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.sources{columns:1}.hero{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.toolbar,.toolbtn{display:none!important}.card,details{break-inside:avoid}.card details .detail{display:block}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap topin">
+    <a class="brand" href="/">← Field guides</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#basin">The basin</a><a href="#shore">California shore</a><a href="#east">Nevada &amp; east shore</a><a href="#plan">Plan safely</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Sierra Nevada · California &amp; Nevada</div>
+        <h1>Lake Tahoe, beyond the postcard</h1>
+        <p class="lede">A practical field guide to a deep alpine lake, a fragile watershed and the public places around its 72-mile shore. Use the filters to find beaches, trails, viewpoints and historic sites; check the linked land manager before you go.</p>
+        <div class="facts"><span class="fact"><b>6,225 ft</b> lake elevation</span><span class="fact"><b>1,645 ft</b> maximum depth</span><span class="fact"><b>~22 × 12 mi</b> lake dimensions</span></div>
+      </div>
+      <div class="scene" role="img" aria-label="Illustration of the blue lake beneath layered Sierra Nevada ridgelines"><span>Illustration · not a map</span></div>
+    </div>
+    <p class="byline">Research synthesis by GitHub Copilot (Auto mode) · 14 Dec 2026 · Seasonal operations and entry rules change; official links below take precedence.</p>
+  </header>
+  <main>
+    <section id="basin">
+      <div class="eyebrow">01 · Read the landscape</div>
+      <h2>One lake, two states, one watershed</h2>
+      <p class="intro">Tahoe sits high in the Sierra Nevada, straddling the California–Nevada line. Its bowl was shaped by faulting and later glaciation; the Truckee River is its sole outlet, flowing northeast toward Pyramid Lake. The lake is famously clear, but clarity is not proof of pristine health: fine sediment, nutrients, invasive species, traffic and wildfire all put pressure on this connected basin.</p>
+      <div class="note"><strong>Useful orientation:</strong> Highway 89 follows much of the west shore and links Tahoe City, Emerald Bay and South Lake Tahoe. US 50 crosses the south shore; Nevada's east shore is reached by NV 28, while I-80 serves the north basin via Truckee. Mountain distances take longer than the map suggests, and winter storms can change routes quickly.</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Area</th><th>Character</th><th>Good starting point</th><th>Keep in mind</th></tr></thead>
+        <tbody>
+          <tr><td>West &amp; northwest</td><td>Small towns, forested coves, river outlet</td><td>Tahoe City, D.L. Bliss</td><td>Two-lane roads and limited shoreline parking</td></tr>
+          <tr><td>South shore</td><td>Largest visitor hub; beaches, resorts and state parks</td><td>Tallac Historic Site, Emerald Bay</td><td>Traffic and parking are busiest in summer</td></tr>
+          <tr><td>East shore</td><td>Granite coves, clear-water beaches, steep slopes</td><td>Sand Harbor, Tahoe East Shore Trail</td><td>State-park entry can fill; check current reservation rules</td></tr>
+          <tr><td>North shore</td><td>Communities, beaches and access toward Truckee</td><td>Kings Beach, Tahoe Rim Trail</td><td>Public access is concentrated at marked sites</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="destinations">
+      <div class="eyebrow">02 · Places to know</div>
+      <h2>Shoreline, trails &amp; basin landmarks</h2>
+      <p class="intro">These are public destinations with identifiable managing agencies, rather than a list of private beaches or unmarked pullouts. Access details are intentionally linked to the agency responsible for the site.</p>
+      <div class="toolbar" aria-label="Destination filters">
+        <input id="q" type="search" placeholder="Search places, regions or activities…" aria-label="Search destinations">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All places</button>
+        <button class="filter" type="button" data-filter="beach" aria-pressed="false">Beaches</button>
+        <button class="filter" type="button" data-filter="trail" aria-pressed="false">Trails</button>
+        <button class="filter" type="button" data-filter="history" aria-pressed="false">History &amp; culture</button>
+        <button class="filter" type="button" data-filter="nature" aria-pressed="false">Nature &amp; viewpoints</button>
+        <button class="toolbtn" id="expand" type="button">Expand details</button>
+        <button class="toolbtn" id="collapse" type="button">Collapse details</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards">
+        <article class="card" data-tags="beach trail nature" data-search="emerald bay state park southwest california vikingsholm fannette island rubicon point">
+          <div class="card-top"><div><h3>Emerald Bay State Park</h3><span class="region">Southwest shore · California</span></div></div>
+          <div class="tags"><span class="tag">Beach</span><span class="tag">Trail</span><span class="tag">Scenic landmark</span></div>
+          <p>A glacially carved bay, Fannette Island and steep forested slopes make this one of Tahoe's defining landscapes. Viewpoints above the bay and shoreline trails offer very different visits.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Vikingsholm is a historic Scandinavian-style summer home at the head of the bay; access is by a steep walk down from the highway.</li><li>Boat access and shoreline routes are weather- and season-dependent. Do not assume a road pullout is legal or safe parking.</li><li>Arrive early in peak season and check California State Parks for current closures, parking and tours.</li></ul>
+            <p class="source"><a href="https://www.parks.ca.gov/?page_id=506" target="_blank" rel="noopener">California State Parks: Emerald Bay</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="beach trail nature" data-search="d.l. bliss state park rubicon trail lighthouse lester beach calawee cove">
+          <div class="card-top"><div><h3>D.L. Bliss State Park</h3><span class="region">West shore · California</span></div></div>
+          <div class="tags"><span class="tag">Beach</span><span class="tag">Trail</span><span class="tag">Camping</span></div>
+          <p>A quieter-feeling stretch of west shore with coves, forest and the Rubicon Trail. It is a useful base for a lake day that includes both a swim and a walk.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Lester Beach and Calawee Cove are popular swimming and picnic areas; water is cold even in summer.</li><li>The Rubicon Trail connects the park toward Emerald Bay along exposed shoreline terrain; plan water, sun protection and a return route.</li><li>Check park notices for seasonal openings, camping availability and trail conditions.</li></ul>
+            <p class="source"><a href="https://www.parks.ca.gov/?page_id=505" target="_blank" rel="noopener">California State Parks: D.L. Bliss</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="trail nature" data-search="eagle rock trail hike viewpoint west shore">
+          <div class="card-top"><div><h3>Eagle Rock</h3><span class="region">West shore · near Tahoe City</span></div></div>
+          <div class="tags"><span class="tag">Short hike</span><span class="tag">Viewpoint</span></div>
+          <p>A brief, steep climb to a volcanic-rock outcrop with a broad view over the northwestern lake. A rewarding stop when you have limited time and suitable footwear.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>The path is short but uneven and climbs quickly; it is not an accessible paved overlook.</li><li>Use designated parking only, keep clear of the highway and avoid climbing on wet or icy rock.</li><li>There is little shade on the route; carry water and be alert for afternoon thunderstorms.</li></ul>
+            <p class="source"><a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">US Forest Service: Lake Tahoe Basin Management Unit</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="history nature" data-search="tallac historic site south lake tahoe baldwin estate pope house valhalla">
+          <div class="card-top"><div><h3>Tallac Historic Site</h3><span class="region">South shore · California</span></div></div>
+          <div class="tags"><span class="tag">History</span><span class="tag">Easy walking</span></div>
+          <p>A cluster of preserved early-20th-century estates beside the lake, telling a human story of tourism, land ownership and settlement at Tahoe.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>The grounds and historic buildings are managed by different public and nonprofit partners; opening days, tours and events vary.</li><li>Pair a walk around the site with nearby shoreline access, while respecting event closures and private property boundaries.</li><li>Confirm current operating dates before making a special trip.</li></ul>
+            <p class="source"><a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">US Forest Service: Lake Tahoe Basin Management Unit</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="nature trail history" data-search="taylor creek visitor center stream profile chamber fall fish spawning kokanee">
+          <div class="card-top"><div><h3>Taylor Creek Visitor Center</h3><span class="region">South shore · California</span></div></div>
+          <div class="tags"><span class="tag">Nature</span><span class="tag">Interpretation</span><span class="tag">Easy trail</span></div>
+          <p>A gentle way to understand Tahoe's watershed: a forested creek, interpretive paths and a stream-profile chamber that reveals the underwater life of Taylor Creek.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Nearby trails are generally low-gradient, but surfaces and seasonal conditions vary.</li><li>Autumn kokanee salmon viewing is a natural event, not guaranteed; give fish room and never enter or block the creek.</li><li>Visitor-center hours and facilities are seasonal; check the Forest Service site before travelling.</li></ul>
+            <p class="source"><a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">US Forest Service: Lake Tahoe Basin Management Unit</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="beach nature" data-search="sand harbor nevada state park east shore boulders swimming kayak">
+          <div class="card-top"><div><h3>Sand Harbor</h3><span class="region">East shore · Nevada</span></div></div>
+          <div class="tags"><span class="tag">Beach</span><span class="tag">Paddling</span><span class="tag">State park</span></div>
+          <p>Rounded granite boulders, clear shallows and small beaches create one of the lake's best-known east-shore scenes. The protected coves are popular for swimming and paddling.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Park capacity and vehicle entry can be limited during busy periods; reservations or timed entry may apply. Check the current Nevada State Parks notice before setting out.</li><li>Water access does not mean safe water: cold temperatures, wind and boat traffic are real hazards.</li><li>Keep to marked areas and pack out all litter, including food scraps.</li></ul>
+            <p class="source"><a href="https://parks.nv.gov/parks/sand-harbor" target="_blank" rel="noopener">Nevada State Parks: Sand Harbor</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="beach trail nature" data-search="tahoe east shore trail incline village sand harbor paved path bike">
+          <div class="card-top"><div><h3>Tahoe East Shore Trail</h3><span class="region">East shore · Incline Village to Sand Harbor</span></div></div>
+          <div class="tags"><span class="tag">Paved path</span><span class="tag">Cycling</span><span class="tag">Shore access</span></div>
+          <p>A paved, multi-use path brings walkers and cyclists to a stretch of east shore where steep terrain otherwise limits access. It links Incline Village with Sand Harbor.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Expect shared use by pedestrians, bikes and mobility devices; slow down, pass considerately and follow posted rules.</li><li>Beach access points do not guarantee services or a safe swimming spot. Waves can rise quickly on exposed shore.</li><li>Confirm trail status, parking and any shuttle arrangements with the local operator.</li></ul>
+            <p class="source"><a href="https://www.tahoeeastshoretrail.org/" target="_blank" rel="noopener">Tahoe East Shore Trail</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="history nature" data-search="cave rock nevada state park cave rock sacred site boat launch">
+          <div class="card-top"><div><h3>Cave Rock</h3><span class="region">East shore · Nevada</span></div></div>
+          <div class="tags"><span class="tag">Geology</span><span class="tag">Cultural respect</span></div>
+          <p>A volcanic formation rising above the lake and a prominent landmark on the east shore. The site also has deep significance to the Washoe people.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Treat the formation as a culturally important place, not a climbing challenge; respect closures and posted boundaries.</li><li>Roadside access and boating facilities are separate from permission to climb or enter sensitive areas.</li><li>Consult Nevada State Parks for site rules and current conditions.</li></ul>
+            <p class="source"><a href="https://parks.nv.gov/parks/cave-rock" target="_blank" rel="noopener">Nevada State Parks: Cave Rock</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="trail nature" data-search="tahoe rim trail 165 mile loop hiking backpacking">
+          <div class="card-top"><div><h3>Tahoe Rim Trail</h3><span class="region">Around the basin · California &amp; Nevada</span></div></div>
+          <div class="tags"><span class="tag">Long-distance trail</span><span class="tag">Hiking</span></div>
+          <p>A roughly 165-mile loop following high ridges around the lake, with shorter day-hike options at multiple trailheads. It offers big views, but also exposed high-country terrain.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Plan for altitude, sun, afternoon storms, snow and long distances between water sources; conditions differ by trail segment.</li><li>Overnight routes may cross designated wilderness with separate permits and rules. Confirm regulations for the exact route.</li><li>Dogs, bicycles, campfires and group sizes are restricted differently by land unit; check before departure.</li></ul>
+            <p class="source"><a href="https://tahoerimtrail.org/" target="_blank" rel="noopener">Tahoe Rim Trail Association</a> <a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">Forest Service</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="trail nature" data-search="mount tallac hike summit south lake tahoe desolation wilderness">
+          <div class="card-top"><div><h3>Mount Tallac</h3><span class="region">Southwest basin · California</span></div></div>
+          <div class="tags"><span class="tag">Strenuous hike</span><span class="tag">Summit</span></div>
+          <p>A demanding high-elevation climb above the southwest shore, with expansive views across Tahoe and the surrounding peaks. This is a full-day mountain outing, not a casual viewpoint stroll.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>The route gains substantial elevation and is exposed to sun, wind, lightning and fast-changing weather; turn back when conditions deteriorate.</li><li>Check trailhead access, seasonal snow and wilderness requirements. Do not rely on mobile coverage.</li><li>Carry more water and warm layers than a low-elevation forecast might suggest.</li></ul>
+            <p class="source"><a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">US Forest Service: Lake Tahoe Basin Management Unit</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="beach nature" data-search="kings beach state recreation area north shore california picnic swimming">
+          <div class="card-top"><div><h3>Kings Beach State Recreation Area</h3><span class="region">North shore · California</span></div></div>
+          <div class="tags"><span class="tag">Beach</span><span class="tag">Picnic</span><span class="tag">Town access</span></div>
+          <p>A broad public beach in the north-shore community of Kings Beach, convenient for a shoreline visit without a remote trail approach.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Facilities, fees and operating hours can vary by season; check California State Parks for the current listing.</li><li>Public beaches are shared spaces. Keep dogs where allowed, dispose of waste properly and leave wildlife alone.</li><li>Use marked crossings and legal parking in the town center.</li></ul>
+            <p class="source"><a href="https://www.parks.ca.gov/" target="_blank" rel="noopener">California State Parks</a></p>
+          </div></details>
+        </article>
+        <article class="card" data-tags="history nature" data-search="tahoe city truckee river outlet dam gatekeepers museum north shore">
+          <div class="card-top"><div><h3>Tahoe City &amp; the Truckee River outlet</h3><span class="region">Northwest shore · California</span></div></div>
+          <div class="tags"><span class="tag">Town</span><span class="tag">Watershed</span><span class="tag">History</span></div>
+          <p>The lake's only outlet begins here, where the Truckee River leaves Tahoe on its way toward Reno and Pyramid Lake. The town makes a practical base for the northwest shore.</p>
+          <details><summary>Access, highlights &amp; context</summary><div class="detail">
+            <ul><li>Walk the public riverfront and learn about water management at local interpretation sites; respect river safety barriers and private property.</li><li>River flow and lake levels change seasonally. Never wade or let children play near fast or cold water without close supervision.</li><li>Town services, trail connections and local events are listed by the local visitor organizations.</li></ul>
+            <p class="source"><a href="https://www.trpa.gov/" target="_blank" rel="noopener">Tahoe Regional Planning Agency</a> <a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">US Forest Service</a></p>
+          </div></details>
+        </article>
+      </div>
+    </section>
+    <section id="shore">
+      <div class="eyebrow">03 · California shore</div>
+      <h2>West and south: coves, forest and old estates</h2>
+      <p class="intro">The west shore is mostly a sequence of small access points connected by a narrow road. Emerald Bay and D.L. Bliss draw the crowds, while Tahoe City and the south-shore historic sites offer gentler outings. Build the day around one or two stops rather than trying to circle the whole lake between beach visits.</p>
+    </section>
+    <section id="east">
+      <div class="eyebrow">04 · Nevada &amp; east shore</div>
+      <h2>Granite, open water and limited access</h2>
+      <p class="intro">The east shore's pale granite and turquoise shallows are striking, but the steep landscape makes public shoreline access scarce. Sand Harbor is a managed state park, and the East Shore Trail provides a more active way to reach the water. Capacity, parking and water conditions should shape your plan.</p>
+    </section>
+    <section id="plan">
+      <div class="eyebrow">05 · Before you go</div>
+      <h2>High elevation changes the safety math</h2>
+      <div class="cols">
+        <div class="panel"><h3>Water &amp; weather</h3><ul>
+          <li>Cold lake water can trigger cold shock even on a warm day. Wear a properly fitted life jacket when boating or paddling.</li>
+          <li>Wind builds quickly; know your exit point and do not paddle far from shore in an unfamiliar craft.</li>
+          <li>Mountain storms, snow and wildfire can close roads and trails with little notice. Check official alerts on the day of travel.</li>
+        </ul></div>
+        <div class="panel"><h3>Care for the basin</h3><ul>
+          <li>Use established access and stay on durable trails. Shoreline vegetation and wetlands are easily damaged.</li>
+          <li>Clean, drain and dry boats and gear to help prevent aquatic invasive species from spreading.</li>
+          <li>Pack out everything, secure food from wildlife and follow current fire restrictions. Leave no trace on land and water.</li>
+        </ul></div>
+      </div>
+      <div class="note"><strong>Trip-planning rule:</strong> Tahoe is shared public land and private property, not one continuous public beach. Check the managing agency for every stop—California State Parks, Nevada State Parks, the U.S. Forest Service or the trail organization—and confirm road, parking, permit and weather status before you leave.</div>
+    </section>
+    <section id="sources">
+      <div class="eyebrow">06 · Further reading</div>
+      <h2>Official references</h2>
+      <p class="intro">Use these agencies and organizations for authoritative geography, land rules, closures, permits and day-of conditions. This guide summarizes stable context; it does not replace current advisories.</p>
+      <ul class="sources">
+        <li><a href="https://www.trpa.gov/" target="_blank" rel="noopener">Tahoe Regional Planning Agency</a> — basin planning, lake health and regional resources.</li>
+        <li><a href="https://www.fs.usda.gov/ltbmu" target="_blank" rel="noopener">U.S. Forest Service, Lake Tahoe Basin Management Unit</a> — recreation sites, trails, fire restrictions and alerts.</li>
+        <li><a href="https://www.parks.ca.gov/?page_id=506" target="_blank" rel="noopener">California State Parks: Emerald Bay</a> — park access and visitor information.</li>
+        <li><a href="https://www.parks.ca.gov/?page_id=505" target="_blank" rel="noopener">California State Parks: D.L. Bliss</a> — park facilities and current notices.</li>
+        <li><a href="https://parks.nv.gov/parks/sand-harbor" target="_blank" rel="noopener">Nevada State Parks: Sand Harbor</a> — entry, park rules and seasonal updates.</li>
+        <li><a href="https://parks.nv.gov/parks/cave-rock" target="_blank" rel="noopener">Nevada State Parks: Cave Rock</a> — site rules and facilities.</li>
+        <li><a href="https://tahoerimtrail.org/" target="_blank" rel="noopener">Tahoe Rim Trail Association</a> — route planning and trail conditions.</li>
+        <li><a href="https://www.tahoeeastshoretrail.org/" target="_blank" rel="noopener">Tahoe East Shore Trail</a> — route details and local access information.</li>
+        <li><a href="https://tahoe.ca.gov/" target="_blank" rel="noopener">California Tahoe Conservancy</a> — public lands, restoration and basin stewardship.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Lake Tahoe Field Guide · Research synthesis by GitHub Copilot (Auto mode) · December 2026</p>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var input=document.getElementById('q');
+  var cards=Array.from(document.querySelectorAll('.card'));
+  var filters=Array.from(document.querySelectorAll('.filter'));
+  var count=document.getElementById('count');
+  var selected='all';
+  function apply(){
+    var query=input.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var matchesCategory=selected==='all'||card.dataset.tags.split(' ').includes(selected);
+      var matchesText=(card.innerText+' '+card.dataset.search).toLowerCase().includes(query);
+      card.hidden=!(matchesCategory&&matchesText);
+      if(!card.hidden) visible++;
+    });
+    count.textContent='Showing '+visible+' of '+cards.length+' destinations';
+  }
+  input.addEventListener('input',apply);
+  filters.forEach(function(button){
+    button.addEventListener('click',function(){
+      selected=button.dataset.filter;
+      filters.forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
+      apply();
+    });
+  });
+  document.getElementById('expand').addEventListener('click',function(){
+    document.querySelectorAll('.card:not([hidden]) details').forEach(function(detail){detail.open=true;});
+  });
+  document.getElementById('collapse').addEventListener('click',function(){
+    document.querySelectorAll('.card details').forEach(function(detail){detail.open=false;});
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

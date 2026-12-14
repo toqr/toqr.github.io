@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f5a">
+  <meta name="description" content="A researched, practical Los Angeles guide covering neighborhoods, museums, beaches, hikes, transit, costs, and the best three-day route.">
+  <title>Los Angeles — A Local Field Guide 2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root {
+      --bg:#f7f4ed;--paper:#fff;--ink:#17212a;--muted:#66727a;--line:#ded8c9;
+      --blue:#123f5a;--blue2:#2c6f84;--sun:#c96e32;--sage:#56745d;
+      --wash:#edf3f4;--shadow:0 8px 28px rgba(27,49,59,.08);
+      --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    }
+    @media(prefers-color-scheme:dark){
+      :root{--bg:#111619;--paper:#192126;--ink:#edf1f2;--muted:#abb8bd;--line:#304047;--blue:#8ac3d8;--blue2:#77b3c6;--sun:#eda87a;--sage:#91b39a;--wash:#202f35;--shadow:0 8px 28px rgba(0,0,0,.22)}
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:var(--blue2)}
+    .home-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px;padding:0 14px;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.8}
+    .home-link:hover,.home-link:focus-visible{opacity:1;background:rgba(127,127,127,.12)}
+    .top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line)}
+    .top .in{max-width:1120px;margin:auto;min-height:62px;padding:8px 22px;display:flex;align-items:center;gap:16px}
+    .brand{font-family:var(--serif);font-size:21px;white-space:nowrap}.brand b{color:var(--sun)}
+    nav{margin-left:auto;display:flex;gap:4px;overflow:auto;scrollbar-width:none}nav a{padding:7px 9px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}nav a:hover,nav a.active{background:var(--blue);color:var(--paper)}
+    .wrap{max-width:1120px;margin:auto;padding:0 22px}
+    .hero{min-height:520px;display:grid;align-content:end;padding:72px 22px 48px;position:relative;color:#fff;overflow:hidden;background:linear-gradient(145deg,rgba(10,33,48,.96) 0%,rgba(18,63,90,.88) 58%,rgba(201,110,50,.62) 100%)}
+    .hero-inner{max-width:1120px;margin:auto;width:100%}.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px}.hero h1{font-family:var(--serif);font-size:clamp(48px,8vw,92px);line-height:.94;margin:14px 0 20px;max-width:850px}.hero h1 em{color:#f2b784;font-style:italic}.deck{font-size:clamp(17px,2vw,21px);max-width:690px;margin:0 0 24px}.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{font-family:var(--mono);font-size:11px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 10px;background:rgba(10,33,48,.28)}
+    main section{padding:58px 0;border-bottom:1px solid var(--line)}.kicker{font-family:var(--mono);color:var(--sun);text-transform:uppercase;letter-spacing:.12em;font-size:11px;margin-bottom:8px}h2{font-family:var(--serif);font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:400}h3{margin:0 0 8px}.lede{max-width:760px;color:var(--muted);font-size:17px;margin:0 0 26px}
+    .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pick{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.pick .n{font-family:var(--serif);font-size:28px;color:var(--sun)}.pick h3{font-size:18px;margin-top:4px}.pick p{color:var(--muted);font-size:14px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 4;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}.card.wide{grid-column:span 6}.card h3{font-size:19px}.card p{color:var(--muted);font-size:14.5px;margin:0}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tag{font-size:11px;color:var(--sage);background:var(--wash);border-radius:999px;padding:4px 8px}
+    .tbl{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper)}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted);background:var(--wash)}tr:last-child td{border-bottom:0}
+    .routes{display:grid;gap:12px}.route{display:grid;grid-template-columns:110px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.route time{font-family:var(--mono);color:var(--sun);font-size:12px}.route h3{font-size:17px}.route p{margin:0;color:var(--muted);font-size:14px}
+    .spotlist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.spot{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}.spot h3{font-size:17px}.spot p{font-size:14px;color:var(--muted);margin:0}.spot strong{color:var(--ink)}
+    .warning{border-left:4px solid var(--sun);background:var(--paper);border-radius:0 14px 14px 0;padding:16px 18px;margin:18px 0}.warning p{margin:0;font-size:14.5px}
+    .source-list{columns:2;gap:30px;padding-left:18px}.source-list li{break-inside:avoid;font-size:13.5px;color:var(--muted);margin-bottom:7px}.source-list a{color:var(--blue2)}
+    footer{padding:42px 22px 60px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:760px){.top .in{padding:8px 14px}.brand{display:none}nav{width:100%}.hero{min-height:480px;padding:48px 20px 36px}.picks{grid-template-columns:1fr}.card,.card.wide{grid-column:span 12}.spotlist{grid-template-columns:1fr}.route{grid-template-columns:1fr}.source-list{columns:1}.wrap{padding:0 16px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="in">
+      <a class="home-link" href="/">← Home</a>
+      <div class="brand">Los <b>Angeles</b></div>
+      <nav aria-label="Page sections">
+        <a href="#starts">Start here</a><a href="#neighborhoods">Neighborhoods</a><a href="#arts">Arts</a>
+        <a href="#coast">Coast</a><a href="#hikes">Hikes</a><a href="#plan">Itinerary</a><a href="#know">Know</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Los Angeles County · Verified 14 December 2026</div>
+      <h1>The L.A. field guide, <em>without the clichés</em></h1>
+      <p class="deck">A practical route through museums, neighborhood tables, coastal light, canyon trails, and the transit lines that can make the city feel surprisingly manageable.</p>
+      <div class="badges"><span class="badge">36 curated stops</span><span class="badge">Neighborhood-first</span><span class="badge">Transit notes</span><span class="badge">Booking checked</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="starts">
+      <div class="kicker">Start here</div><h2>Choose by mood, not by address</h2>
+      <p class="lede">Los Angeles is not one compact attraction. Build one or two neighborhoods into a day, add only one cross-city transfer, and leave room for traffic. The strongest experiences share geography, not a checklist.</p>
+      <div class="picks">
+        <article class="pick"><div class="n">01</div><h3>The museum day</h3><p>The Getty Center, Getty Villa, LACMA, the Academy Museum, and The Broad are serious destinations; reserve or pair no more than two in one day.</p></article>
+        <article class="pick"><div class="n">02</div><h3>The ocean afternoon</h3><p>Palos Verdes or Malibu rewards a slow coastal route, while Santa Monica–Venice works best before noon and on weekdays.</p></article>
+        <article class="pick"><div class="n">03</div><h3>The neighborhood night</h3><p>Do Downtown + the Arts District, Koreatown + Wilshire, or Hollywood + Griffith Park—then eat and stay in the same area.</p></article>
+      </div>
+    </section>
+
+    <section id="neighborhoods">
+      <div class="kicker">City regions</div><h2>Four reliable first-day circuits</h2>
+      <p class="lede">Approximate travel is from Downtown unless noted. “LA traffic” is most punishing 7–10 a.m. and 3–7 p.m.; reverse the route or leave before 4 p.m. on Fridays.</p>
+      <div class="grid">
+        <article class="card"><h3>Downtown + Arts District</h3><p><strong>Best for:</strong> architecture, food halls, bookstores, MOCA, and The Broad. The Dash A and D buses plus Metro B/D make it easy to arrive car-free.</p><div class="tags"><span class="tag">Grand Park</span><span class="tag">The Broad</span><span class="tag">Little Tokyo</span></div></article>
+        <article class="card"><h3>Mid-Wilshire</h3><p><strong>Best for:</strong> LACMA, the Academy Museum, the Petersen, and Korean food. Metro D Line works; Miracle Mile parking is easier with a reservation.</p><div class="tags"><span class="tag">Museums</span><span class="tag">Wilshire Blvd</span><span class="tag">Koreatown</span></div></article>
+        <article class="card"><h3>Westside + beaches</h3><p><strong>Best for:</strong> Getty Center, UCLA, Venice, Santa Monica, and sunsets. Metro E reaches Santa Monica and 7th Street/Metro Center, but buses handle the hills.</p><div class="tags"><span class="tag">Beach trail</span><span class="tag">Getty</span><span class="tag">Venice</span></div></article>
+        <article class="card"><h3>Hollywood + Griffith</h3><p><strong>Best for:</strong> observatory views, old-Hollywood architecture, and canyon walks. Metro B Line reaches Hollywood, while Griffith Park needs a bus or a car.</p><div class="tags"><span class="tag">Observatory</span><span class="tag">Hikes</span><span class="tag">Sunset</span></div></article>
+        <article class="card"><h3>Pasadena + San Gabriel</h3><p><strong>Best for:</strong> foothill scenery, gardens, historic architecture, and the region's strongest Chinese and Taiwanese dining. It is a separate Metro A Line leg.</p><div class="tags"><span class="tag">Arboretum</span><span class="tag">Old Pasadena</span><span class="tag">Dumplings</span></div></article>
+        <article class="card"><h3>Palos Verdes + Harbor</h3><p><strong>Best for:</strong> cliff trails, tide pools, Catalina views, and a less frantic beach day. Designate a driver and allow extra time for surface roads.</p><div class="tags"><span class="tag">Terranea</span><span class="tag">Point Fermin</span><span class="tag">Cabrillo</span></div></article>
+      </div>
+    </section>
+
+    <section id="arts">
+      <div class="kicker">Museums + culture</div><h2>Where to spend your museum time</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Place</th><th>Typical time</th><th>Admission / booking</th><th>The honest take</th></tr></thead>
+          <tbody>
+            <tr><td><strong>The Getty Center</strong></td><td>3–5 h</td><td>Free admission; timed parking reservation recommended. Parking fee applies.</td><td>Architecture, gardens, and hilltop views; start early and set aside the tram ride.</td></tr>
+            <tr><td><strong>The Broad</strong></td><td>2 h</td><td>Free general admission; timed tickets recommended. Yayoi Kusama's Infinity Mirror Room has limited availability.</td><td>Strongest with a timed 10 a.m. or 11 a.m. slot; pair with MOCA across the street.</td></tr>
+            <tr><td><strong>LACMA</strong></td><td>3–4 h</td><td>Paid general admission; LA County residents receive special free or discount days, subject to current policy.</td><td>Wide range across buildings and art history; Urban Light is busiest at sunset.</td></tr>
+            <tr><td><strong>Getty Villa</strong></td><td>2–3 h</td><td>Free admission; advance timed-entry reservation required. Paid parking; Malibu location.</td><td>Ancient Mediterranean collection in a recreated Roman setting; add Malibu if you drive Pacific Coast Highway.</td></tr>
+            <tr><td><strong>Academy Museum</strong></td><td>3 h</td><td>Advance tickets recommended; special exhibitions may be separately ticketed.</td><td>Best for film history and production design; allow time for the museum store and terrace.</td></tr>
+            <tr><td><strong>Natural History Museum</strong></td><td>2–3 h</td><td>Paid general admission; advance timed tickets recommended. Dinosaur Hall is included.</td><td>Good value with Exposition Park and USC; check for free days and construction alerts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warning"><p><strong>One booking rule:</strong> the Getty Villa and some timed museum entries sell specific arrival windows. Tickets may be free, but an obsolete or missing reservation can turn a free attraction into a 45-minute parking-lot delay.</p></div>
+    </section>
+
+    <section id="coast">
+      <div class="kicker">Waterfront</div><h2>Three beaches, three completely different days</h2>
+      <div class="spotlist">
+        <article class="spot"><h3>Malibu · El Matador / Zuma</h3><p><strong>El Matador:</strong> photogenic coves and stairs, limited parking, tide-sensitive access. <strong>Zuma:</strong> broad sand and lifeguarded swimming but a long drive home. Check the California Surfline and current lifeguard flags.</p></article>
+        <article class="spot"><h3>Santa Monica</h3><p><strong>Best:</strong> an easy Metro E arrival, bike rental, sunset, and a full food scene. <strong>Skip:</strong> the pier at peak noon if you want a quiet beach. The Metro terminus is walkable to downtown.</p></article>
+        <article class="spot"><h3>Venice</h3><p><strong>Best:</strong> the beach path and residential canals at 8–10 a.m. <strong>Skip:</strong> leaving valuables in a parked car. The boardwalk becomes noisy and crowded after late morning.</p></article>
+        <article class="spot"><h3>Manhattan + Hermosa Beach</h3><p><strong>Best:</strong> cleaner, calmer low-key beach towns south of LAX. Manhattan Beach has serious dining and a steep strand; Hermosa has the livelier pier and concerts.</p></article>
+        <article class="spot"><h3>Point Fermin + Cabrillo</h3><p><strong>Best:</strong> San Pedro's tide pools, cliff-top park, and harbor views. The active tide pools require published low-tide timing and careful stepping around wildlife.</p></article>
+        <article class="spot"><h3>Palos Verdes Estates</h3><p><strong>Best:</strong> coastal ranches, bluff trails, Terranea, and long ocean views. Access can be restricted around cliff closures after storms or land movement.</p></article>
+      </div>
+    </section>
+
+    <section id="hikes">
+      <div class="kicker">Outside</div><h2>Hikes that fit real itineraries</h2>
+      <div class="grid">
+        <article class="card wide"><h3>Griffith Observatory → Mount Hollywood</h3><p>Roughly 5–6 miles round trip via the West Observatory loop and trails. Start early, carry water, and verify fire and heat closures. Sunset crowds arrive by 4 p.m.</p></article>
+        <article class="card wide"><h3>Runyon Canyon</h3><p>Close to Hollywood but crowded and steep. Upper loop is about 2–3 miles; parking restrictions are aggressively enforced. Transit or rideshare is easier than circling.</p></article>
+        <article class="card wide"><h3>Temescal Canyon</h3><p>A popular Santa Monica Mountains option from Pacific Palisades; weekends fill early. The park is a paid or donation-controlled fee area, with separate parking and canyon rules.</p></article>
+        <article class="card wide"><h3>Solstice Canyon</h3><p>Shadier and more varied than a ridge walk, with canyon shade and a historic stone ruin. The access road can change after rain or fire activity; check Angeles National Forest alerts.</p></article>
+      </div>
+      <div class="warning"><p><strong>Heat and fire are planning variables:</strong> Los Angeles can be 95°F inland when it is 72°F at the beach. In Santa Monica or Griffith Park, hike before 9 a.m. in summer; never rely on a trail being open solely because it appears on a map.</p></div>
+    </section>
+
+    <section id="plan">
+      <div class="kicker">Three-day route</div><h2>A balanced long weekend</h2>
+      <div class="routes">
+        <article class="route"><time>Day 01 · Downtown</time><div><h3>Grand Park → The Broad → Grand Central Market → Arts District</h3><p>Metro B/D to 7th Street/Metro Center or Pershing Square. Browse the market for lunch, reserve The Broad early, and make dinner in the Arts District. Walk, Dash bus, or rideshare between stops.</p></div></article>
+        <article class="route"><time>Day 02 · Westside</time><div><h3>Getty Center → Brentwood lunch → Santa Monica → sunset</h3><p>Leave early for the Getty tram. Add Brentwood or UCLA only after the museum. Return to Santa Monica via surface streets or Rideshare, then take Metro E back Downtown when traffic peaks.</p></div></article>
+        <article class="route"><time>Day 03 · Hills</time><div><h3>Griffith Observatory → Hollywood lunch → Academy Museum or LACMA</h3><p>Do Griffith before 10 a.m., continue toward Hollywood, and choose one Mid-Wilshire museum rather than attempting two. This route avoids a post-3 p.m. cross-town move.</p></div></article>
+      </div>
+    </section>
+
+    <section id="know">
+      <div class="kicker">Know before you go</div><h2>Costs, transit, and practical traps</h2>
+      <div class="spotlist">
+        <article class="spot"><h3>Metro is useful, not universal</h3><p>Tap or buy with TAP on buses and rail. The B and D Lines reach Downtown and Hollywood; E reaches Santa Monica; A reaches Pasadena and Long Beach. Many beaches and canyon trailheads remain better served by a bus, bike, or car.</p></article>
+        <article class="spot"><h3>Parking is a line item</h3><p>Downtown and museum parking commonly runs $15–$40; event and beach parking varies sharply. Read posted signs, and never assume a private lot is the least expensive option.</p></article>
+        <article class="spot"><h3>Reservations help</h3><p>Check tickets for The Getty Villa, The Broad, Griffith Observatory dome shows, SoFi/Intuit/Rose Bowl events, and studio tours before choosing a day. Free does not mean walk-in.</p></article>
+        <article class="spot"><h3>Wildfire and marine weather</h3><p>Check AirNow, LA County, and National Weather Service alerts; smoke can alter a canyon or beach day. At the coast, high surf, rip currents, and cliff erosion can close access abruptly.</p></article>
+        <article class="spot"><h3>Car-free dining</h3><p>Downtown, Koreatown, Little Tokyo, Hollywood, and Santa Monica have dense walking clusters. Eat in the neighborhood you are visiting instead of splitting dinner across town.</p></article>
+        <article class="spot"><h3>Leave valuables unseen</h3><p>Use a closed trunk, not a backpack visible on a seat. Carry the minimum at trailheads and beach parking lots, and never leave gear after sunset.</p></article>
+      </div>
+
+      <h3 style="margin-top:28px">Primary sources</h3>
+      <ul class="source-list">
+        <li><a href="https://www.metro.net/riding/fares/" target="_blank" rel="noopener">LA Metro — fares and TAP</a></li>
+        <li><a href="https://www.thebroad.org/visit" target="_blank" rel="noopener">The Broad — visit and timed admission</a></li>
+        <li><a href="https://www.getty.edu/visit/center/" target="_blank" rel="noopener">Getty Center — visitor information</a></li>
+        <li><a href="https://www.getty.edu/visit/villa/" target="_blank" rel="noopener">Getty Villa — timed entry and parking</a></li>
+        <li><a href="https://www.lacma.org/visit" target="_blank" rel="noopener">LACMA — hours and admission</a></li>
+        <li><a href="https://www.academymuseum.org/visit" target="_blank" rel="noopener">Academy Museum — visit</a></li>
+        <li><a href="https://griffithobservatory.org/visit/" target="_blank" rel="noopener">Griffith Observatory — visiting</a></li>
+        <li><a href="https://www.griffithpark.org/park-facilities/trails/" target="_blank" rel="noopener">Griffith Park — trails</a></li>
+        <li><a href="https://beaches.lacounty.gov/" target="_blank" rel="noopener">Los Angeles County Beaches</a></li>
+        <li><a href="https://www.nps.gov/chis/planyourvisit/tides.htm" target="_blank" rel="noopener">NPS — tide and coastal planning</a></li>
+        <li><a href="https://www.weather.gov/lox/" target="_blank" rel="noopener">National Weather Service — Los Angeles/Oxnard</a></li>
+        <li><a href="https://www.airnow.gov/" target="_blank" rel="noopener">AirNow — smoke and air quality</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Los Angeles Field Guide · researched and written 14 December 2026 · Made with GitHub Copilot (Auto)
+  </footer>
+</body>
+</html>

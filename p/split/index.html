@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split keyboards built for travel and small desks | December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f5f0;--card:#fff;--line:#e9e3d6;--line-soft:#f1ece1;--ink:#14171e;--muted:#3a4256;--soft:#7c7a72;--primary:#2f6f5e;--primary-soft:rgba(47,111,94,.1);--accent:#c97b3f;--shadow:0 2px 8px rgba(0,0,0,.04);--shadow-lift:0 10px 30px -12px rgba(20,23,30,.22);--sans:'Outfit',ui-sans-serif,'Segoe UI',Helvetica,sans-serif;--serif:'DM Serif Display',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 420px at 12% -6%,rgba(47,111,94,.07),transparent 70%),radial-gradient(560px 420px at 96% 4%,rgba(201,123,63,.07),transparent 70%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;white-space:nowrap}.brand span{color:var(--primary)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:14px}.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--primary);text-decoration:none}.nav-links a.active{color:var(--primary);box-shadow:inset 0 -2px 0 var(--primary)}
+header.hero{padding:64px 0 28px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.01em;margin:0 0 18px;max-width:15ch}
+.lede{font-size:20px;line-height:1.55;color:var(--muted);max-width:62ch;margin:0 0 28px}.lede strong{color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:start}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}}
+.hero-shot{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(140deg,#eef2ef,#f6efe6);border:1px solid var(--line);box-shadow:var(--shadow-lift);margin:0}
+.hero-shot img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.55}.fallback svg{width:62%;height:auto}
+.tag{position:absolute;top:14px;left:14px;background:var(--primary);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;z-index:2}
+.tag.alt{background:var(--accent)}
+.price-chip{position:absolute;bottom:14px;right:14px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;color:var(--muted);z-index:2}
+.price-chip b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;max-width:560px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-family:var(--mono);font-size:22px;color:var(--primary)}.kpi span{font-size:12.5px;color:var(--soft)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,32px);line-height:1.2;margin:0 0 10px}
+.deck{color:var(--muted);max-width:66ch;margin:0 0 28px;font-size:17px}
+h3{font-size:15px;font-weight:600;margin:0 0 8px}
+p{margin:0 0 16px;max-width:70ch}
+a.buy{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--primary);border:1px solid rgba(47,111,94,.28);background:var(--primary-soft);padding:8px 14px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
+a.buy:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow)}
+a.buy.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.bench{margin:6px 0 26px}
+.bench-row{display:grid;grid-template-columns:190px 1fr 96px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line-soft)}
+.bench-row:last-child{border-bottom:none}
+.bench-row .label{font-size:14.5px;color:var(--muted)}.bench-row .label i{font-style:normal;color:var(--soft);font-size:12px;display:block}
+.bar-bg{height:16px;background:var(--line-soft);border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--primary),#4a8e7c)}
+.bar-fill.alt{background:linear-gradient(90deg,var(--accent),#e0a06a)}
+.bar-fill.ghost{background:linear-gradient(90deg,#b9b5a9,#d7d3c8)}
+.bench-row .val{font-family:var(--mono);font-size:13.5px;text-align:right}
+.note{font-size:14px;color:var(--soft);max-width:70ch}
+.cards{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:820px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.card .shot{position:relative;aspect-ratio:16/10;background:linear-gradient(140deg,#eef2ef,#f6efe6);border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .shot .fallback svg{width:52%}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.card .body p{margin:0;font-size:15px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--line-soft);padding-top:12px}
+.kv dt{color:var(--soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}.kv dd{margin:0}
+.card .links{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.verdict{border-left:3px solid var(--primary);padding:2px 0 2px 12px;font-size:14.5px;color:var(--ink)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+thead th{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);background:#fbfaf6;border-bottom:1px solid var(--line)}
+tbody th{font-weight:500;color:var(--muted);width:190px}
+td.pick{background:var(--primary-soft)}thead th.pick{color:var(--primary)}
+.ev-grid{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:900px){.ev-grid{grid-template-columns:1.1fr .9fr;gap:44px}}
+.ev-bar{padding:11px 0;border-bottom:1px dashed var(--line-soft)}.ev-bar:last-child{border-bottom:none}
+.ev-bar .top{display:flex;justify-content:space-between;gap:16px;font-size:14.5px}
+.ev-bar .top em{font-style:normal;color:var(--soft);font-size:12.5px;white-space:nowrap}
+.ev-track{height:10px;background:var(--line-soft);border-radius:6px;overflow:hidden;margin-top:6px}
+.ev-fill{height:100%;border-radius:6px}
+.ev-fill.strong{background:linear-gradient(90deg,var(--primary),#4a8e7c)}
+.ev-fill.weak{background:linear-gradient(90deg,var(--accent),#e0a06a)}
+.ev-fill.none{background:linear-gradient(90deg,#c9c4b8,#ded9ce)}
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;font-size:16px;color:var(--muted);margin:0 0 18px}
+.quote cite{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:8px}
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--primary-soft);border:1px solid rgba(47,111,94,.3);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px}
+.step h3{margin:4px 0 4px}.step p{margin:0;font-size:15px;color:var(--muted)}
+.skip-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+.dirlayout{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:980px){.dirlayout{grid-template-columns:280px 1fr;gap:36px}}
+.filterbox{position:sticky;top:92px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.filterbox input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:14.5px;background:#fbfaf6}
+.filterbox p{font-size:13px;color:var(--soft);margin:10px 0 0}
+.group{margin-bottom:26px}
+.group h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.chips{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.chips{grid-template-columns:1fr 1fr}}
+.chip{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:rgba(47,111,94,.35);text-decoration:none}
+.chip .num{font-family:var(--mono);font-size:11px;color:var(--primary);background:var(--primary-soft);border-radius:6px;padding:3px 7px;min-width:28px;text-align:center}
+.chip .txt{display:flex;flex-direction:column;gap:2px}
+.chip .txt b{font-weight:500;font-size:14.5px;color:var(--ink);line-height:1.3}
+.chip .txt em{font-style:normal;font-size:12.5px;color:var(--soft);word-break:break-all}
+.hidden{display:none !important}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px}
+.tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pill{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <div class="brand">Split keyboards <span>for travel</span></div>
+  <div class="nav-links">
+    <a href="#pick">The pick</a><a href="#compare">Comparison</a><a href="#finalists">Finalists</a>
+    <a href="#desk">Desk-shaped boards</a><a href="#evidence">Evidence</a><a href="#buying">Buying notes</a><a href="#links">Links</a>
+  </div>
+</div></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Research brief &middot; December 2026</div>
+  <h1>Split keyboards built for travel and small desks</h1>
+  <p class="lede">Budget is open, the layout is US ANSI, and the keyboard has to survive a carry-on. That profile points at a very short list, and the usual "best ergonomic keyboard" rankings invert under it.</p>
+  <div class="hero-grid">
+    <div>
+      <p><strong>Buy the MoErgo Go60.</strong> $300 worldwide ($315 for the US-shipped listing), 17.5 mm tall, 600 g, and it ships with the smallest hard travel case in its class plus two 40 mm touchpads, so the mouse can stay home. Ben Frain, reviewing it after weeks of daily use, calls it the best travel-friendly split keyboard available, and DataHolic calls it one of the most compelling mobile ergonomic keyboards.</p>
+      <div class="kpis">
+        <div class="kpi"><b>17.5 mm</b><span>height off the desk</span></div>
+        <div class="kpi"><b>600 g</b><span>whole keyboard</span></div>
+        <div class="kpi"><b>$300</b><span>global price</span></div>
+      </div>
+      <div class="tag-row">
+        <span class="pill">Top pick</span><span class="pill">Wireless + wired</span>
+        <span class="pill">Hot-swappable Choc v1</span><span class="pill">US ANSI</span>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <span class="tag">MoErgo Go60</span>
+      <div class="fallback" aria-hidden="true">
+        <svg viewBox="0 0 200 120" fill="none">
+          <rect x="12" y="38" width="78" height="44" rx="8" fill="#fff" stroke="#9aa39c"/>
+          <rect x="110" y="38" width="78" height="44" rx="8" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#c9d2cb">
+            <rect x="20" y="46" width="9" height="9" rx="2"/><rect x="32" y="46" width="9" height="9" rx="2"/><rect x="44" y="46" width="9" height="9" rx="2"/><rect x="56" y="46" width="9" height="9" rx="2"/><rect x="68" y="46" width="9" height="9" rx="2"/>
+            <rect x="20" y="59" width="9" height="9" rx="2"/><rect x="32" y="59" width="9" height="9" rx="2"/><rect x="44" y="59" width="9" height="9" rx="2"/><rect x="56" y="59" width="9" height="9" rx="2"/>
+            <rect x="118" y="46" width="9" height="9" rx="2"/><rect x="130" y="46" width="9" height="9" rx="2"/><rect x="142" y="46" width="9" height="9" rx="2"/><rect x="154" y="46" width="9" height="9" rx="2"/><rect x="166" y="46" width="9" height="9" rx="2"/>
+            <rect x="118" y="59" width="9" height="9" rx="2"/><rect x="130" y="59" width="9" height="9" rx="2"/><rect x="142" y="59" width="9" height="9" rx="2"/><rect x="154" y="59" width="9" height="9" rx="2"/>
+          </g>
+        </svg>
+      </div>
+      <img src="https://www.moergo.com/cdn/shop/files/go60_hero_white_with-tent_1200x900_6fa66dbc-0a05-4394-b4bb-3bc219d62ff2_800x.jpg?v=1762560790" alt="MoErgo Go60 split ergonomic keyboard, white case, tented on a desk" onerror="this.style.display='none'">
+      <div class="price-chip"><b>$300</b> global &middot; $315 US</div>
+    </figure>
+  </div>
+</header>
+
+<section id="pick">
+  <h2>Why the usual ranking inverts</h2>
+  <p class="deck">The strongest ergonomic boards on the market are the contoured ones. They are also the worst travel objects.</p>
+  <p>The Kinesis Advantage360 recesses every key into a well and offers three tenting heights, while the Dygma Defy and Raise 2 fold up to 60 degrees of tenting with 4 or 8 degrees of reverse tilt. The Advantage360 weighs 3.2 lb across two deep modules, and the Dygma pair run about 1 kg each. When a keyboard has to live in a laptop bag and get typed on in a hotel room, thickness, weight, case volume, battery endurance and whether you can leave the mouse behind outweigh sculpted keycaps and contoured wells. That is why the finalists below are separated by travel fit, and why the desk-shaped premium boards are the wrong answer here even though they are genuinely excellent.</p>
+  <div class="bench">
+    <div class="bench-row"><span class="label">MoErgo Go60<i>travel pick</i></span><div class="bar-bg"><div class="bar-fill" style="width:26%"></div></div><span class="val">17.5 mm</span></div>
+    <div class="bench-row"><span class="label">ZSA Wireless Voyager<i>availability pick</i></span><div class="bar-bg"><div class="bar-fill" style="width:24%"></div></div><span class="val">16 mm</span></div>
+    <div class="bench-row"><span class="label">MoErgo Glove80<i>desk comfort</i></span><div class="bar-bg"><div class="bar-fill alt" style="width:29%"></div></div><span class="val">20 mm</span></div>
+    <div class="bench-row"><span class="label">ElimKeys Elytra<i>familiar layout</i></span><div class="bar-bg"><div class="bar-fill alt" style="width:17%"></div></div><span class="val">11.8 mm</span></div>
+    <div class="bench-row"><span class="label">Dygma Raise 2<i>desk only</i></span><div class="bar-bg"><div class="bar-fill ghost" style="width:74%"></div></div><span class="val">deep + 60&deg;</span></div>
+    <div class="bench-row"><span class="label">Kinesis Advantage360<i>desk only</i></span><div class="bar-bg"><div class="bar-fill ghost" style="width:88%"></div></div><span class="val">deep, 3.2 lb</span></div>
+  </div>
+  <p class="note">Height off the desk for the four finalists; the two desk-only boards are shown as deep, tented, contoured modules rather than a comparable millimetre figure.</p>
+</section>
+
+<section id="compare">
+  <h2>Travel-fit comparison</h2>
+  <p class="deck">The decision turns on case size, key count and the battery line rather than on any single specification.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Parameter</th><th class="pick">MoErgo Go60</th><th>ZSA Wireless Voyager</th><th>MoErgo Glove80</th><th>ElimKeys Elytra</th></tr></thead>
+    <tbody>
+      <tr><th>Price</th><td class="pick">$300 global, $315 US</td><td>$429</td><td>$384 with case, $425 with silent switches</td><td>$249 plus accessories</td></tr>
+      <tr><th>Thickness</th><td class="pick">17.5 mm</td><td>16 mm, 22 mm at battery hump</td><td>20 mm to keycap top</td><td>11.8 mm without keycaps</td></tr>
+      <tr><th>Weight</th><td class="pick">600 g</td><td>582 g with legs, 875 g packed</td><td>600 g</td><td>about 440 g</td></tr>
+      <tr><th>Keys and layout</th><td class="pick">60, columnar</td><td>52, columnar</td><td>80, columnar, concave wells</td><td>63, row-staggered</td></tr>
+      <tr><th>Wireless</th><td class="pick">BLE 5.0, 4 hosts plus USB</td><td>BT 6.0, 5 hosts</td><td>BLE 5.0, 4 hosts plus USB</td><td>BT, 3 hosts; 2.4 GHz dongle extra</td></tr>
+      <tr><th>Battery (vendor claim)</th><td class="pick">2 x 1000 mAh replaceable; 1-2 weeks left half, 1 month+ right, LEDs off</td><td>2 x 18650 replaceable; up to 30 working days, lighting off</td><td>2-4 weeks left, 2 months+ right, LEDs off</td><td>up to 4 weeks per charge</td></tr>
+      <tr><th>Case included</th><td class="pick">Yes, 178 x 135 x 43 mm</td><td>Yes</td><td>Yes, about 37 x 26 x 8.5 cm</td><td>$39 extra</td></tr>
+      <tr><th>Tenting</th><td class="pick">Magnetic, 6 steps, 6.2-17&deg;</td><td>Magnetic feet</td><td>Continuous</td><td>6 or 10&deg;, $79 kit</td></tr>
+      <tr><th>US ANSI availability</th><td class="pick">US caps plus language kits</td><td>US English caps</td><td>US labelling plus kits</td><td>QWERTY row layout</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two patterns carry the decision. The boards built for the road are flat and columnar, which means layers and a genuine adaptation period, while the most comfortable boards are the bulkiest. Every finalist already covers US ANSI, so layout is not a filter here.</p>
+</section>
+
+<section id="finalists">
+  <h2>Four finalists</h2>
+  <p class="deck">Each one wins on a different axis, and each one costs a different kind of compromise.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="shot"><span class="tag">Travel pick</span>
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none">
+          <rect x="10" y="40" width="82" height="42" rx="8" fill="#fff" stroke="#9aa39c"/><rect x="108" y="40" width="82" height="42" rx="8" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#cdd6cf">
+            <rect x="18" y="48" width="9" height="8" rx="2"/><rect x="30" y="48" width="9" height="8" rx="2"/><rect x="42" y="48" width="9" height="8" rx="2"/><rect x="54" y="48" width="9" height="8" rx="2"/><rect x="66" y="48" width="9" height="8" rx="2"/>
+            <rect x="18" y="60" width="9" height="8" rx="2"/><rect x="30" y="60" width="9" height="8" rx="2"/><rect x="42" y="60" width="9" height="8" rx="2"/><rect x="54" y="60" width="9" height="8" rx="2"/>
+            <rect x="116" y="48" width="9" height="8" rx="2"/><rect x="128" y="48" width="9" height="8" rx="2"/><rect x="140" y="48" width="9" height="8" rx="2"/><rect x="152" y="48" width="9" height="8" rx="2"/><rect x="164" y="48" width="9" height="8" rx="2"/>
+            <rect x="116" y="60" width="9" height="8" rx="2"/><rect x="128" y="60" width="9" height="8" rx="2"/><rect x="140" y="60" width="9" height="8" rx="2"/><rect x="152" y="60" width="9" height="8" rx="2"/>
+          </g></svg></div>
+        <img src="https://www.moergo.com/cdn/shop/files/go60_hero_white_with-tent_1200x900_6fa66dbc-0a05-4394-b4bb-3bc219d62ff2_800x.jpg?v=1762560790" alt="MoErgo Go60 tented split keyboard on a desk" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Travel pick &middot; $300 global / $315 US</div>
+        <h3>MoErgo Go60</h3>
+        <p>A 60-key full split with columnar stagger, 17.5 mm off the desk and 600 g. Hot-swappable Kailh Choc v1 switches ship silent, POM MCC keycaps are labelled for US with add-on kits for nine other languages, and the halves link wirelessly or over TRRS, which auto-switches the board into wired mode.</p>
+        <dl class="kv">
+          <dt>Pack</dt><dd>178 x 135 x 43 mm hard case</dd>
+          <dt>Pointing</dt><dd>Two 40 mm touchpads, no mouse</dd>
+          <dt>Power</dt><dd>2 x 1000 mAh, user replaceable</dd>
+          <dt>Tenting</dt><dd>Magnetic, 6 steps, 6.2-17&deg;</dd>
+          <dt>Firmware</dt><dd>ZMK, browser configurator</dd>
+        </dl>
+        <p class="verdict">Flat rather than contoured, so no Kinesis-style key well; the US listing currently shows a waitlist badge; the $120 walnut palm rests are what make it a desk board.</p>
+        <div class="links">
+          <a class="buy" href="https://www.moergo.com/pages/go60">Product page</a>
+          <a class="buy ghost" href="https://benfrain.com/review-moergo-go60-a-split-ergonomic-and-fully-programmable-keyboard/">Long-term review</a>
+          <a class="buy ghost" href="https://dataholic.de/moergo-go60-in-conclusion-the-rare-art-of-losing-nothing-essential-on-the-road/">Travel review</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag alt">Availability pick</span>
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none">
+          <rect x="14" y="42" width="74" height="38" rx="7" fill="#fff" stroke="#9aa39c"/><rect x="112" y="42" width="74" height="38" rx="7" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#cdd6cf">
+            <rect x="22" y="50" width="8" height="8" rx="2"/><rect x="33" y="50" width="8" height="8" rx="2"/><rect x="44" y="50" width="8" height="8" rx="2"/><rect x="55" y="50" width="8" height="8" rx="2"/><rect x="66" y="50" width="8" height="8" rx="2"/>
+            <rect x="22" y="62" width="8" height="8" rx="2"/><rect x="33" y="62" width="8" height="8" rx="2"/><rect x="44" y="62" width="8" height="8" rx="2"/><rect x="55" y="62" width="8" height="8" rx="2"/>
+            <rect x="120" y="50" width="8" height="8" rx="2"/><rect x="131" y="50" width="8" height="8" rx="2"/><rect x="142" y="50" width="8" height="8" rx="2"/><rect x="153" y="50" width="8" height="8" rx="2"/><rect x="164" y="50" width="8" height="8" rx="2"/>
+            <rect x="120" y="62" width="8" height="8" rx="2"/><rect x="131" y="62" width="8" height="8" rx="2"/><rect x="142" y="62" width="8" height="8" rx="2"/><rect x="153" y="62" width="8" height="8" rx="2"/>
+          </g></svg></div>
+        <img src="https://assets.zsa.io/cdn-cgi/image/width=1200,quality=95,format=auto/images/@wireless-voyager/nav/wireless-voyager.png" alt="ZSA Wireless Voyager low-profile split keyboard" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Availability and battery pick &middot; $429</div>
+        <h3>ZSA Wireless Voyager</h3>
+        <p>In stock and built to order in Taiwan with a two-week lead time. 16 mm thick, 582 g with the magnetic legs, and the battery is two standard user-replaceable 18650 cells, one per half, so you swap charged cells instead of hunting a socket.</p>
+        <dl class="kv">
+          <dt>Battery</dt><dd>Up to 30 working days, lighting off</dd>
+          <dt>Pointing</dt><dd>Navigator trackball $169, trackpad $129</dd>
+          <dt>Wireless</dt><dd>Bluetooth 6.0, five hosts</dd>
+          <dt>Firmware</dt><dd>QMK with Oryx, up to 32 layers</dd>
+          <dt>Keys</dt><dd>52, so numbers and arrows on layers</dd>
+        </dl>
+        <p class="verdict">The one to buy if the Go60 is unavailable. Typing was called loud rather than musical, the keycaps can crack if handled roughly, and 52 keys means layers.</p>
+        <div class="links">
+          <a class="buy" href="https://www.zsa.io/wireless-voyager">Product page</a>
+          <a class="buy ghost" href="https://forgepc.co.uk/news/zsa-wireless-voyager-keyboard">Launch and battery detail</a>
+          <a class="buy ghost" href="https://www.notebookcheck.net/Split-ergo-keyboard-for-tinkerers-and-beginners-alike-ZSA-Voyager-and-Navigator-track-ball-review.1197706.0.html">Hands-on review</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag alt">Desk comfort</span>
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none">
+          <rect x="8" y="36" width="86" height="48" rx="10" fill="#fff" stroke="#9aa39c"/><rect x="106" y="36" width="86" height="48" rx="10" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#cdd6cf">
+            <rect x="16" y="44" width="9" height="9" rx="2"/><rect x="28" y="44" width="9" height="9" rx="2"/><rect x="40" y="44" width="9" height="9" rx="2"/><rect x="52" y="44" width="9" height="9" rx="2"/><rect x="64" y="44" width="9" height="9" rx="2"/><rect x="76" y="44" width="9" height="9" rx="2"/>
+            <rect x="16" y="56" width="9" height="9" rx="2"/><rect x="28" y="56" width="9" height="9" rx="2"/><rect x="40" y="56" width="9" height="9" rx="2"/><rect x="52" y="56" width="9" height="9" rx="2"/><rect x="64" y="56" width="9" height="9" rx="2"/>
+            <rect x="114" y="44" width="9" height="9" rx="2"/><rect x="126" y="44" width="9" height="9" rx="2"/><rect x="138" y="44" width="9" height="9" rx="2"/><rect x="150" y="44" width="9" height="9" rx="2"/>
+            <rect x="114" y="56" width="9" height="9" rx="2"/><rect x="126" y="56" width="9" height="9" rx="2"/><rect x="138" y="56" width="9" height="9" rx="2"/><rect x="150" y="56" width="9" height="9" rx="2"/>
+          </g></svg></div>
+        <img src="https://www.moergo.com/cdn/shop/files/Glove80-Sideways-1200x900_33f927ee-5623-4f39-b1fe-5ae67e858af9_800x.jpg?v=1696159078" alt="MoErgo Glove80 contoured split keyboard viewed from the side" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Desk comfort pick &middot; $384 with case</div>
+        <h3>MoErgo Glove80</h3>
+        <p>The comfort answer: 80 keys with concave wells, continuously adjustable tenting, detachable palm rests, 20 mm off the desk, 600 g, and Bluetooth LE 5.0 for four hosts plus one USB. The silent-switch kit with travel case is $425.</p>
+        <dl class="kv">
+          <dt>Battery</dt><dd>2-4 weeks left half, 2 months+ right</dd>
+          <dt>Case</dt><dd>About 37 x 26 x 8.5 cm</dd>
+          <dt>Pointing</dt><dd>None built in</dd>
+          <dt>Firmware</dt><dd>ZMK</dd>
+          <dt>Warranty</dt><dd>18 months, MoErgo</dd>
+        </dl>
+        <p class="verdict">Better shaped for long sessions, but the case is a big object for a laptop bag, and one long-term user flags sharp case edges and tenting legs that needed O-rings to sit level.</p>
+        <div class="links">
+          <a class="buy" href="https://www.moergo.com/pages/glove80-technical-specification">Spec sheet</a>
+          <a class="buy ghost" href="https://arslan.io/2024/04/22/review-of-the-moergo-glove80-keyboard/">Long-term review</a>
+          <a class="buy ghost" href="https://www.moergo.com/products/ship-from-usa-glove80-ergonomic-keyboard-revision-2-with-travel-case">Buy with case</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><span class="tag alt">Familiar layout</span>
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none">
+          <rect x="16" y="44" width="72" height="32" rx="6" fill="#fff" stroke="#9aa39c"/><rect x="112" y="44" width="72" height="32" rx="6" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#cdd6cf">
+            <rect x="23" y="51" width="7" height="7" rx="2"/><rect x="33" y="51" width="7" height="7" rx="2"/><rect x="43" y="51" width="7" height="7" rx="2"/><rect x="53" y="51" width="7" height="7" rx="2"/><rect x="63" y="51" width="7" height="7" rx="2"/><rect x="73" y="51" width="7" height="7" rx="2"/>
+            <rect x="23" y="62" width="7" height="7" rx="2"/><rect x="33" y="62" width="7" height="7" rx="2"/><rect x="43" y="62" width="7" height="7" rx="2"/><rect x="53" y="62" width="7" height="7" rx="2"/><rect x="63" y="62" width="7" height="7" rx="2"/>
+            <rect x="119" y="51" width="7" height="7" rx="2"/><rect x="129" y="51" width="7" height="7" rx="2"/><rect x="139" y="51" width="7" height="7" rx="2"/><rect x="149" y="51" width="7" height="7" rx="2"/><rect x="159" y="51" width="7" height="7" rx="2"/>
+            <rect x="119" y="62" width="7" height="7" rx="2"/><rect x="129" y="62" width="7" height="7" rx="2"/><rect x="139" y="62" width="7" height="7" rx="2"/><rect x="149" y="62" width="7" height="7" rx="2"/><rect x="159" y="62" width="7" height="7" rx="2"/>
+          </g></svg></div>
+        <img src="https://elimkeys.com/cdn/shop/files/elimkeys-elytra-silver-split-keyboard-white-keycaps.webp?v=1775186335&amp;width=1000" alt="ElimKeys Elytra wireless split keyboard in silver with white keycaps" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Familiar layout pick &middot; $249</div>
+        <h3>ElimKeys Elytra</h3>
+        <p>For someone who does not want to relearn typing. A conventional row stagger with 63 keys, including a full-width Backspace and two B keys, at $249 and in stock in black and white. 11.8 mm thick and roughly 440 g, with Bluetooth for three devices.</p>
+        <dl class="kv">
+          <dt>Battery</dt><dd>Up to four weeks, no backlight</dd>
+          <dt>Tenting</dt><dd>6&deg; or 10&deg; kit, $79</dd>
+          <dt>Extras</dt><dd>Palm rest $39, padded case $39</dd>
+          <dt>Dongle</dt><dd>Optional 2.4 GHz, $12.99</dd>
+          <dt>Layout</dt><dd>Row-staggered, no right Shift</dd>
+        </dl>
+        <p class="verdict">The lowest-friction way into splitting, at the cost of contour, deep tenting and a right Shift key to relearn.</p>
+        <div class="links">
+          <a class="buy" href="https://elimkeys.com/products/elytra">Product page</a>
+          <a class="buy ghost" href="https://keebpedia.com/articles/elimkeys-elytra-review">Review</a>
+          <a class="buy ghost" href="https://flybibe.com/best-portable-laptop-stands-and-ergonomic-travel-keyboards/">Travel comparison</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="desk">
+  <h2>Desk-shaped boards, and why they lose here</h2>
+  <p class="deck">Excellent keyboards, wrong problem. They are worth buying if the desk is where the keyboard lives.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="shot">
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none">
+          <rect x="6" y="32" width="88" height="56" rx="12" fill="#fff" stroke="#9aa39c"/><rect x="106" y="32" width="88" height="56" rx="12" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#cdd6cf">
+            <rect x="14" y="40" width="10" height="10" rx="3"/><rect x="28" y="40" width="10" height="10" rx="3"/><rect x="42" y="40" width="10" height="10" rx="3"/><rect x="56" y="40" width="10" height="10" rx="3"/><rect x="70" y="40" width="10" height="10" rx="3"/>
+            <rect x="14" y="54" width="10" height="10" rx="3"/><rect x="28" y="54" width="10" height="10" rx="3"/><rect x="42" y="54" width="10" height="10" rx="3"/><rect x="56" y="54" width="10" height="10" rx="3"/><rect x="70" y="54" width="10" height="10" rx="3"/>
+            <rect x="114" y="40" width="10" height="10" rx="3"/><rect x="128" y="40" width="10" height="10" rx="3"/><rect x="142" y="40" width="10" height="10" rx="3"/><rect x="156" y="40" width="10" height="10" rx="3"/><rect x="170" y="40" width="10" height="10" rx="3"/>
+            <rect x="114" y="54" width="10" height="10" rx="3"/><rect x="128" y="54" width="10" height="10" rx="3"/><rect x="142" y="54" width="10" height="10" rx="3"/><rect x="156" y="54" width="10" height="10" rx="3"/>
+          </g></svg></div>
+        <img src="https://dygma.com/cdn/shop/files/Raise-Black-Black-US-3_800x.jpg?v=1787132816" alt="Dygma Raise 2 split keyboard, black, US layout, tented" onerror="this.style.display='none'">
+      </div>
+      <div class="body">
+        <div class="eyebrow">Desk only &middot; from $369</div>
+        <h3>Dygma Raise 2 and Defy</h3>
+        <p>Row-staggered Raise 2 and columnar Defy, both about 1 kg, both with 0-60&deg; tenting and 4&deg;/8&deg; reverse tilt, hot-swappable sockets, and wireless as a paid add-on. The Raise 2 tops out at $619 with wireless, tenting and underglow; the Defy carries 70 keys, the Raise 2 a more conventional set.</p>
+        <p class="verdict">The one finalist family offering ISO alongside ANSI, and the right board if the desk is the permanent home.</p>
+        <div class="links">
+          <a class="buy" href="https://dygma.com/pages/dygma-raise-2">Raise 2</a>
+          <a class="buy ghost" href="https://dygma.com/products/dygma-defy">Defy</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot">
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 120" fill="none">
+          <rect x="4" y="28" width="92" height="64" rx="14" fill="#fff" stroke="#9aa39c"/><rect x="104" y="28" width="92" height="64" rx="14" fill="#fff" stroke="#9aa39c"/>
+          <g fill="#cdd6cf">
+            <rect x="12" y="36" width="11" height="11" rx="3"/><rect x="27" y="36" width="11" height="11" rx="3"/><rect x="42" y="36" width="11" height="11" rx="3"/><rect x="57" y="36" width="11" height="11" rx="3"/><rect x="72" y="36" width="11" height="11" rx="3"/>
+            <rect x="12" y="52" width="11" height="11" rx="3"/><rect x="27" y="52" width="11" height="11" rx="3"/><rect x="42" y="52" width="11" height="11" rx="3"/><rect x="57" y="52" width="11" height="11" rx="3"/><rect x="72" y="52" width="11" height="11" rx="3"/>
+            <rect x="112" y="36" width="11" height="11" rx="3"/><rect x="127" y="36" width="11" height="11" rx="3"/><rect x="142" y="36" width="11" height="11" rx="3"/><rect x="157" y="36" width="11" height="11" rx="3"/>
+            <rect x="112" y="52" width="11" height="11" rx="3"/><rect x="127" y="52" width="11" height="11" rx="3"/><rect x="142" y="52" width="11" height="11" rx="3"/><rect x="157" y="52" width="11" height="11" rx="3"/>
+          </g></svg></div>
+      </div>
+      <div class="body">
+        <div class="eyebrow">Desk only &middot; $499, Limited $599</div>
+        <h3>Kinesis Advantage360</h3>
+        <p>Recessed contoured key wells, three tenting heights, 76 keys with thumb clusters, and 3.2 lb across two deep modules. The SmartSet and Professional models both list at $499, the Professional adds Bluetooth and the ZMK engine, and the Limited edition with Gateron Milky Yellow switches is $599. Battery is a rechargeable 1500 mAh cell, rated 2-3 weeks with backlighting on and 2-3 months with it off.</p>
+        <p class="verdict">The deepest key wells and the heaviest board in the comparison. Correct answer for a fixed desk, poor answer for a bag.</p>
+        <div class="links">
+          <a class="buy" href="https://kinesis-ergo.com/keyboards/advantage360/">Product page</a>
+          <a class="buy ghost" href="https://kinesis-ergo.com/shop/adv360pro/">Professional model</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>What the ergonomics evidence supports</h2>
+  <p class="deck">Splitting a keyboard reliably changes hand posture. Whether that turns into fewer symptoms is much weaker evidence.</p>
+  <div class="ev-grid">
+    <div>
+      <p class="quote">"Alternative keyboard designs such as split keyboards may make it easier to maintain neutral wrist postures."<cite>OSHA, Computer Workstations eTools purchasing checklist</cite></p>
+      <p>The CDC evidence review by Baker and colleagues concludes that the literature strongly supports alternative keyboards reducing risky postures, while remaining much more equivocal about symptom reduction. A recent systematic review and meta-analysis of ergonomic interventions found only small pain effects, a pooled SMD of -0.28, with no significant improvement in functional disability, and it identified no trial comparing a split keyboard against a standard one.</p>
+      <p>The lab work underneath is older and consistent: a 2006 meta-analysis pooled six studies on adjustable-slope, fixed-angle-split and open-tented designs against forearm pronation, wrist extension and ulnar deviation, and Rempel's 2009 study showed that split and gabled geometries change upper-body posture.</p>
+      <p>The practical conclusion is to buy the split because it holds your wrists straighter and fits your bag, not because it will resolve pain you already have.</p>
+    </div>
+    <div>
+      <div class="ev-bar"><div class="top"><span>Neutral wrist posture</span><em>OSHA guidance</em></div><div class="ev-track"><div class="ev-fill strong" style="width:88%"></div></div></div>
+      <div class="ev-bar"><div class="top"><span>Risky postures reduced</span><em>Baker / CDC review</em></div><div class="ev-track"><div class="ev-fill strong" style="width:80%"></div></div></div>
+      <div class="ev-bar"><div class="top"><span>Upper-body posture change</span><em>Rempel 2009</em></div><div class="ev-track"><div class="ev-fill strong" style="width:76%"></div></div></div>
+      <div class="ev-bar"><div class="top"><span>Symptom reduction</span><em>equivocal</em></div><div class="ev-track"><div class="ev-fill weak" style="width:38%"></div></div></div>
+      <div class="ev-bar"><div class="top"><span>Pooled pain effect</span><em>SMD -0.28, small</em></div><div class="ev-track"><div class="ev-fill weak" style="width:30%"></div></div></div>
+      <div class="ev-bar"><div class="top"><span>Functional disability</span><em>no significant change</em></div><div class="ev-track"><div class="ev-fill none" style="width:12%"></div></div></div>
+      <p class="note">Bars show how well each claim is supported by the cited sources, not a measured effect size.</p>
+    </div>
+  </div>
+</section>
+
+<section id="buying">
+  <h2>Buying notes for the US market</h2>
+  <p class="deck">Lead times move more than prices do, and the phone bill matters if you buy direct from Taiwan.</p>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><div>
+      <h3>Check who ships from where</h3>
+      <p>ZSA builds to order with a two-week lead time from Taiwan. MoErgo ships from the USA under an 18-month warranty, though the Go60 listing currently carries a waitlist badge. Dygma sells the Raise 2 and Defy from $369 with wireless and tenting as paid add-ons, topping out at $619, and is the one finalist family offering ISO alongside ANSI.</p>
+    </div></div>
+    <div class="step"><div class="n">02</div><div>
+      <h3>Budget for import charges</h3>
+      <p>ZSA states plainly that listed prices exclude customs and duties, and US buyers report 20 to 25 percent import charges, anecdotal but consistent with that policy. The Go60 and Glove80 are simpler: they ship from within the USA with no import tariffs applied.</p>
+    </div></div>
+    <div class="step"><div class="n">03</div><div>
+      <h3>Budget for adaptation</h3>
+      <p>The split-keyboard community's own documentation puts the learning curve at about four weeks, and reviewers report one to four weeks to recover typing speed. That is exactly why the row-staggered Elytra exists as an alternative, and why home-row mods in ZMK or Oryx are worth configuring on day one.</p>
+    </div></div>
+    <div class="step"><div class="n">04</div><div>
+      <h3>Skip three boards</h3>
+      <p>The Kinesis Advantage2 is being wound down, with Kinesis announcing the phase-out in January 2026. The Keychron Q11 Ultra 8K, at $239.99 with 8K polling and a 4000 mAh battery, was still backordered in mid-November 2026 while weighing 1.72 kg with no tenting at all. The Keychron Orca echo, a 49-key split with a thumb trackball and magnetically snapping halves, launched on Kickstarter in November 2026 and is not yet shipping.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Source directory</h2>
+  <p class="deck">Every product page, review and study behind this page, with the numbers it supported.</p>
+  <div class="dirlayout">
+    <div class="filterbox">
+      <h3>Filter sources</h3>
+      <input id="q" type="search" placeholder="zsa, moergo, ergonomics..." aria-label="Filter sources">
+      <p id="count">32 sources</p>
+    </div>
+    <div>
+      <div class="group">
+        <h3>Product and spec pages</h3>
+        <div class="chips">
+          <a class="chip" href="https://keyboards.sh/k/moergo-go60"><span class="num">1</span><span class="txt"><b>MoErgo Go60: Specs &amp; Price</b><em>keyboards.sh</em></span></a>
+          <a class="chip" href="https://www.moergo.com/pages/go60-technical-specification"><span class="num">2</span><span class="txt"><b>Go60 Technical Specification</b><em>moergo.com</em></span></a>
+          <a class="chip" href="https://www.moergo.com/products/ships-from-usa-go60-ergonomic-keyboard"><span class="num">3</span><span class="txt"><b>Go60 Ergonomic Keyboard, ships from USA</b><em>moergo.com</em></span></a>
+          <a class="chip" href="https://www.moergo.com/pages/go60"><span class="num">4</span><span class="txt"><b>Go60 product overview</b><em>moergo.com</em></span></a>
+          <a class="chip" href="https://www.zsa.io/wireless-voyager"><span class="num">10</span><span class="txt"><b>The Wireless Voyager</b><em>zsa.io</em></span></a>
+          <a class="chip" href="https://www.zsa.io/voyager"><span class="num">11</span><span class="txt"><b>The Voyager</b><em>zsa.io</em></span></a>
+          <a class="chip" href="https://www.zsa.io/wireless-voyager/faq/when-will-i-get-my-product"><span class="num">12</span><span class="txt"><b>Wireless Voyager lead time</b><em>zsa.io</em></span></a>
+          <a class="chip" href="https://www.moergo.com/pages/glove80-technical-specification"><span class="num">15</span><span class="txt"><b>Glove80 Technical Specification</b><em>moergo.com</em></span></a>
+          <a class="chip" href="https://www.moergo.com/products/ship-from-usa-glove80-ergonomic-keyboard-revision-2-with-travel-case"><span class="num">16</span><span class="txt"><b>Glove80 Revision 2 with travel case</b><em>moergo.com</em></span></a>
+          <a class="chip" href="https://elimkeys.com/products/elytra"><span class="num">18</span><span class="txt"><b>Elytra: Wireless Ergonomic Split Keyboard</b><em>elimkeys.com</em></span></a>
+          <a class="chip" href="https://kinesis-ergo.com/keyboards/advantage360/"><span class="num">7</span><span class="txt"><b>Advantage360 Split Ergonomic Keyboard</b><em>kinesis-ergo.com</em></span></a>
+          <a class="chip" href="https://dygma.com/pages/dygma-raise-2"><span class="num">8</span><span class="txt"><b>Dygma Raise 2</b><em>dygma.com</em></span></a>
+          <a class="chip" href="https://dygma.com/products/dygma-defy"><span class="num">9</span><span class="txt"><b>Dygma Defy</b><em>dygma.com</em></span></a>
+          <a class="chip" href="https://keyboards.sh/k/keychron-q11-ultra-8k"><span class="num">30</span><span class="txt"><b>Keychron Q11 Ultra 8K: Specs &amp; Price</b><em>keyboards.sh</em></span></a>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Reviews and testing</h3>
+        <div class="chips">
+          <a class="chip" href="https://benfrain.com/review-moergo-go60-a-split-ergonomic-and-fully-programmable-keyboard/"><span class="num">5</span><span class="txt"><b>MoErgo Go60 review</b><em>benfrain.com</em></span></a>
+          <a class="chip" href="https://dataholic.de/moergo-go60-in-conclusion-the-rare-art-of-losing-nothing-essential-on-the-road/"><span class="num">6</span><span class="txt"><b>Go60 in Conclusion, the mobile split</b><em>dataholic.de</em></span></a>
+          <a class="chip" href="https://forgepc.co.uk/news/zsa-wireless-voyager-keyboard"><span class="num">13</span><span class="txt"><b>Wireless Voyager launch, replaceable 18650 cells</b><em>forgepc.co.uk</em></span></a>
+          <a class="chip" href="https://www.notebookcheck.net/Split-ergo-keyboard-for-tinkerers-and-beginners-alike-ZSA-Voyager-and-Navigator-track-ball-review.1197706.0.html"><span class="num">14</span><span class="txt"><b>ZSA Voyager and Navigator review</b><em>notebookcheck.net</em></span></a>
+          <a class="chip" href="https://arslan.io/2024/04/22/review-of-the-moergo-glove80-keyboard/"><span class="num">17</span><span class="txt"><b>MoErgo Glove80 review</b><em>arslan.io</em></span></a>
+          <a class="chip" href="https://keebpedia.com/articles/elimkeys-elytra-review"><span class="num">19</span><span class="txt"><b>ElimKeys Elytra review</b><em>keebpedia.com</em></span></a>
+          <a class="chip" href="https://flybibe.com/best-portable-laptop-stands-and-ergonomic-travel-keyboards/"><span class="num">21</span><span class="txt"><b>Portable stands and travel keyboards</b><em>flybibe.com</em></span></a>
+          <a class="chip" href="https://latestintech.com/keychron-orca-echo-ergonomic-keyboard/"><span class="num">31</span><span class="txt"><b>Keychron Orca Echo, trackball split</b><em>latestintech.com</em></span></a>
+          <a class="chip" href="https://green-keys.info/en/orca-echo-kickstarter-launch-europe-20261119/"><span class="num">32</span><span class="txt"><b>Orca echo Kickstarter launch</b><em>green-keys.info</em></span></a>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Evidence, policy and ownership</h3>
+        <div class="chips">
+          <a class="chip" href="https://www.osha.gov/etools/computer-workstations/checklists/purchasing-guide"><span class="num">20</span><span class="txt"><b>Computer Workstations purchasing checklist</b><em>osha.gov</em></span></a>
+          <a class="chip" href="https://link.springer.com/chapter/10.1007/978-3-642-39182-8_22"><span class="num">21</span><span class="txt"><b>Effectiveness of alternative keyboards at reducing symptoms</b><em>springer.com</em></span></a>
+          <a class="chip" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12073017/"><span class="num">22</span><span class="txt"><b>Efficacy of ergonomic interventions, systematic review</b><em>pmc.ncbi.nlm.nih.gov</em></span></a>
+          <a class="chip" href="https://research.aota.org/ajot/article-abstract/60/1/40/21/The-Effect-of-Three-Alternative-Keyboard-Designs"><span class="num">23</span><span class="txt"><b>Three alternative keyboard designs, meta-analysis</b><em>research.aota.org</em></span></a>
+          <a class="chip" href="https://stacks.cdc.gov/view/cdc/216459/cdc_216459_DS1.pdf"><span class="num">24</span><span class="txt"><b>Split keyboard geometry and upper body postures</b><em>stacks.cdc.gov</em></span></a>
+          <a class="chip" href="https://www.moergo.com/pages/warranty-policy"><span class="num">25</span><span class="txt"><b>MoErgo warranty policy, 18 months</b><em>moergo.com</em></span></a>
+          <a class="chip" href="https://www.zsa.io/voyager/faq/who-is-responsible-for-customs-duties-and-taxes"><span class="num">26</span><span class="txt"><b>Customs, duties and taxes</b><em>zsa.io</em></span></a>
+          <a class="chip" href="https://www.reddit.com/r/zsaVoyager/comments/1nm6dqe/us_customers_zsa_voyager_us_customs_duties_charges/nfaleun/"><span class="num">27</span><span class="txt"><b>US import duty reports</b><em>reddit.com</em></span></a>
+          <a class="chip" href="https://docs.splitkb.com/frequently-asked-questions/about-split-keyboards/learning-curve"><span class="num">28</span><span class="txt"><b>Split keyboard learning curve</b><em>docs.splitkb.com</em></span></a>
+          <a class="chip" href="https://kinesis-ergo.com/shop/advantage2/"><span class="num">29</span><span class="txt"><b>Advantage2, wind-down notice</b><em>kinesis-ergo.com</em></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Prepared 13 December 2026. Prices, stock and lead times were checked on the vendor pages linked above and move often; battery figures are vendor claims measured with lighting off and sleep disabled, and no independent runtime measurement has been published for the Go60. Product photographs are hotlinked from MoErgo, ZSA, Dygma and ElimKeys; where an image cannot load, the page falls back to a drawn keyboard motif. The full written report with source-by-source citations is kept alongside this page.</p>
+  <div class="tag-row">
+    <span class="pill">Split ergonomic</span><span class="pill">Travel first</span>
+    <span class="pill">US ANSI</span><span class="pill">Budget open</span>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'),count=document.getElementById('count');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  function run(){
+    var term=(q.value||'').toLowerCase().trim(),shown=0;
+    chips.forEach(function(c){
+      var hit=!term||c.textContent.toLowerCase().indexOf(term)!==-1||c.getAttribute('href').toLowerCase().indexOf(term)!==-1;
+      c.classList.toggle('hidden',!hit); if(hit)shown++;
+    });
+    count.textContent=shown+(shown===1?' source':' sources');
+  }
+  if(q)q.addEventListener('input',run);
+  var links=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if('IntersectionObserver' in window&&sections.length){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honolulu — The Way Locals Actually Spend Their Weekends</title>
+<meta name="description" content="A verified, neighborhood-by-neighborhood guide to exploring Honolulu and Oahu: free harbor views, Kakaako murals, windward beaches, North Shore day trips, costs and booking lead times. Verified December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --line:#e9e3d6; --line-soft:#f0ebe0;
+  --ink:#14171e; --ink-2:#3a4256; --ink-3:#7c7a72;
+  --primary:#2f6f5e; --primary-lt:#4a8e7c; --primary-xs:#8fbfb0;
+  --accent:#c97b3f; --accent-soft:#f6ece0;
+  --shadow:0 2px 8px rgba(20,23,30,.04);
+  --shadow-2:0 4px 16px -2px rgba(20,23,30,.06);
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:"Outfit",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.62;font-weight:400;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(520px 340px at 88% -8%,rgba(47,111,94,.07),transparent 70%),
+    radial-gradient(460px 300px at 4% 4%,rgba(201,123,63,.06),transparent 72%);
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+@media(min-width:900px){.wrap{padding:0 40px}}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-family:var(--serif);font-size:19px;white-space:nowrap;letter-spacing:-.01em}
+.brand span{color:var(--primary)}
+.navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--ink-2);text-decoration:none;font-size:12px;font-weight:500;
+  padding:6px 7px;border-radius:999px;white-space:nowrap;transition:.18s}
+.navlinks a:hover{background:rgba(47,111,94,.09);color:var(--primary)}
+.navlinks a.active{background:var(--primary);color:#fff}
+
+.hero{padding:64px 0 44px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,60px);line-height:1.06;
+  letter-spacing:-.015em;margin:0 0 20px;max-width:16ch}
+h1 em{font-style:italic;color:var(--primary)}
+.deck{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:62ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.meta span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);
+  background:var(--card);padding:5px 11px;border-radius:999px}
+.picks{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pick{display:grid;grid-template-columns:78px 1fr;gap:18px;align-items:start;
+  background:var(--card);padding:22px 24px;transition:.2s}
+.pick:hover{background:#fff}
+.pick .n{font-family:var(--serif);font-size:34px;color:var(--primary-xs);line-height:1}
+.pick h3{margin:0 0 5px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.pick p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.55}
+.pick .tag{display:inline-block;background:none;padding:0;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:620px){.pick{grid-template-columns:1fr;gap:6px}.pick .n{font-size:24px}}
+
+section{padding:52px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;margin-bottom:26px}
+.sec-ico{width:56px;height:56px;border-radius:14px;background:rgba(47,111,94,.09);
+  color:var(--primary);display:flex;align-items:center;justify-content:center}
+.sec-ico svg{width:26px;height:26px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.12;
+  letter-spacing:-.01em;margin:0 0 8px}
+.lede{color:var(--ink-2);font-size:16.5px;max-width:66ch;margin:0}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:8px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink-2);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--primary-xs);color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;
+  box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card .top svg{width:22px;height:22px;color:var(--primary);flex:none}
+.card h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.card .drive{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:auto;white-space:nowrap}
+.card p{margin:0 0 14px;color:var(--ink-2);font-size:15px;line-height:1.56;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:500;color:var(--primary);background:rgba(47,111,94,.08);
+  border-radius:999px;padding:3px 10px}
+.span7{grid-column:span 7}.span5{grid-column:span 5}.span6{grid-column:span 6}
+.span4{grid-column:span 4}.span12{grid-column:span 12}.span8{grid-column:span 8}
+@media(max-width:860px){.span7,.span5,.span6,.span4,.span8{grid-column:span 12}}
+
+.spotlist{display:grid;gap:14px}
+.spot{display:grid;grid-template-columns:1fr;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);transition:.2s}
+.spot:hover{box-shadow:var(--shadow-2)}
+.spot .row1{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.spot h4{margin:0;font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+.spot .why{color:var(--ink-2);font-size:15px;line-height:1.58;margin:0}
+.spot .note{font-family:var(--mono);font-size:12px;color:var(--ink-3);display:flex;gap:8px;align-items:flex-start}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+@media(min-width:780px){
+  .spot{grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+  .spot .why{grid-column:1}
+  .spot .note{grid-column:2;grid-row:1 / span 2;border-left:1px solid var(--line-soft);padding-left:22px}
+}
+
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:var(--shadow)}
+.chart h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.chart .sub{color:var(--ink-3);font-size:13.5px;margin:0 0 20px}
+.bench{display:grid;gap:2px}
+.bench-row{display:grid;grid-template-columns:190px 1fr 74px;gap:14px;align-items:center;padding:6px 0}
+.bench-row .label{font-size:14px;color:var(--ink-2);line-height:1.3}
+.bar-bg{height:17px;background:var(--line-soft);border-radius:6px;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(20,23,30,.07) calc(25% - 1px),rgba(20,23,30,.07) 25%)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-lt));border-radius:6px;
+  transition:width .9s cubic-bezier(.22,.9,.3,1)}
+.bar-fill.alt{background:linear-gradient(90deg,var(--accent),#dfa06b)}
+.val{font-family:var(--mono);font-size:12.5px;color:var(--ink);text-align:right}
+@media(max-width:640px){
+  .bench-row{grid-template-columns:1fr;gap:4px;padding:9px 0}
+  .bench-row .val{text-align:left}
+  .bar-bg{height:12px}
+}
+
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.kvcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  display:grid;grid-template-columns:1fr;gap:6px;box-shadow:var(--shadow);transition:.2s}
+.kvcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.kvcard h4{margin:0;font-size:16.5px;font-weight:600}
+.kvcard .price{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.kvcard p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
+@media(min-width:780px){.kvcard{grid-template-columns:170px 1fr;align-items:baseline;gap:18px}
+  .kvcard .price{grid-column:1;grid-row:1}.kvcard h4{grid-column:1;grid-row:2}
+  .kvcard p{grid-column:2;grid-row:1 / span 2}}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:500}
+td{padding:14px 18px;border-bottom:1px solid var(--line-soft);font-size:14.5px;color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:.15s}
+tbody tr:hover{background:rgba(47,111,94,.035)}
+td strong{color:var(--ink);font-weight:600}
+
+.timeline{position:relative;padding-left:0}
+.timeline::before{content:"";position:absolute;left:22px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-xs))}
+.step{position:relative;padding-left:62px;margin-bottom:34px}
+.step-icon{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--card);
+  border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:20px;color:var(--primary)}
+.step h3{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.step .sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-bottom:14px}
+.stops{display:grid;gap:8px}
+.stop{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:baseline;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-size:14.5px}
+.stop .t{font-family:var(--mono);font-size:11.5px;color:var(--primary)}
+.stop b{font-weight:600;color:var(--ink)}
+@media(max-width:600px){.stop{grid-template-columns:1fr;gap:2px}}
+
+.statuses{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  display:flex;gap:14px;align-items:flex-start}
+.stat .pill{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:4px 8px;border-radius:6px;
+  flex:none;margin-top:2px;white-space:nowrap}
+.pill.open{background:rgba(47,111,94,.12);color:var(--primary)}
+.pill.warn{background:var(--accent-soft);color:var(--accent)}
+.pill.shut{background:#f3e6e4;color:#a1504f}
+.stat b{display:block;font-size:14.5px;margin-bottom:2px}
+.stat span{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+@media(max-width:760px){.statuses{grid-template-columns:1fr}}
+
+.notes{display:grid;gap:12px}
+.note-row{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note-row svg{width:20px;height:20px;color:var(--accent);margin-top:2px}
+.note-row b{display:block;font-size:14.5px;margin-bottom:3px}
+.note-row span{font-size:14px;color:var(--ink-2);line-height:1.55}
+
+footer{padding:44px 0 70px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13.5px}
+footer h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 14px;font-weight:500}
+.srclist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px;margin-bottom:26px}
+.srclist a{color:var(--primary);text-decoration:none;font-size:13.5px;line-height:1.45;display:block}
+.srclist a:hover{text-decoration:underline}
+@media(max-width:760px){.srclist{grid-template-columns:1fr}}
+.fine{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:16px;
+  justify-content:space-between;align-items:center}
+.totop{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:.18s}
+.totop:hover{border-color:var(--primary);color:var(--primary)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Honolulu<span>.</span></div>
+    <nav class="navlinks" id="nav">
+      <a href="#scenes" title="Six neighborhood scenes">Scenes</a><a href="#distance" title="Drive times from Waikiki">Distance</a><a href="#downtown" title="Downtown &amp; the waterfront">Downtown</a>
+      <a href="#kakaako" title="Kakaako, Ward Village &amp; Kaimuki">Kakaako</a><a href="#windward" title="Windward Oahu">Windward</a><a href="#east" title="East &amp; Southeast Honolulu">East</a>
+      <a href="#north" title="North Shore &amp; the east coast">North</a><a href="#waikiki" title="Waikiki beyond the beach">Waikiki</a><a href="#costs" title="What it actually costs">Costs</a>
+      <a href="#book" title="What to book ahead">Booking</a><a href="#food" title="Ten food stops">Food</a><a href="#plan" title="Three-day itinerary">Itinerary</a>
+      <a href="#watch" title="Watch-outs before you go">Watch-outs</a><a href="#status" title="Open, closed, check first">Status</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" style="border-top:0">
+    <div class="eyebrow">Oahu, Hawaii · Verified December 2026</div>
+    <h1>Honolulu, the way locals <em>actually</em> spend their weekends</h1>
+    <p class="deck">Six distinct scenes hide behind one resort strip. The best of the island is a free
+      observation deck, a warehouse mural district, a windward coastline with glass-calm water, and a
+      shrimp-truck strip — plus one free memorial you have to book 56 days ahead.</p>
+    <div class="meta">
+      <span>40+ curated stops</span><span>6 neighborhood scenes</span>
+      <span>Drive times from Waikiki</span><span>Prices checked Dec 2026</span>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <div class="n">01</div>
+        <div><div class="tag">Best free view</div>
+          <h3>Aloha Tower observation deck</h3>
+          <p>Reopened October 15, 2026 after a five-year, $8.5M rehabilitation. Free, dawn to dusk
+             daily, looking straight down Honolulu Harbor from the 10th floor.</p></div>
+      </div>
+      <div class="pick">
+        <div class="n">02</div>
+        <div><div class="tag">Best street art</div>
+          <h3>Kakaako mural walk + food trucks</h3>
+          <p>A 2.4-mile loop through a working warehouse district — Naupaka two stories tall on the
+             SALT garage, a blue tiger on Cooke Street — ending at the Auahi Street truck alley.</p></div>
+      </div>
+      <div class="pick">
+        <div class="n">03</div>
+        <div><div class="tag">Best morning</div>
+          <h3>Lanikai Beach → Moku Nui at sunrise</h3>
+          <p>Kayak or paddleboard out to the Mokulua islets. Landing is allowed on Moku Nui's beach
+             only; Moku Iki stays closed. Be on the sand before 8 a.m. or parking is gone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+      <div>
+        <div class="kicker">Orientation</div>
+        <h2>Six scenes, one island</h2>
+        <p class="lede">Pick the mood, not the checklist. Every scene below lists what it is genuinely
+          good for, how far it sits from Waikiki, and the handful of stops that earn the drive.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter scenes by vibe">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="water" aria-pressed="false">Water</button>
+      <button class="chip" data-f="views" aria-pressed="false">Views</button>
+      <button class="chip" data-f="art" aria-pressed="false">Art &amp; design</button>
+      <button class="chip" data-f="food" aria-pressed="false">Food</button>
+      <button class="chip" data-f="hike" aria-pressed="false">Hikes</button>
+      <button class="chip" data-f="culture" aria-pressed="false">Culture</button>
+    </div>
+
+    <div class="grid" id="sceneGrid">
+      <div class="card span7" data-vibe="art food culture">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8Z"/><circle cx="7.5" cy="10.5" r=".5"/><circle cx="10.5" cy="7" r=".5"/><circle cx="15" cy="7.5" r=".5"/></svg>
+          <h3>Downtown &amp; the waterfront</h3><span class="drive">0–15 min</span>
+        </div>
+        <p>Harbor views, Chinatown's rebuilt restaurant scene, and the strongest concentration of
+          museums in the state — including a modern-art collection in a Doris Duke mansion.</p>
+        <div class="tags"><span class="tag">Harbor views</span><span class="tag">Museums</span><span class="tag">Chinatown food</span></div>
+      </div>
+
+      <div class="card span5" data-vibe="art food">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          <h3>Kakaako, Ward &amp; Kaimuki</h3><span class="drive">10–20 min</span>
+        </div>
+        <p>The mural city, a pedestrian promenade at Ward Village, food trucks on Auahi Street, and
+          the neighborhood cafes Honolulu eats in when nobody is on the beach.</p>
+        <div class="tags"><span class="tag">Murals</span><span class="tag">Food trucks</span><span class="tag">Gelato</span></div>
+      </div>
+
+      <div class="card span4" data-vibe="water food views">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2c1.3 0 1.9-.5 2.5-1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2c1.3 0 1.9-.5 2.5-1"/></svg>
+          <h3>Waikiki beyond the beach</h3><span class="drive">0–10 min</span>
+        </div>
+        <p>Learn to surf on a working beach break, catch free Friday fireworks from a sandbar, and
+          end the night in a jazz club on Kalakaua.</p>
+        <div class="tags"><span class="tag">Surf lesson</span><span class="tag">Fireworks</span><span class="tag">Jazz</span></div>
+      </div>
+
+      <div class="card span4" data-vibe="hike views">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          <h3>East &amp; Southeast</h3><span class="drive">20–30 min</span>
+        </div>
+        <p>1,048 old wartime railroad ties to a crater rim, a paved lighthouse trail over three
+          coastlines, and a free cactus garden next door.</p>
+        <div class="tags"><span class="tag">Koko Head stairs</span><span class="tag">Lighthouse</span><span class="tag">Botanical</span></div>
+      </div>
+
+      <div class="card span4" data-vibe="water views hike food">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 2.12 3.18 3.18 2.12-2.12z"/></svg>
+          <h3>Windward Oahu</h3><span class="drive">25–40 min</span>
+        </div>
+        <p>The turquoise half of the island: Lanikai and Kailua, a locals-only reef beach, restored
+          fishponds, a rainforest cliff road and a jungle botanical garden.</p>
+        <div class="tags"><span class="tag">Beaches</span><span class="tag">Mokulua</span><span class="tag">Pali</span></div>
+      </div>
+
+      <div class="card span12" data-vibe="food culture views water">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+          <h3>North Shore &amp; the east coast</h3><span class="drive">45–75 min</span>
+        </div>
+        <p>Garlic shrimp trucks, honu on the sand, a Japanese temple in a valley, movie-site valleys,
+          a Polynesian village — and the island's wildest coastline at the far western tip. Make it a
+          full day rather than a detour: the North Shore's highlights are 40 minutes past the ones you
+          already know.</p>
+        <div class="tags"><span class="tag">Shrimp trucks</span><span class="tag">Sea turtles</span>
+          <span class="tag">Temple</span><span class="tag">Day trip</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="distance">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div>
+        <div class="kicker">Planning</div>
+        <h2>How far is everything?</h2>
+        <p class="lede">Approximate drive time from Waikiki. The island is only 60 miles end to end, but
+          traffic on Kamehameha Highway turns the North Shore into a half-day outing — not a stop-off.</p>
+      </div>
+    </div>
+    <div class="chart">
+      <h3>Drive time from Waikiki</h3>
+      <p class="sub">Minutes by car. Gridlines at 15-minute intervals.</p>
+      <div class="bench" id="distChart">
+        <div class="bench-row"><span class="label">Waikiki beach</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="val">0 min</span></div>
+        <div class="bench-row"><span class="label">Downtown &amp; Aloha Tower</span><div class="bar-bg"><div class="bar-fill" style="width:11%"></div></div><span class="val">8 min</span></div>
+        <div class="bench-row"><span class="label">Kakaako murals</span><div class="bar-bg"><div class="bar-fill" style="width:19%"></div></div><span class="val">14 min</span></div>
+        <div class="bench-row"><span class="label">Kaimuki</span><div class="bar-bg"><div class="bar-fill" style="width:27%"></div></div><span class="val">20 min</span></div>
+        <div class="bench-row"><span class="label">Koko Head stairs</span><div class="bar-bg"><div class="bar-fill" style="width:33%"></div></div><span class="val">25 min</span></div>
+        <div class="bench-row"><span class="label">Makapuu Point</span><div class="bar-bg"><div class="bar-fill" style="width:35%"></div></div><span class="val">26 min</span></div>
+        <div class="bench-row"><span class="label">Nuuanu Pali lookout</span><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="val">30 min</span></div>
+        <div class="bench-row"><span class="label">Lanikai Beach</span><div class="bar-bg"><div class="bar-fill" style="width:43%"></div></div><span class="val">32 min</span></div>
+        <div class="bench-row"><span class="label">Heeia fishpond</span><div class="bar-bg"><div class="bar-fill" style="width:47%"></div></div><span class="val">35 min</span></div>
+        <div class="bench-row"><span class="label">Kailua town</span><div class="bar-bg"><div class="bar-fill" style="width:48%"></div></div><span class="val">36 min</span></div>
+        <div class="bench-row"><span class="label">Byodo-In Temple</span><div class="bar-bg"><div class="bar-fill" style="width:56%"></div></div><span class="val">42 min</span></div>
+        <div class="bench-row"><span class="label">Kualoa Ranch</span><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="val">45 min</span></div>
+        <div class="bench-row"><span class="label">Haleiwa</span><div class="bar-bg"><div class="bar-fill" style="width:67%"></div></div><span class="val">50 min</span></div>
+        <div class="bench-row"><span class="label">Polynesian Cultural Center</span><div class="bar-bg"><div class="bar-fill" style="width:73%"></div></div><span class="val">55 min</span></div>
+        <div class="bench-row"><span class="label">Kahuku shrimp trucks</span><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="val">60 min</span></div>
+        <div class="bench-row"><span class="label">Kaena Point</span><div class="bar-bg"><div class="bar-fill" style="width:93%"></div></div><span class="val">70 min</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downtown">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12H2a10 10 0 0 0 20 0h-3"/></svg></div>
+      <div>
+        <div class="kicker">Scene 01</div>
+        <h2>Downtown &amp; the waterfront</h2>
+        <p class="lede">Where the island's best free view, its strongest museum list, and a rebuilt
+          Chinatown all sit within a ten-minute walk of each other.</p>
+      </div>
+    </div>
+    <div class="spotlist">
+      <div class="spot">
+        <h4>Aloha Tower observation deck</h4>
+        <p class="why">The city's 1926 landmark spent five years behind scaffolding. Its 10th-floor
+          deck reopened on October 15, 2026 for the tower's 100th anniversary — an $8.5M
+          rehabilitation, free to enter, open dawn to dusk daily, with a free ocean exhibit on the
+          way up. The marketplace below runs 8 a.m.–10 p.m.</p>
+        <div class="note"><span class="dot"></span><span>Free · dawn–dusk · Level 10. Weekday mornings are the quietest. Ka Moana luaau happens downstairs most nights.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Chinatown, rebuilt</h4>
+        <p class="why">Chinatown is better than its reputation. Chef-driven rooms sit beside old dim
+          sum and noodle counters: Fete (Robynne Maii, a James Beard winner), 12 Livestock Tavern, and
+          Skull &amp; Crown for a tiki-bar close. The old night market is gone, so treat it as a
+          food-and-drink street rather than a souvenir stop.</p>
+        <div class="note"><span class="dot"></span><span>The Pig and the Lady moved to Kaimuki in 2025 — most guides still print the old Chinatown address.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Shangri La</h4>
+        <p class="why">Doris Duke's 1930s oceanfront estate, now a museum of Islamic art, culture and
+          design. The collection is world-class and the hard part is the ticket: $45 for
+          non-residents, tours Thursday and Friday run through the Honolulu Museum of Art, released
+          on the first Thursday of each month at 10 a.m. HST.</p>
+        <div class="note"><span class="dot"></span><span>The hardest reservation in Honolulu. $45 non-resident / $20 kamaaina on Thu–Fri; monthly ticket drop; closed for conservation work in September.</span></div>
+      </div>
+    </div>
+    <div class="kv" style="margin-top:18px">
+      <div class="kvcard"><span class="price">$25 · $15 kamaaina</span><h4>Honolulu Museum of Art</h4><p>Wed, Thu, Sat, Sun 10–6; Fri 10–9; closed Mon–Tue. Free under 18.</p></div>
+      <div class="kvcard"><span class="price">from $34</span><h4>Bishop Museum</h4><p>Daily 9–5, free for ages 3 and under. Strong on Hawaiian and Pacific cultures.</p></div>
+      <div class="kvcard"><span class="price">Free</span><h4>Capitol Modern</h4><p>The Hawaii State Art Museum, Wed–Sat 10–4. Best value in town.</p></div>
+      <div class="kvcard"><span class="price">$12</span><h4>Waikiki Aquarium</h4><p>Open and mid-renovation — small, mostly indoor, ideal for a rainy morning.</p></div>
+    </div>
+  </section>
+
+  <section id="kakaako">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8Z"/><circle cx="7.5" cy="10.5" r=".5"/><circle cx="10.5" cy="7" r=".5"/><circle cx="15" cy="7.5" r=".5"/></svg></div>
+      <div>
+        <div class="kicker">Scene 02</div>
+        <h2>Kakaako, Ward Village &amp; Kaimuki</h2>
+        <p class="lede">A working warehouse district turned open-air gallery — the closest thing
+          Honolulu has to a scene, and the best afternoon on the island.</p>
+      </div>
+    </div>
+    <div class="spotlist">
+      <div class="spot">
+        <h4>Kakaako murals</h4>
+        <p class="why">A free 2.4-mile loop of giant warehouse murals: Kamea Hadar's two-story Naupaka
+          piece on the SALT parking structure, Nychos' anatomically precise dog, a blue tiger on
+          Cooke Street, a honu the size of a building. The POW! WOW! festival has relocated, but the
+          walls stayed and new art lands each year.</p>
+        <div class="note"><span class="dot"></span><span>Free · any daylight hour · the collection changes every year, so no two walks are identical.</span></div>
+      </div>
+      <div class="spot">
+        <h4>SALT at Our Kakaako &amp; the truck alley</h4>
+        <p class="why">SALT is the food hall in the old loading-dock complex; the Ward/Kakaako Line on
+          Auahi Street is where the trucks cluster. Eat there and the mural walk becomes an
+          afternoon rather than a photo stop.</p>
+        <div class="note"><span class="dot"></span><span>Lunch through late afternoon. Ward Centre closed, but its tenants scattered into Ward Village, Kaimuki and Waikiki.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Ward Village</h4>
+        <p class="why">Howard Hughes' master-planned neighborhood finished Victoria Ward Park and is
+          celebrating its first full holiday season, with a pedestrian promenade along Auahi Street
+          and small local operators in the towers.</p>
+        <div class="note"><span class="dot"></span><span>Two new towers broke ground in September 2026. Free to wander; the Aloha Friday music series at the park runs into the evening.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Kaimuki</h4>
+        <p class="why">The neighborhood Honolulu actually eats in. Via Gelato at 1142 12th Ave, The Pig
+          and the Lady, Mud Hen Water and Koko Head Cafe for brunch — all within a few blocks of
+          Waialae Avenue.</p>
+        <div class="note"><span class="dot"></span><span>15–20 minutes from Waikiki. Parking is tight; the numbered street spots fill by late morning.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="windward">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2c1.3 0 1.9-.5 2.5-1"/></svg></div>
+      <div>
+        <div class="kicker">Scene 04</div>
+        <h2>Windward Oahu</h2>
+        <p class="lede">Half an hour from the strip, the coast turns green, the water turns glass,
+          and the crowds thin out. This is the half-day that makes an Oahu trip feel like two trips.</p>
+      </div>
+    </div>
+    <div class="spotlist">
+      <div class="spot">
+        <h4>Lanikai Beach &amp; the Mokulua islets</h4>
+        <p class="why">The postcard turquoise, with two uninhabited islets 0.75 miles offshore. Kayak
+          or paddle out from the sand; landing is permitted on Moku Nui's beach below the high-water
+          mark, while Moku Iki is closed to the public entirely.</p>
+        <div class="note"><span class="dot"></span><span>No parking on the bike-path side of Mokulua Drive — permanently banned. Side streets fill by mid-morning; arrive before 8 a.m.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Kaiona &amp; Waimanalo</h4>
+        <p class="why">Kaiona is the genuine locals' beach: a protected reef flat with green turtles,
+          Rabbit Island on the horizon and zero tourist infrastructure. Waimanalo is longer, wider and
+          quieter still, with the Koolau ridge dropping straight into the sand.</p>
+        <div class="note"><span class="dot"></span><span>Bring a cooler and shade. Honu nesting runs late April–late October, so beaches can be roped off.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Nuuanu Pali lookout</h4>
+        <p class="why">A cliff-edge panorama over the windward coast and the Koolau wall. Hurricane
+          Lowell closed it on September 7, 2026; trackers reading DLNR's notices on December 4 list
+          no closure, so it appears to be back in normal use.</p>
+        <div class="note"><span class="dot"></span><span>6 a.m.–6 p.m. · $7 per vehicle for non-residents, free for Hawaii residents. Confirm on DLNR's notices page before driving up.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Pu'u Ualaka'a (Tantalus Lookout)</h4>
+        <p class="why">Round Top Drive climbs through rainforest to a view that runs from Diamond Head
+          across Waikiki and downtown to Pearl Harbor — and almost nobody goes, because the road looks
+          private. It isn't; there's a gate and a fee.</p>
+        <div class="note"><span class="dot"></span><span>Since March 1, 2026: $7 per vehicle for non-residents. Gate closes 6:45 p.m. winter (7:45 p.m. summer). Arrive 30–45 min before sunset.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Heeia &amp; the botanical gardens</h4>
+        <p class="why">Heeia State Park has restored taro fields and fishponds facing Kaneohe Bay.
+          Nearby: Ho'omaluhia Botanical Garden (400 acres under the Koolau, free) and Lyon
+          Arboretum in Manoa, free on weekdays.</p>
+        <div class="note"><span class="dot"></span><span>Heeia is free, 8 a.m.–5 p.m., closed Mondays. Ho'omaluhia 9–4; confirm seasonal closure days before going.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Kuli'ou'ou Ridge</h4>
+        <p class="why">2.1 miles each way with 1,605 feet of gain into the Koolau summit, for a ridge
+          walk with real exposure — a far better substitute for a crowded Diamond Head. No fee, no
+          permit, no lot.</p>
+        <div class="note"><span class="dot"></span><span>Park on the street along Kala'au Place only, never in the signed cul-de-sac. Sign in at the trailhead mailbox.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="east">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+      <div>
+        <div class="kicker">Scene 05</div>
+        <h2>East &amp; Southeast Honolulu</h2>
+        <p class="lede">Past Kakaako the city thins out into lava ridges and coast road. Two classic
+          walks live here — one brutal, one easy.</p>
+      </div>
+    </div>
+    <div class="spotlist">
+      <div class="spot">
+        <h4>Koko Head stairs (Koko Crater Tramway)</h4>
+        <p class="why">Not stairs but 1,048 old railroad ties from a World War II tramway, climbing
+          the crater rim of Koko Head — roughly 1.6 miles round trip on a punishing grade. The summit
+          bunker has been closed since a fall in July 2025, so it is the ties and the view.</p>
+        <div class="note"><span class="dot"></span><span>Open 24/7 · free parking at Koko Head District Park · carry water, the ties get hot and shade disappears near the top.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Koko Crater Botanical Garden</h4>
+        <p class="why">Free, and a completely different experience from the stairs: a dry-forest
+          collection of rare succulents and xerophytes inside the same crater, with a 2-mile loop.</p>
+        <div class="note"><span class="dot"></span><span>Free · sunrise to sunset · separate entrance at 7491 Kokonani Street. Not the same place as the stairs.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Makapuu Point Lighthouse</h4>
+        <p class="why">A paved 0.8-mile trail to a 1909 lighthouse standing over three coastlines and
+          the Bellows airfield, with the Koolau range filling the horizon.</p>
+        <div class="note"><span class="dot"></span><span>Trail and parking have stayed open; the adjacent upper lookout had repair closures through October–November 2026, extended by weather. Check DLNR notices. Do not swim at the beach below.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="north">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8Z"/><circle cx="7.5" cy="10.5" r=".5"/><circle cx="10.5" cy="7" r=".5"/><circle cx="15" cy="7.5" r=".5"/></svg></div>
+      <div>
+        <div class="kicker">Scene 06</div>
+        <h2>North Shore &amp; the east coast</h2>
+        <p class="lede">Plan a full day. The North Shore's best moments sit 40 minutes past the
+          tourist stops everyone already knows.</p>
+      </div>
+    </div>
+    <div class="spotlist">
+      <div class="spot">
+        <h4>Haleiwa town</h4>
+        <p class="why">The surf-town center of gravity: Matsumoto Shave Ice since forever, surf shops,
+          galleries and a main street that still functions as a town rather than a strip.</p>
+        <div class="note"><span class="dot"></span><span>Matsumoto: 66-111 Kamehameha Hwy, 10 a.m.–6 p.m. daily. Add Waimea Bay, Sunset Beach and Sharks Cove for winter surf.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Laniakea (Turtle Beach)</h4>
+        <p class="why">The version worth seeing: Hawaiian green turtles hauling out on a small rocky
+          beach, with NOAA and volunteers managing viewing distance and traffic.</p>
+        <div class="note"><span class="dot"></span><span>Stay 10 feet back. Morning is better; traffic crawls here regardless.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Kahuku shrimp trucks</h4>
+        <p class="why">Garlic shrimp from the trucks that started the tradition — Giovanni's, Romy's
+          (which raises its own shrimp), Fumi's and Seven Brothers. Cash, a paper plate, and the
+          island's genuine cult food.</p>
+        <div class="note"><span class="dot"></span><span>Midday, long lines, cash only. Best paired with the Polynesian Cultural Center on the same drive.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Byodo-In Temple &amp; Kualoa Ranch</h4>
+        <p class="why">A replica of a 13th-century Japanese temple set in the Valley of the Temples,
+          then the valley that doubled for Jurassic Park and 50 First Dates an hour up the road.</p>
+        <div class="note"><span class="dot"></span><span>Byodo-In: $10 adult, 8:30–16:30. Kualoa Movie Sites tour ≈ $60; Jurassic Adventure ≈ $150, ages 3+.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Polynesian Cultural Center</h4>
+        <p class="why">Six island villages with canoe carving, weaving and a finale flame show —
+          the most thorough single-stop introduction to Pacific cultures on the island.</p>
+        <div class="note"><span class="dot"></span><span>$94.95 adult for the villages; $197.95 for the Ali'i luaau plus evening HA show. Opens noon, closed Sundays and most Wednesdays.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waikiki">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2c1.3 0 1.9-.5 2.5-1"/></svg></div>
+      <div>
+        <div class="kicker">Scene 03</div>
+        <h2>Waikiki beyond the beach</h2>
+        <p class="lede">The strip is not the enemy — it is a surf break, a jazz scene and a fireworks
+          schedule. Skip the lounge chairs.</p>
+      </div>
+    </div>
+    <div class="spotlist">
+      <div class="spot">
+        <h4>Take a surf lesson</h4>
+        <p class="why">Waikiki is one of the few places on earth where you can learn to surf on a
+          working beach break. Kuhio Beach's longboard wall is the classic spot; most schools meet
+          you at the Sheraton or Outrigger pool.</p>
+        <div class="note"><span class="dot"></span><span>Group lessons $75–$129 for 75–90 minutes. Under 12–14 usually private only. Go early — afternoon trades are the cleanest.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Friday fireworks</h4>
+        <p class="why">Free, about 7:45 p.m., set off by the Hilton Hawaiian Village's Rainbow Tower
+          over the Ewa end of the beach — roughly ten minutes, visible from most of the strip.</p>
+        <div class="note"><span class="dot"></span><span>Best seat for a picnic: Magic Island at Ala Moana Beach Park — calm water, easy parking, sunset first.</span></div>
+      </div>
+      <div class="spot">
+        <h4>Blue Note Hawaii &amp; the International Market Place</h4>
+        <p class="why">Blue Note runs live jazz at 2335 Kalakaua Ave. The Market Place next door holds
+          the Kuhio Avenue food hall, and the Queens luaau in its courtyard.</p>
+        <div class="note"><span class="dot"></span><span>Market Place 10 a.m.–9 p.m. Sunset from October–January falls 5:48–6:21 p.m. — Kuhio Beach for center stage, Queen's Surf for the Diamond Head end.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="costs">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div>
+        <div class="kicker">Money</div>
+        <h2>What it actually costs</h2>
+        <p class="lede">The best things in Honolulu are free. The expensive ones are the booking-heavy
+          ones — and a dozen of the most memorable stops cost nothing but time.</p>
+      </div>
+    </div>
+    <div class="chart">
+      <h3>Admission per person</h3>
+      <p class="sub">USD, checked December 2026. Parking and gratuity not included.</p>
+      <div class="bench">
+        <div class="bench-row"><span class="label">Aloha Tower deck</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="val">Free</span></div>
+        <div class="bench-row"><span class="label">Capitol Modern</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="val">Free</span></div>
+        <div class="bench-row"><span class="label">Kakaako murals</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="val">Free</span></div>
+        <div class="bench-row"><span class="label">Diamond Head entry</span><div class="bar-bg"><div class="bar-fill" style="width:4%"></div></div><span class="val">$5</span></div>
+        <div class="bench-row"><span class="label">Diamond Head parking</span><div class="bar-bg"><div class="bar-fill" style="width:8%"></div></div><span class="val">$10</span></div>
+        <div class="bench-row"><span class="label">Byodo-In Temple</span><div class="bar-bg"><div class="bar-fill" style="width:8%"></div></div><span class="val">$10</span></div>
+        <div class="bench-row"><span class="label">Waikiki Aquarium</span><div class="bar-bg"><div class="bar-fill" style="width:9%"></div></div><span class="val">$12</span></div>
+        <div class="bench-row"><span class="label">Honolulu Museum of Art</span><div class="bar-bg"><div class="bar-fill" style="width:19%"></div></div><span class="val">$25</span></div>
+        <div class="bench-row"><span class="label">Hanauma Bay</span><div class="bar-bg"><div class="bar-fill" style="width:19%"></div></div><span class="val">$25</span></div>
+        <div class="bench-row"><span class="label">Bishop Museum</span><div class="bar-bg"><div class="bar-fill" style="width:26%"></div></div><span class="val">from $34</span></div>
+        <div class="bench-row"><span class="label">Shangri La</span><div class="bar-bg"><div class="bar-fill" style="width:35%"></div></div><span class="val">$45</span></div>
+        <div class="bench-row"><span class="label">Kualoa Movie Sites tour</span><div class="bar-bg"><div class="bar-fill" style="width:47%"></div></div><span class="val">≈$60</span></div>
+        <div class="bench-row"><span class="label">Polynesian Cultural Center</span><div class="bar-bg"><div class="bar-fill" style="width:74%"></div></div><span class="val">$95</span></div>
+        <div class="bench-row"><span class="label">Ka Moana luaau</span><div class="bar-bg"><div class="bar-fill alt" style="width:100%"></div></div><span class="val">from $129</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div>
+        <div class="kicker">Deadlines</div>
+        <h2>Book these first</h2>
+        <p class="lede">Two attractions can sell out weeks ahead, one needs 56 days, and a free
+          memorial is rationed by a $1 timed ticket. Lock the hard ones before you pick a hotel.</p>
+      </div>
+    </div>
+    <div class="chart" style="margin-bottom:18px">
+      <h3>Lead time required</h3>
+      <p class="sub">Days of advance booking before you can walk in.</p>
+      <div class="bench">
+        <div class="bench-row"><span class="label">Pearl Harbor — Arizona Memorial</span><div class="bar-bg"><div class="bar-fill alt" style="width:100%"></div></div><span class="val">56 days</span></div>
+        <div class="bench-row"><span class="label">Shangri La</span><div class="bar-bg"><div class="bar-fill" style="width:54%"></div></div><span class="val">monthly drop</span></div>
+        <div class="bench-row"><span class="label">Diamond Head</span><div class="bar-bg"><div class="bar-fill" style="width:54%"></div></div><span class="val">30 days</span></div>
+        <div class="bench-row"><span class="label">Polynesian Cultural Center</span><div class="bar-bg"><div class="bar-fill" style="width:13%"></div></div><span class="val">~1 week</span></div>
+        <div class="bench-row"><span class="label">Luaau &amp; Kualoa tours</span><div class="bar-bg"><div class="bar-fill" style="width:13%"></div></div><span class="val">~1 week</span></div>
+        <div class="bench-row"><span class="label">Hanauma Bay</span><div class="bar-bg"><div class="bar-fill alt" style="width:4%"></div></div><span class="val">2 days</span></div>
+        <div class="bench-row"><span class="label">Free stops &amp; museums</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span class="val">walk in</span></div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Place</th><th>Rule</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Diamond Head</strong></td><td>Reservation required</td><td>$5 entry + $10 parking for non-residents, booked at gostateparks.hawaii.gov up to 30 days ahead. 6 a.m.–6 p.m., last entry 4 p.m. No walk-ins.</td></tr>
+          <tr><td><strong>Hanauma Bay</strong></td><td>Timed ticket</td><td>$25 non-resident (13+); free for Hawaii residents and under-12s. Open Wed–Sun only, entry 6:45 a.m.–1:30 p.m., everyone out by 4 p.m. Releases 7 a.m. HST, 2 days ahead.</td></tr>
+          <tr><td><strong>Pearl Harbor</strong></td><td>Free + $1 ticket</td><td>Arizona Memorial boats run 8 a.m.–3:30 p.m. Tickets release 3 p.m. HST, 56 days ahead, plus a same-day 3 p.m. release. USS Missouri and the aviation museum are separate paid sites.</td></tr>
+          <tr><td><strong>Polynesian Cultural Center</strong></td><td>Package tickets</td><td>$94.95 adult for the villages, $197.95 with luaau and the HA show. Opens noon; closed Sundays and most Wednesdays.</td></tr>
+          <tr><td><strong>Ka Moana luaau</strong></td><td>Evening show</td><td>Downtown at Aloha Tower, ~5:30–7:45 p.m., from $129. Queens Waikiki $109; Aha'aina $240.</td></tr>
+          <tr><td><strong>Surf lessons</strong></td><td>Book ahead</td><td>Group $75–$129 for 75–90 minutes; private from about $125. Age rules vary by school.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="food">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+      <div>
+        <div class="kicker">Eat</div>
+        <h2>Ten stops worth the detour</h2>
+        <p class="lede">Honolulu's food is not the resort strip. It is a plate lunch in Kalihi, ice
+          cream in Kaimuki, and garlic shrimp halfway up the highway.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Stop</th><th>Areas</th><th>Why</th><th>Plan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Helena's Hawaiian Food</strong></td><td>Kalihi</td><td>Pipikaula, laulau and poi since 1946</td><td>Closed Mon/Sun · expect a line, no reservations</td></tr>
+          <tr><td><strong>Rainbow Drive-In</strong></td><td>Kapahulu</td><td>The plate-lunch benchmark</td><td>Mix plate ≈ $16.75 · 7 a.m.–9 p.m. daily</td></tr>
+          <tr><td><strong>Waiola Shave Ice</strong></td><td>Kapahulu</td><td>Shaving ice since 1940; condensed milk and mochi balls</td><td>Cheap · cash-friendly</td></tr>
+          <tr><td><strong>Maguro Brothers</strong></td><td>Chinatown</td><td>The poke that built the legend</td><td>Go off-peak · long lunch lines</td></tr>
+          <tr><td><strong>Ono Seafood</strong></td><td>Kapahulu</td><td>Cleaner, cheaper alternative to the big names</td><td>9 a.m.–6 p.m. Mon–Sat</td></tr>
+          <tr><td><strong>Highway Inn</strong></td><td>Kakaako / Waipahu</td><td>Handmade laulau and a proper local plate</td><td>Local institution · go early</td></tr>
+          <tr><td><strong>The Pig and the Lady</strong></td><td>Kaimuki</td><td>Vietnamese-Hawaiian, moved from Chinatown</td><td>Use the Kaimuki address, not the old one</td></tr>
+          <tr><td><strong>Asato's Waikiki</strong></td><td>Waikiki</td><td>Shave-ice omakase, James Beard–nominated</td><td>Tue–Sat, 2 &amp; 4 p.m. seatings · reservations only</td></tr>
+          <tr><td><strong>Matsumoto Shave Ice</strong></td><td>Haleiwa</td><td>North Shore classic</td><td>10 a.m.–6 p.m. daily</td></tr>
+          <tr><td><strong>Kahuku shrimp trucks</strong></td><td>Kahuku</td><td>Garlic shrimp; the island's actual cult food</td><td>Midday · cash · long lines</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede" style="margin-top:14px;font-size:14.5px;color:var(--ink-3)">One correction for older guides:
+      <strong style="color:var(--ink-2)">Tamashiro Market</strong>, the pink Kalihi seafood landmark, closed at the
+      end of April 2026 — several guides still list it.</p>
+  </section>
+
+  <section id="plan">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div>
+        <div class="kicker">Sample plan</div>
+        <h2>Three days, done properly</h2>
+        <p class="lede">One day city, one day windward, one day coast — with a swap for the North
+          Shore if the weather is clear and the surf is up.</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="step">
+        <div class="step-icon">1</div>
+        <h3>Day One — the city</h3>
+        <div class="sub">Downtown · Kakaako · Waikiki · all within 20 minutes of each other</div>
+        <div class="stops">
+          <div class="stop"><span class="t">08:00</span><span><b>Aloha Tower deck</b> — open, free and empty at this hour</span></div>
+          <div class="stop"><span class="t">10:00</span><span><b>Chinatown</b> — Kin Wah chop suey, Mai Tai at Skull &amp; Crown</span></div>
+          <div class="stop"><span class="t">12:30</span><span><b>Kakaako murals</b> — SALT food hall for lunch, Ward Village after</span></div>
+          <div class="stop"><span class="t">16:00</span><span><b>Honolulu Museum of Art or Capitol Modern</b> — pick one</span></div>
+          <div class="stop"><span class="t">18:30</span><span><b>Magic Island</b> for sunset, then Friday fireworks if it lines up</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">2</div>
+        <h3>Day Two — windward</h3>
+        <div class="sub">The half-day that makes Oahu feel like two islands</div>
+        <div class="stops">
+          <div class="stop"><span class="t">06:30</span><span><b>Lanikai Beach</b> — paddleboard to Moku Nui; be there before parking fills</span></div>
+          <div class="stop"><span class="t">09:30</span><span><b>Kailua town</b> — coffee and a walk along the beach</span></div>
+          <div class="stop"><span class="t">11:30</span><span><b>Kuli'ou'ou Ridge</b> or the Pali lookout, depending on energy</span></div>
+          <div class="stop"><span class="t">14:00</span><span><b>Heeia fishpond</b> and <b>Ho'omaluhia Botanical Garden</b></span></div>
+          <div class="stop"><span class="t">17:00</span><span><b>Pu'u Ualaka'a</b> — get to the lookout 30–45 min before sunset</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">3</div>
+        <h3>Day Three — north coast</h3>
+        <div class="sub">A full day. Do not compress this one.</div>
+        <div class="stops">
+          <div class="stop"><span class="t">08:00</span><span><b>Haleiwa</b> — Matsumoto for shave ice, then surf shops and galleries</span></div>
+          <div class="stop"><span class="t">10:00</span><span><b>Laniakea</b> — honu on the sand, 10 feet back</span></div>
+          <div class="stop"><span class="t">12:30</span><span><b>Kualoa Ranch</b> or <b>Byodo-In</b> — pick one, they don't combine well</span></div>
+          <div class="stop"><span class="t">16:00</span><span><b>Kahuku shrimp trucks</b> on the way back</span></div>
+          <div class="stop"><span class="t">19:00</span><span><b>Dinner in Kaimuki</b> — Via Gelato on the way home</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <div>
+        <div class="kicker">Before you go</div>
+        <h2>Watch-outs</h2>
+        <p class="lede">Six things that regularly cost visitors a wasted trip. Most are closures
+          rather than dangers — one is neither.</p>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        <div><b>The Haiku Stairs are illegal — do not go</b><span>Closed since 1987, demolition still tied up in court, and trespassing fines reported up to $1,000. The Wailupe Valley stairs in Manoa give the same ridge view legally.</span></div>
+      </div>
+      <div class="note-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        <div><b>Hanauma Bay is closed Mondays and Tuesdays</b><span>And Diamond Head takes no walk-ins at all. Both catch people every single week.</span></div>
+      </div>
+      <div class="note-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+        <div><b>Poamoho and Kealia trails are closed</b><span>April 2026 landslides left both closed pending engineering assessment. Waimano also took landslide damage with crews working — verify before counting on it.</span></div>
+      </div>
+      <div class="note-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2c1.3 0 1.9-.5 2.5-1"/></svg>
+        <div><b>Kaena Point's trail is still closed</b><span>The Keawaula section reopened December 11, 2026, but the trail remains closed and the area shuts on short notice for high surf — it closed December 7–9.</span></div>
+      </div>
+      <div class="note-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+        <div><b>Moku Iki is closed to public landings</b><span>Only Moku Nui's beach is open, and only below the high-water mark. Expect no facilities of any kind on the islets.</span></div>
+      </div>
+      <div class="note-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+        <div><b>Don't swim at Makapuu Beach</b><span>The shoreline below the lighthouse trail has a dangerous shorebreak that has killed people. The trail itself is the attraction.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="sec-head">
+      <div class="sec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8m0 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 12H2a10 10 0 0 0 20 0h-3"/></svg></div>
+      <div>
+        <div class="kicker">Live status</div>
+        <h2>Open, closed, check first</h2>
+        <p class="lede">Hurricane Lowell left a long cleanup tail through late 2026. Check DLNR's
+          notice page on the morning of any park outing — closures here change weekly.</p>
+      </div>
+    </div>
+    <div class="statuses">
+      <div class="stat"><span class="pill open">Likely open</span><div><b>Nuuanu Pali Lookout</b><span>Reopened after the Sept 7 hurricane closure; trackers reading DLNR notices on Dec 4 list no closure.</span></div></div>
+      <div class="stat"><span class="pill open">Open</span><div><b>Koko Head tramway &amp; botanical garden</b><span>Stairs open 24/7; summit bunker closed since a July 2025 fall; garden free, sunrise to sunset.</span></div></div>
+      <div class="stat"><span class="pill open">Open</span><div><b>Makapuu Point Lighthouse Trail</b><span>Trail and parking open; the adjacent upper lookout had repair closures Oct–Nov 2026, extended by weather.</span></div></div>
+      <div class="stat"><span class="pill warn">Check first</span><div><b>Manoa Falls Trail</b><span>Back to regular hours after spring 2026 maintenance; parking is limited and sometimes closes.</span></div></div>
+      <div class="stat"><span class="pill warn">Partly closed</span><div><b>Kaena Point State Park</b><span>Keawaula section reopened Dec 11, 2026; the trail remains closed and high-surf closures recur.</span></div></div>
+      <div class="stat"><span class="pill warn">Closed to Jan 31</span><div><b>Malakeahana Kahuku section</b><span>Parking lot closed Oct 26, 2026 – Jan 31, 2027 for construction; restrooms open, parking limited.</span></div></div>
+      <div class="stat"><span class="pill shut">Closed</span><div><b>Poamoho &amp; Kealia trails</b><span>Closed after April 2026 landslides, pending engineering assessment.</span></div></div>
+      <div class="stat"><span class="pill shut">Dec 15–18</span><div><b>Waahila Ridge</b><span>Vehicle access closed Dec 15–18, 2026 for pavement work; the trail itself is unaffected.</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <h3>Sources</h3>
+    <div class="srclist">
+      <a href="https://dlnr.hawaii.gov/dsp/parks/oahu/" target="_blank" rel="noopener">DLNR State Parks — Oahu</a>
+      <a href="https://dlnr.hawaii.gov/dsp/important-park-notices/" target="_blank" rel="noopener">DLNR Important Park Notices</a>
+      <a href="https://dlnr.hawaii.gov/dsp/hiking/oahu/" target="_blank" rel="noopener">DLNR Oahu trails</a>
+      <a href="https://home.nps.gov/perl/planyourvisit/basicinfo.htm" target="_blank" rel="noopener">Pearl Harbor National Memorial (NPS)</a>
+      <a href="https://www.pearlharborhistoricsites.org/faq" target="_blank" rel="noopener">Pearl Harbor Historic Sites FAQ</a>
+      <a href="https://www.honolulu.gov/mayor/42nd-annual-honolulu-city-lights-brings-christmas-in-the-country-to-honolulu-hale-on-saturday-december-5/" target="_blank" rel="noopener">Honolulu City Lights (City &amp; County)</a>
+      <a href="https://www.hawaiitheatre.com/upcoming-events/" target="_blank" rel="noopener">Hawaii Theatre Center</a>
+      <a href="https://hawaiicontemporary.org/faqs" target="_blank" rel="noopener">Hawaii Contemporary</a>
+      <a href="https://www.honolulumuseum.org/visit-shangri-la-18xr" target="_blank" rel="noopener">Honolulu Museum of Art — Shangri La</a>
+      <a href="https://matsumotoshaveice.com/" target="_blank" rel="noopener">Matsumoto Shave Ice</a>
+      <a href="https://www.bluenotejazz.com/hawaii/" target="_blank" rel="noopener">Blue Note Hawaii</a>
+      <a href="https://dod.hawaii.gov/hiema/category/disasters/2026-hurricane-lowell/feed/" target="_blank" rel="noopener">Hawaii Emergency Management — Lowell</a>
+    </div>
+    <div class="fine">
+      <span>Prices, hours and closures verified December 2026 — confirm before you travel, and check DLNR's notices page the morning of any park outing.</span>
+      <a class="totop" href="#scenes">Back to top</a>
+    </div>
+  </footer>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip'), cards=document.querySelectorAll('#sceneGrid .card');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      var f=c.dataset.f;
+      cards.forEach(function(card){
+        var show=(f==='all')||card.dataset.vibe.split(' ').indexOf(f)>-1;
+        card.style.display=show?'':'none';
+      });
+    });
+  });
+
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var targets=links.map(function(l){return document.querySelector(l.getAttribute('href'));}).filter(Boolean);
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id);});
+      }
+    });
+  },{rootMargin:'-25% 0px -65% 0px'});
+  targets.forEach(function(t){io.observe(t);});
+
+  var bars=document.querySelectorAll('.bar-fill');
+  bars.forEach(function(b){b.style.width='0%';});
+  var bio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var b=e.target, w=b.getAttribute('data-w');
+        if(w){b.style.width=w;}
+        bio.unobserve(b);
+      }
+    });
+  },{threshold:.2});
+  bars.forEach(function(b){
+    b.setAttribute('data-w',b.style.width);
+    bio.observe(b);
+  });
+})();
+</script>
+</body>
+</html>

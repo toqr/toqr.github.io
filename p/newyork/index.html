@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(#88d8ff 0 68%, #70c86b 68%);
+      font-family: system-ui, sans-serif;
+    }
+
+    .dog {
+      position: relative;
+      width: 290px;
+      height: 290px;
+      filter: drop-shadow(0 12px 8px rgb(0 0 0 / .18));
+    }
+
+    .body {
+      position: absolute;
+      left: 72px;
+      bottom: 35px;
+      width: 170px;
+      height: 128px;
+      border: 5px solid #422818;
+      border-radius: 55% 48% 44% 52%;
+      background: #c98245;
+    }
+
+    .head {
+      position: absolute;
+      z-index: 3;
+      top: 52px;
+      left: 78px;
+      width: 150px;
+      height: 145px;
+      border: 5px solid #422818;
+      border-radius: 48% 48% 44% 44%;
+      background: #d89454;
+    }
+
+    .ear {
+      position: absolute;
+      z-index: 2;
+      top: 38px;
+      width: 68px;
+      height: 105px;
+      border: 5px solid #422818;
+      background: #9b5633;
+    }
+
+    .ear.left { left: 50px; border-radius: 80% 25% 65% 45%; transform: rotate(-18deg); }
+    .ear.right { right: 48px; border-radius: 25% 80% 45% 65%; transform: rotate(18deg); }
+
+    .eye {
+      position: absolute;
+      top: 52px;
+      width: 15px;
+      height: 18px;
+      border-radius: 50%;
+      background: #21130d;
+      box-shadow: inset 4px 3px 0 white;
+    }
+
+    .eye.left { left: 34px; }
+    .eye.right { right: 34px; }
+
+    .muzzle {
+      position: absolute;
+      left: 38px;
+      top: 72px;
+      width: 66px;
+      height: 52px;
+      border-radius: 48%;
+      background: #edbd88;
+    }
+
+    .nose {
+      position: absolute;
+      left: 22px;
+      top: 7px;
+      width: 23px;
+      height: 17px;
+      border-radius: 50% 50% 60% 60%;
+      background: #21130d;
+    }
+
+    .mouth {
+      position: absolute;
+      left: 31px;
+      top: 24px;
+      width: 8px;
+      height: 13px;
+      border-right: 3px solid #422818;
+      border-bottom: 3px solid #422818;
+      border-radius: 0 0 8px 0;
+      transform: rotate(45deg);
+    }
+
+    .tongue {
+      position: absolute;
+      left: 26px;
+      top: 39px;
+      width: 21px;
+      height: 26px;
+      border: 3px solid #422818;
+      border-radius: 5px 5px 12px 12px;
+      background: #ef6e84;
+      animation: pant .7s ease-in-out infinite alternate;
+      transform-origin: top;
+    }
+
+    .leg {
+      position: absolute;
+      z-index: 2;
+      bottom: 13px;
+      width: 42px;
+      height: 75px;
+      border: 5px solid #422818;
+      border-radius: 20px 20px 12px 12px;
+      background: #c98245;
+    }
+
+    .leg.left { left: 91px; }
+    .leg.right { right: 78px; }
+
+    .tail {
+      position: absolute;
+      z-index: 1;
+      right: 13px;
+      bottom: 104px;
+      width: 94px;
+      height: 46px;
+      border: 5px solid #422818;
+      border-left: 0;
+      border-radius: 0 70% 70% 0;
+      background: #c98245;
+      transform-origin: left center;
+      animation: wag .45s ease-in-out infinite alternate;
+    }
+
+    .collar {
+      position: absolute;
+      z-index: 4;
+      top: 188px;
+      left: 95px;
+      width: 119px;
+      height: 18px;
+      border: 4px solid #422818;
+      border-radius: 10px;
+      background: #e84747;
+    }
+
+    .tag {
+      position: absolute;
+      z-index: 5;
+      top: 202px;
+      left: 143px;
+      width: 28px;
+      height: 28px;
+      border: 4px solid #422818;
+      border-radius: 50%;
+      background: gold;
+    }
+
+    @keyframes wag { to { transform: rotate(15deg); } }
+    @keyframes pant { to { transform: scaleY(.75); } }
+  </style>
+</head>
+<body>
+  <div class="dog" role="img" aria-label="A happy cartoon dog">
+    <div class="tail"></div>
+    <div class="body"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="muzzle">
+        <div class="nose"></div>
+        <div class="mouth"></div>
+        <div class="tongue"></div>
+      </div>
+    </div>
+    <div class="collar"></div>
+    <div class="tag"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equine — Interactive 3D Horse Anatomy</title>
+<meta name="description" content="A professionally modeled, anatomically detailed 3D horse built in Blender, rendered interactively with Three.js.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/icons/horse.svg" type="image/svg+xml">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="loading">
+  <div class="loader-ring"></div>
+  <div class="loader-text">
+    <span id="load-label">Saddling the horse…</span>
+    <div class="loader-bar"><div id="load-fill"></div></div>
+    <span id="load-pct">0%</span>
+  </div>
+</div>
+
+<header id="title">
+  <h1>Equine</h1>
+  <p>An anatomically studied horse &mdash; Blender → glTF → WebGL</p>
+</header>
+
+<div id="error" hidden>
+  <div>
+    <h2>Could not start the viewer</h2>
+    <p id="error-msg"></p>
+  </div>
+</div>
+
+<nav id="panel">
+  <section class="group" id="anim-group">
+    <h2>Animation</h2>
+    <div class="btnrow" id="anim-buttons">
+      <button data-anim="Idle"  class="active" title="Standing rest with breathing">Idle</button>
+      <button data-anim="Walk"  title="Four-beat gait, LH→LF→RH→RF">Walk</button>
+      <button data-anim="Trot"  title="Two-beat diagonal gait">Trot</button>
+      <button data-anim="Canter" title="Three-beat gait, left lead">Canter</button>
+      <button data-anim="Look"  title="Look around">Look</button>
+      <button data-anim="HeadLow" title="Lower the head">Head&nbsp;Down</button>
+    </div>
+    <div class="btnrow" id="render-mode">
+      <button id="btn-mesh" class="active" title="Skinned polygon mesh (glTF)">Mesh</button>
+      <button id="btn-splat" title="Gaussian splats — Gaussian-Splat-Lite">Splats</button>
+    </div>
+    <div class="slider-row">
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="0" max="2" step="0.05" value="1">
+      <span id="speed-val">1.0×</span>
+    </div>
+    <div class="btnrow">
+      <button id="btn-play" class="wide active" title="Play / pause">❚❚ Pause</button>
+    </div>
+  </section>
+
+  <section class="group" id="inspect-group">
+    <h2>Inspection</h2>
+    <p class="hint">Click any part of the horse to identify it.</p>
+    <div id="anatomy-card" class="anatomy-card" hidden>
+      <h3 id="anatomy-name"></h3>
+      <p id="anatomy-desc"></p>
+      <p class="fn"><strong>Function:</strong> <span id="anatomy-func"></span></p>
+      <button id="anatomy-close" title="Close">✕</button>
+    </div>
+    <div class="btnrow">
+      <button id="btn-front">Front</button>
+      <button id="btn-left">Left</button>
+      <button id="btn-right">Right</button>
+      <button id="btn-rear">Rear</button>
+    </div>
+    <div class="btnrow">
+      <button id="btn-reset" class="wide">Reset camera</button>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Scene</h2>
+    <div class="slider-row">
+      <label for="sun">Sun</label>
+      <input type="range" id="sun" min="0" max="2" step="0.05" value="1">
+    </div>
+    <div class="slider-row">
+      <label for="env">Ambient</label>
+      <input type="range" id="env" min="0" max="2" step="0.05" value="1">
+    </div>
+    <div class="slider-row">
+      <label for="ground">Grass</label>
+      <input type="range" id="ground" min="0" max="1" step="0.05" value="1">
+    </div>
+    <label class="check-row" for="shadows">
+      <input type="checkbox" id="shadows" checked> Shadows
+    </label>
+  </section>
+</nav>
+
+<button id="panel-toggle" title="Toggle panel">☰</button>
+
+<footer id="stats"><span id="fps"></span></footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/lib/three.module.js",
+    "three/webgpu": "./js/lib/three.webgpu.js",
+    "three/tsl": "./js/lib/three.tsl.js",
+    "three/nodes": "./js/lib/three.nodes.js",
+    "three/addons/": "./js/lib/addons/",
+    "gaussian-splat-lite": "./js/lib/gaussian-splat-lite.module.min.js"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

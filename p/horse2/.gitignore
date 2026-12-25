@@ -1,0 +1,4 @@
+blender/__pycache__/
+*.pyc
+blender/*.blend1
+.zcode-site/

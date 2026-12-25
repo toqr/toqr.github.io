@@ -1,0 +1,60 @@
+# Deploy the repository to GitHub Pages.
+#
+# The horse viewer lives at p/horse2/ and must be reachable at
+# https://<user>.github.io/p/horse2/ — i.e. p/horse2 is a SUBPATH of the
+# Pages site, not its root. The site therefore publishes the repository
+# root, which also keeps the root index.html and any unrelated projects
+# reachable at their existing paths. The viewer is fully static (relative
+# asset paths, vendored libraries — see p/horse2/js/lib/), so the
+# artifact is the repo as-is: no build step.
+#
+# The action's tar excludes only .git and .github; everything else ships,
+# including the dotfile p/horse2/.nojekyll and the root .nojekyll.
+#
+# Alternative — if you ever want p/horse2 to BE the site root (served at
+# https://<user>.github.io/), change one line:
+#     path: ./
+#  → path: p/horse2
+# (the rest of this file stays the same; unrelated root pages would then
+# no longer be served).
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'p/horse2/**'
+      - '.github/workflows/deploy-pages.yml'   # workflow edits redeploy too
+  workflow_dispatch:                            # manual "Run workflow" button
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,6 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/favicon.png">
 	<title>FreeCell</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,6 +190,24 @@
 		.speed-control input::-webkit-slider-thumb:hover {
 			transform: scale(1.1);
 		}
+
+        .home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home-link:hover,
+.home-link:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
 
 		.speed-control input::-moz-range-thumb {
 			width: 18px;
@@ -479,6 +498,7 @@
 <body>
 	<div class="game-container" id="game-container">
 		<div class="top-bar">
+            <a class="home-link" href="/">← Home</a>
 			<div class="stats">
 				<span>Moves: <span id="move-count">0</span></span>
 				<span>Time: <span id="timer">00:00</span></span>
@@ -1449,6 +1469,11 @@
 
 		init();
 	</script>
+    <footer style="text-align:center; padding:20px 0; margin-top:40px;">
+    <a href="/" style="color:inherit; text-decoration:none; opacity:0.7;">
+        ← Home
+    </a>
+</footer>
 </body>
 
 </html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png"><title>FreeCell</title><style>
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+body{min-height:100vh;background:#155c38;color:#f5ecd4;font:600 15px system-ui,sans-serif;padding:8px}
+.group{display:flex;gap:6px;align-items:center;padding:0 8px}
+#speed{display:flex;border:1px solid #d6b36a88;border-radius:9px;overflow:hidden}
+#speed button{border:0;border-radius:0}#speed button[aria-pressed=true]{background:#ffd54a;color:#14201a}
+.label{position:absolute;top:0;font-size:12px;opacity:.85}
+header,#status{row-gap:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:860px;margin:0 auto 10px}
+button,input,header a{font:inherit;color:inherit;background:#0008;border:1px solid #d6b36a88;border-radius:9px;padding:8px 12px;text-decoration:none;cursor:pointer}
+#deal{width:7.5em}label{font-size:12px}label input{display:block;width:90px;padding:0}
+#status{min-height:20px}
+#board{position:relative;max-width:820px;margin:auto}
+.slot,.card{position:absolute;left:0;top:0;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.1)}
+.slot{border:2px dashed #fff6;background:#0002;display:grid;place-items:center;font-size:calc(var(--w)*.5);color:#d6b36a66}
+.card{background:linear-gradient(150deg,#fffdf6,#e9e0c8);color:#18222c;border:1px solid #6d6650;box-shadow:0 -2px 5px #0007;touch-action:none;cursor:grab;transition:transform var(--d,.25s) cubic-bezier(.2,.8,.2,1),box-shadow .2s;font-family:Georgia,serif}
+.card.red{color:#b3202a}
+.card b{position:absolute;left:7%;top:3%;font-size:calc(var(--w)*.25);white-space:nowrap}
+.card i{position:absolute;inset:30% 12% 8%;display:grid;place-items:center;font-style:normal;font-size:calc(var(--w)*.55)}
+.card.court i{border:2px double #a9812f;border-radius:6px;background:linear-gradient(#f4dc9a55,#a9812f33);font-size:calc(var(--w)*.4)}
+.card:hover{box-shadow:0 8px 16px #000b}
+.card.drag{transition:none;box-shadow:0 18px 30px #000c;rotate:3deg}
+.legal{outline:3px dashed #ffd54a}.hint{outline:4px solid #5fe0ff}
+#win{position:fixed;inset:0;display:none;place-content:center;gap:20px;text-align:center;background:#0006;z-index:999}
+#win h1{font:700 clamp(3rem,11vw,6rem) Georgia,serif;color:#ffd54a;text-shadow:0 0 30px #ffb300}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.slot.home{border:2px solid #ffd54a99;color:#ffd54acc}
+
+:root{--bg:#1f6b47;--fg:#fff;--btn:#00000040;--card:#fff;--ink:#1c232b;--red:#c62b39;--line:#c9ced3}
+:root[data-theme=dark]{--bg:#181a1e;--fg:#a9afb8;--btn:#ffffff08;--card:#2a2e34;--ink:#adb3bb;--red:#cc8c86;--line:#4a505a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg)}
+header button,header a,input{background:var(--btn);border-color:#ffffff30}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 -1px 3px #0004;font-family:system-ui,sans-serif}
+.card.red{color:var(--red)}
+.card.court i{border:1px solid var(--line);background:none}
+.card:hover{box-shadow:0 4px 10px #0006}
+[data-theme=dark] .slot{border-color:#58616d;background:#1a1d23;color:#8d97a4}
+[data-theme=dark] .slot.home{border-color:#6f7986}
+[data-theme=dark] #speed button[aria-pressed=true]{background:#9db8e8;color:#121418}
+[data-theme=dark] input{accent-color:#9db8e8}
+[data-theme=dark] .card:hover{filter:brightness(1.12)}
+[data-theme=dark] .legal{outline-color:#e6c86e}[data-theme=dark] .hint{outline-color:#7fd0ff}
+[data-theme=dark] .card b{font-weight:600}
+[data-theme=dark] .card i{opacity:.85}
+[data-theme=dark] .slot{border-color:#3d434d;background:#1d2025;color:#626a76}
+[data-theme=dark] .slot.home{border-color:#4a505a}
+[data-theme=dark] #speed{border-color:#4a505a}
+[data-theme=dark] #speed button[aria-pressed=true]{background:#46536b;color:#d3d9e2}
+[data-theme=dark] input{accent-color:#8a97ad}
+[data-theme=dark] header button,[data-theme=dark] header a,[data-theme=dark] input{border-color:#3d434d}
+[data-theme=dark] .card:hover{filter:brightness(1.08)}
+#win{background:#08090ced;overflow:hidden}
+#fx,#stage{position:absolute;inset:0;pointer-events:none}
+#stage .card{transition:none}
+#panel{position:relative;z-index:200;padding:22px 30px;border-radius:20px;background:#15171cf2;border:1px solid #b9975a88;color:#d8dbe0;box-shadow:0 0 60px #d9a44133;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+#panel p{margin:8px 0}#panel button{color:#e6e8ec;background:#ffffff12;margin-top:8px}
+#win #panel h1{font-size:clamp(2.4rem,8vw,4rem);background:linear-gradient(100deg,#b88a3e 20%,#ffe9b0 45%,#b88a3e 70%) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 3s linear infinite}
+@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes shine{to{background-position:-200%}}
+@media(max-width:600px){#win{place-content:end center;padding:0 8px calc(12px + env(safe-area-inset-bottom,0px))}}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#home{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px 14px;border:1px solid currentColor;border-radius:9px;color:inherit;text-decoration:none;font-size:13px;opacity:.4}
+#home:hover,#home:focus-visible{opacity:1}
+</style></head><body>
+<header><div class="group"><span>Moves <span id="mv">0</span></span><span id="time">00:00</span></div>
+<div class="group"><button id="undo">Undo</button><button id="redo">Redo</button><button id="restart">Restart</button><button id="new">New game</button><button id="theme"></button></div>
+<div class="group"><button id="hint">Hint</button><button id="solve">Auto solve</button></div>
+<div class="group">Solve speed<span id="speed"><button data-ms="450">Slow</button><button data-ms="200">Normal</button><button data-ms="70">Fast</button></span></div>
+<div class="group"><label>Deal #<input id="deal" type="number" min="1" max="1000000"></label><label>Volume<input id="vol" type="range" min="0" max="100" value="60"></label></div></header>
+<div id="status" aria-live="polite"></div><div id="board"></div>
+<a id="home" href="/">Home</a>
+<div id="win"><canvas id="fx"></canvas><div id="stage"></div><div id="panel"><h1>You win!</h1><p id="result"></p><p id="record"></p><button id="again">Play again</button> <button id="close">View table</button></div></div>
+<script>
+/* FreeCell search: weighted best-first. Cards are suit*13+rank (suits ♠♥♦♣).
+   Runs in a Web Worker, on the main thread, or in Node. */
+function fcSolve(start, limit, onProgress, weight = 1) {
+  const red = c => c >= 13 && c < 39, rank = c => c % 13;
+  const fits = (c, on) => red(c) !== red(on) && rank(c) === rank(on) - 1;
+  const t0 = Date.now(), seen = new Set(), heap = [];
+  const push = n => { let i = heap.push(n) - 1; while (i) { const p = (i - 1) >> 1; if (heap[p].p <= n.p) break; heap[i] = heap[p]; i = p; } heap[i] = n; };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1].p < heap[c].p) c++; if (heap[c].p >= last.p) break; heap[i] = heap[c]; i = c; } heap[i] = last; } return top; };
+  const str = a => String.fromCharCode(...a.map(c => c + 48));
+  const key = s => str([...s.x].sort((a, b) => a - b)) + '|' + s.t.map(str).sort().join('|');
+  // Moves are [fromType, from, toType, to, count]; types 0 column, 1 cell, 2 foundation
+  function apply(s, m) {
+    const [a, i, b, j, n] = m;
+    const cards = a === 0 ? s.t[i].splice(s.t[i].length - n) : [s.x[i]];
+    if (a === 1) s.x[i] = -1;
+    if (b === 0) s.t[j].push(...cards); else if (b === 1) s.x[j] = cards[0]; else s.f[j]++;
+  }
+  // Only moves a card when nothing could ever need it, so no solution is lost
+  function autoplay(s, path) {
+    const safe = c => { const k = c / 13 | 0, r = rank(c); if (s.f[k] !== r) return false; const o = (k === 1 || k === 2) ? [0, 3] : [1, 2]; return r <= 1 || (s.f[o[0]] >= r && s.f[o[1]] >= r); };
+    for (let again = true; again;) {
+      again = false;
+      for (let a = 0; a < 2; a++) for (let i = 0; i < (a ? 4 : 8); i++) {
+        const c = a ? s.x[i] : s.t[i][s.t[i].length - 1];
+        if (c === undefined || c < 0 || !safe(c)) continue;
+        const m = [a, i, 2, c / 13 | 0, 1]; apply(s, m); path.push(m); again = true;
+      }
+    }
+  }
+  function score(s) {
+    let h = 2 * (52 - s.f[0] - s.f[1] - s.f[2] - s.f[3]);
+    for (const col of s.t) {
+      if (!col.length) { h -= 4; continue; }
+      let low = 13;
+      for (let i = 0; i < col.length; i++) {
+        const c = col[i];
+        if (rank(c) > low) h += 1; else low = rank(c);
+        if (i && !fits(c, col[i - 1])) h += 1;
+        if (rank(c) === s.f[c / 13 | 0]) h += col.length - 1 - i;
+      }
+    }
+    for (const c of s.x) if (c >= 0) h += 3;
+    return h;
+  }
+  function moves(s) {
+    const out = [], cell = s.x.indexOf(-1), empty = s.t.findIndex(c => !c.length);
+    const free = s.x.filter(c => c < 0).length, cols = s.t.filter(c => !c.length).length;
+    for (let i = 0; i < 8; i++) {
+      const col = s.t[i], len = col.length; if (!len) continue;
+      const top = col[len - 1];
+      if (rank(top) === s.f[top / 13 | 0]) out.push([0, i, 2, top / 13 | 0, 1]);
+      for (let n = 1; n <= len; n++) {
+        const c = col[len - n];
+        if (n > 1 && !fits(col[len - n + 1], c)) break;
+        for (let j = 0; j < 8; j++) {
+          const d = s.t[j];
+          if (i === j) continue;
+          if (d.length) { if (fits(c, d[d.length - 1]) && n <= (free + 1) * 2 ** cols) out.push([0, i, 0, j, n]); }
+          else if (j === empty && n < len && n <= (free + 1) * 2 ** (cols - 1)) out.push([0, i, 0, j, n]);
+        }
+      }
+      if (cell >= 0) out.push([0, i, 1, cell, 1]);
+    }
+    for (let i = 0; i < 4; i++) {
+      const c = s.x[i]; if (c < 0) continue;
+      if (rank(c) === s.f[c / 13 | 0]) out.push([1, i, 2, c / 13 | 0, 1]);
+      for (let j = 0; j < 8; j++) { const d = s.t[j]; if (d.length ? fits(c, d[d.length - 1]) : j === empty) out.push([1, i, 0, j, 1]); }
+    }
+    return out;
+  }
+  const copy = s => ({ t: s.t.map(c => c.slice()), x: s.x.slice(), f: s.f.slice() });
+  const done = s => s.f[0] + s.f[1] + s.f[2] + s.f[3] === 52;
+  const result = (status, node) => { const path = []; for (; node; node = node.prev) path.unshift(...node.m); return { status, path, explored, ms: Date.now() - t0 }; };
+  let explored = 0;
+  const root = { s: copy(start), m: [], prev: null, g: 0, p: 0 };
+  autoplay(root.s, root.m); seen.add(key(root.s)); push(root);
+  if (done(root.s)) return result('solved', root);
+  while (heap.length) {
+    const node = pop();
+    if (++explored % 2000 === 0 && onProgress) onProgress({ explored, depth: node.g, ms: Date.now() - t0 });
+    for (const m of moves(node.s)) {
+      const s = copy(node.s), path = [m]; apply(s, m); autoplay(s, path);
+      const k = key(s); if (seen.has(k)) continue; seen.add(k);
+      const next = { s, m: path, prev: node, g: node.g + 1, p: score(s) + weight * (node.g + 1) };
+      if (done(s)) return result('solved', next);
+      push(next);
+    }
+    if (seen.size > limit) return { status: 'limit', path: [], explored, ms: Date.now() - t0 };
+  }
+  return { status: 'unsolvable', path: [], explored, ms: Date.now() - t0 };
+}
+function fcBest(start, limit, onProgress) {
+  let r = fcSolve(start, limit, onProgress, 1);
+  if (r.status === 'unsolvable') return r;
+  const other = fcSolve(start, r.status === 'solved' ? 40000 : limit, onProgress, 1.6);
+  return other.status === 'solved' && (r.status !== 'solved' || other.path.length < r.path.length) ? other : r;
+}
+// Microsoft-compatible numbered deals
+function fcDeal(n) {
+  let seed = n, left = 52; const deck = [...Array(52).keys()], cols = [[], [], [], [], [], [], [], []];
+  for (let i = 0; i < 52; i++) {
+    seed = Number((BigInt(seed) * 214013n + 2531011n) % 2147483648n);
+    const j = (seed >> 16) % left, c = deck[j]; deck[j] = deck[--left];
+    cols[i % 8].push([3, 2, 1, 0][c % 4] * 13 + (c >> 2));
+  }
+  return cols;
+}
+if (typeof module !== 'undefined') module.exports = { fcSolve, fcDeal };
+
+</script>
+<script>
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;document.getElementById('theme').textContent=t==='dark'?'Light mode':'Dark mode';}
+let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+try{theme=localStorage.getItem('freecell-theme')||theme;}catch(e){}
+setTheme(theme);
+document.getElementById('theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('freecell-theme',t);}catch(e){}};
+const $=id=>document.getElementById(id), board=$('board'), SUIT='♠♥♦♣', RANK=['A',2,3,4,5,6,7,8,9,10,'J','Q','K'], KEY='freecell-v3';
+const red=c=>c>=13&&c<39, stacks=(c,d)=>red(c)!==red(d)&&c%13===d%13-1;
+let S, hist=[], redo=[], deal=1, start=0, gen=0, worker=null, pending=null, running=false, drag=null, G={}, lastTap={};
+const slots=[...Array(16)].map((_,i)=>{const e=board.appendChild(document.createElement('div'));e.className='slot';e.textContent=i>=4&&i<8?SUIT[i-4]:'';return e;});
+const cards=[...Array(52)].map((_,c)=>{const e=board.appendChild(document.createElement('div')),r=RANK[c%13],s=SUIT[c/13|0];e.className='card'+(red(c)?' red':'')+(c%13>9?' court':'');e.innerHTML=`<b>${r}${s}</b><i>${c%13>9?r:''}${s}</i>`;e.dataset.c=c;e.onpointerdown=ev=>grab(ev,c);return e;});
+const labels=['Free cells','Foundations'].map(t=>{const e=board.appendChild(document.createElement('div'));e.className='label';e.textContent=t;return e;});
+slots.slice(4,8).forEach(e=>e.classList.add('home'));
+const say=t=>$('status').textContent=t;
+function place(e,x,y,z){const v=`translate(${x}px, ${y}px)`;if(e.style.transform!==v){e.style.zIndex=200+z;clearTimeout(e.tm);e.tm=setTimeout(()=>e.style.zIndex=e.z,300);e.style.transform=v;}else e.style.zIndex=z;e.z=z;}
+function layout(){
+  const W=board.clientWidth,g=Math.max(3,W*.012),w=Math.min(88,(W-10*g)/8),h=w*1.4,left=(W-8*w-10*g)/2,X=i=>left+i*(w+g)+(i>3?3*g:0),top=20,ty=top+h+22,step=h*.3;
+  G={w,h,g,left,ty,top,X};board.style.setProperty('--w',w+'px');board.style.setProperty('--h',h+'px');
+  labels.forEach((e,i)=>e.style.left=X(i*4)+'px');
+  slots.forEach((e,i)=>e.style.transform=`translate(${X(i%8)}px,${i<8?top:ty}px)`);
+  S.t.forEach((col,i)=>col.forEach((c,k)=>place(cards[c],X(i),ty+k*step,k+1)));
+  S.x.forEach((c,i)=>c>=0&&place(cards[c],X(i),top,1));
+  S.f.forEach((n,s)=>{for(let r=0;r<n;r++)place(cards[s*13+r],X(4+s),top,r+1);});
+  board.style.height=ty+h+step*Math.max(6,...S.t.map(c=>c.length))+'px';
+  $('mv').textContent=S.moves;document.querySelectorAll('.legal,.hint').forEach(e=>e.classList.remove('legal','hint'));
+}
+const snap=()=>JSON.stringify(S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,deal,el:Date.now()-start,hist:hist.slice(-200)}));}catch(e){}}
+// Sound is synthesized: filtered noise for card flicks, soft bells for foundations and the fanfare
+let actx, echo;
+function audio(){
+  if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)();echo=actx.createDelay();echo.delayTime.value=.19;const fb=actx.createGain();fb.gain.value=.3;echo.connect(fb).connect(echo);echo.connect(actx.destination);}
+  actx.resume();return actx;
+}
+function play(src,at,dur,level,wet){
+  const v=$('vol').value/100;if(!v)return;const a=audio(),g=a.createGain(),t=a.currentTime+at;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level*v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  src.connect(g);g.connect(a.destination);if(wet)g.connect(echo);src.start(t);src.stop(t+dur+.05);
+}
+function bell(f,at=0,dur=.6,level=.12,wet){[[1,1],[2,.25],[3.01,.08]].forEach(([m,l])=>{if(!$('vol').value*1)return;const o=audio().createOscillator();o.frequency.value=f*m;play(o,at,dur/m**.5,level*l,wet);});}
+function flick(freq,level=.35,dur=.07){
+  if(!$('vol').value*1)return;const a=audio(),b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;
+  const s=a.createBufferSource(),f=a.createBiquadFilter();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;s.connect(f);
+  const link={connect:x=>f.connect(x),start:t=>s.start(t),stop:t=>s.stop(t)};play(link,0,dur,level);
+}
+const NOTES=[392,440,523,587,659,784,880,1047,1175,1319,1568,1760,2093];
+const sfx={card:()=>flick(2100),undo:()=>flick(900),bad:()=>bell(147,0,.25,.15),home:r=>{flick(2600,.2);bell(NOTES[r],0,.5,.09);},
+  win:()=>{[392,523,659,784].forEach((f,i)=>bell(f,i*.13,.5,.14,true));[131,523,659,784,1047].forEach(f=>bell(f,.62,2.2,.09,true));[1319,1568,2093].forEach((f,i)=>bell(f,1.1+i*.11,.9,.05,true));}};
+const won=()=>S.f.every(n=>n===13);
+let show=0;
+const clock=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function stopShow(){cancelAnimationFrame(show);$('stage').textContent='';$('win').style.display='none';}
+function startShow(){
+  stopShow();$('win').style.display='grid';
+  const secs=(Date.now()-start)/1000|0;$('result').textContent=`Deal #${deal}: ${clock(secs)}, ${S.moves} moves`;
+  let note='Finished with Auto solve, so no record saved.';
+  if(!S.auto)try{const b=JSON.parse(localStorage.getItem('freecell-best'))||{t:1e9,m:1e9},n={t:Math.min(b.t,secs),m:Math.min(b.m,S.moves)};localStorage.setItem('freecell-best',JSON.stringify(n));note=`${secs<b.t?'New best time! ':''}Best: ${clock(n.t)}, fewest moves: ${n.m}`;}catch(e){note='';}
+  $('record').textContent=note;sfx.win();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  // All 52 cards fly from the foundations into a ring, then a beating heart, then a vortex
+  const cv=$('fx'),x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,stage=$('stage'),r=board.getBoundingClientRect();
+  const w=Math.min(64,W*.11),h=w*1.4;stage.style.setProperty('--w',w+'px');stage.style.setProperty('--h',h+'px');
+  const deck=cards.map((e,i)=>{const n=stage.appendChild(e.cloneNode(true));n.classList.remove('hint','legal','drag');n.style.cssText='';const c={n,x:r.left+G.X(4+(i/13|0))+G.w/2,y:r.top+G.top+G.h/2,a:0,s:1};n.style.transform=`translate(${c.x-w/2}px,${c.y-h/2}px)`;return c;});
+  let sparks=[],first=null,next=0;const cy=W<600?H*.36:H/2;
+  const frame=ms=>{
+    first??=ms;const t=(ms-first)/1000,phase=(t/5|0)%3;
+    deck.forEach((c,i)=>{
+      if(t<i*.025)return;const u=i/52,q0=u*6.2832;let X,Y,A,Z=1,q;
+      if(phase===0){q=q0+t*.9;X=Math.cos(q)*Math.min(W*.42,430);Y=Math.sin(q)*Math.min(H*(W<600?.3:.37),300)+Math.sin(q*4+t*3)*14;Z=1+.28*Math.sin(q);A=Math.cos(q)*18;}
+      else if(phase===1){q=q0+t*.2;const k=Math.min(W/36,H/33)*(1+.035*Math.sin(t*7));X=16*Math.sin(q)**3*k;Y=-(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q)+2)*k;A=Math.sin(q)*22;}
+      else{const d=.35+.65*u;q=i*.48+t*(1.5-u);X=Math.cos(q)*d*Math.min(W*.46,520);Y=Math.sin(q)*d*Math.min(H*(W<600?.32:.44),360);Z=.6+.65*u;A=q*57.3+90;}
+      c.x+=(W/2+X-c.x)*.08;c.y+=(cy+Y-c.y)*.08;c.s+=(Z-c.s)*.08;c.a+=((((A-c.a)%360)+540)%360-180)*.1;
+      c.n.style.transform=`translate(${c.x-w/2}px,${c.y-h/2}px) rotate(${c.a}deg) scale(${c.s})`;c.n.style.zIndex=c.s*100|0;
+    });
+    if(t>next){next=t+.6;const px=W*(.1+Math.random()*.8),py=H*(.08+Math.random()*.5),hue=Math.random()*360;for(let i=0;i<80;i++){const a=Math.random()*6.2832,v=1+Math.random()*5;sparks.push({x:px,y:py,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,hue});}if(t>2)flick(350,.12,.25);}
+    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    sparks=sparks.filter(p=>(p.l-=.014)>0);
+    for(const p of sparks){p.u*=.975;p.v=p.v*.975+.05;p.x+=p.u;p.y+=p.v;x.fillStyle=`hsla(${p.hue},75%,66%,${p.l})`;x.beginPath();x.arc(p.x,p.y,2.3,0,6.3);x.fill();}
+    show=requestAnimationFrame(frame);
+  };
+  show=requestAnimationFrame(frame);
+}
+function update(){layout();save();if(won())startShow();else stopShow();}
+// A move is [fromZone, from, toZone, to, count]; zones: 0 column, 1 free cell, 2 foundation
+function legal(c,n,z,j){
+  if(z){return n===1&&(z===1?S.x[j]<0:(c/13|0)===j&&S.f[j]===c%13);}
+  const d=S.t[j],free=S.x.filter(v=>v<0).length,empty=S.t.filter(v=>!v.length).length-(d.length?0:1);
+  return (!d.length||stacks(c,d[d.length-1]))&&n<=(free+1)*2**Math.max(0,empty);
+}
+function commit([a,i,b,j,n]){
+  hist.push(snap());redo=[];const moved=a?[S.x[i]]:S.t[i].splice(-n);if(a)S.x[i]=-1;
+  if(b===0)S.t[j].push(...moved);else if(b===1)S.x[j]=moved[0];else S.f[j]++;
+  S.moves++;if(b===2)sfx.home(S.f[j]-1);else sfx.card();update();
+}
+function cancel(){gen++;if(worker){worker.terminate();worker=null;}if(pending){pending(null);pending=null;}running=false;$('solve').textContent='Auto solve';say('');board.style.removeProperty('--d');}
+function where(c){for(let i=0;i<8;i++){const k=S.t[i].indexOf(c);if(k>=0)return[0,i,S.t[i].slice(k)];}const i=S.x.indexOf(c);return i>=0?[1,i,[c]]:null;}
+function grab(ev,c){
+  const w=where(c);if(!w||drag||ev.button>0)return;const[a,i,run]=w;
+  if(run.some((v,k)=>k&&!stacks(v,run[k-1])))return;
+  ev.preventDefault();cancel();layout();
+  drag={c,a,i,run,x:ev.clientX,y:ev.clientY,base:run.map(v=>cards[v].style.transform.match(/-?[\d.]+/g).map(Number)),moved:false};
+  for(let j=0;j<8;j++){if(legal(c,run.length,0,j))(S.t[j].length?cards[S.t[j][S.t[j].length-1]]:slots[8+j]).classList.add('legal');for(const z of[1,2])if(j<4&&legal(c,run.length,z,j))slots[(z-1)*4+j].classList.add('legal');}
+}
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(!drag.moved)return;
+  drag.run.forEach((v,k)=>{const el=cards[v],[x,y]=drag.base[k];el.classList.add('drag');el.style.zIndex=500+k;el.style.transform=`translate(${x+dx}px, ${y+dy}px)`;});});
+function drop(e){
+  if(!drag)return;const d=drag,{c,a,i,run}=d,n=run.length;drag=null;run.forEach(v=>cards[v].classList.remove('drag'));
+  if(e.type==='pointercancel')return layout();
+  if(!d.moved){
+    const again=lastTap.c===c&&Date.now()-lastTap.t<400;lastTap={c,t:Date.now()};layout();
+    if(again&&n===1){const s=c/13|0,free=S.x.indexOf(-1);if(legal(c,1,2,s))commit([a,i,2,s,1]);else if(!a&&free>=0)commit([a,i,1,free,1]);}
+    return;
+  }
+  const px=d.base[0][0]+e.clientX-d.x+G.w/2,py=d.base[0][1]+e.clientY-d.y+G.h/2;
+  let j=0,z=0;for(let k=1;k<8;k++)if(Math.abs(px-G.X(k)-G.w/2)<Math.abs(px-G.X(j)-G.w/2))j=k;
+  if(py<G.ty){z=j<4?1:2;if(z===2)j=c/13|0;}
+  if(legal(c,n,z,j))commit([a,i,z,j,n]);else{sfx.bad();layout();}
+}
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+function load(state,el=0){cancel();S=JSON.parse(state);redo=[];start=Date.now()-el;$('deal').value=deal;update();}
+function newGame(n){
+  deal=n||1+Math.floor(Math.random()*1e6);hist=[];
+  cards.forEach(e=>{e.style.transition='none';e.style.transform=`translate(${board.clientWidth/2}px, ${innerHeight}px)`;});board.offsetWidth;
+  cards.forEach(e=>e.style.transition='');S={t:fcDeal(deal),x:[-1,-1,-1,-1],f:[0,0,0,0],moves:0};
+  S.t.flat().forEach((c,k)=>cards[c].style.transitionDelay=k*12+'ms');load(snap());setTimeout(()=>cards.forEach(e=>e.style.transitionDelay=''),1000);
+}
+function solve(){
+  const pos={t:S.t,x:S.x,f:S.f};say('Searching…');
+  return new Promise(res=>{
+    pending=res;
+    const done=r=>{if(pending!==res)return;if(worker){worker.terminate();worker=null;}pending=null;res(r);};
+    const fallback=()=>setTimeout(()=>pending===res&&done(fcBest(pos,40000)),50);
+    try{
+      worker=new Worker(URL.createObjectURL(new Blob([`${fcSolve}\n${fcBest}\nonmessage=e=>postMessage({r:fcBest(e.data,300000,p=>postMessage({p}))})`],{type:'text/javascript'})));
+      worker.onmessage=({data:{p,r}})=>p?say(`Searching: ${p.explored.toLocaleString()} positions, ${(p.ms/1000).toFixed(1)}s`):done(r);
+      worker.onerror=()=>{worker.terminate();worker=null;fallback();};worker.postMessage(pos);
+    }catch(e){fallback();}
+  });
+}
+const fail=r=>r.status==='unsolvable'?'No solution from here. Try Undo or Restart.':'Search limit reached. This position may still be solvable.';
+$('solve').onclick=async()=>{
+  if(running||pending){cancel();return;}
+  $('solve').textContent='Stop';const r=await solve();if(!r)return;
+  if(r.status!=='solved'){cancel();say(fail(r));return;}
+  S.auto=1;running=true;const g=gen,total=r.path.length;
+  for(let k=0;k<total;k++){
+    if(g!==gen)return;
+    board.style.setProperty('--d',Math.min(280,speed*.75)+'ms');commit(r.path[k]);say(`Move ${k+1} of ${total}`);
+    await new Promise(o=>setTimeout(o,speed));
+  }
+  if(g===gen){cancel();say(`Solved in ${total} moves.`);}
+};
+let speed=200;try{const v=+localStorage.getItem('freecell-speed2');if([450,200,70].includes(v))speed=v;}catch(e){}
+const marks=()=>document.querySelectorAll('#speed button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.ms===speed));
+$('speed').onclick=e=>{if(!e.target.dataset.ms)return;speed=+e.target.dataset.ms;marks();try{localStorage.setItem('freecell-speed2',speed);}catch(x){}};marks();
+$('hint').onclick=async()=>{
+  cancel();const r=await solve();if(!r)return;if(!r.path.length){say(fail(r));return;}
+  const[a,i,b,j,n]=r.path[0],c=a?S.x[i]:S.t[i][S.t[i].length-n];layout();
+  say(`Move ${RANK[c%13]}${SUIT[c/13|0]} to ${b===0?'column '+(j+1):b===1?'a free cell':'its foundation'}.`);
+  cards[c].classList.add('hint');(b===0?(S.t[j].length?cards[S.t[j][S.t[j].length-1]]:slots[8+j]):slots[(b-1)*4+j]).classList.add('hint');
+};
+function travel(from,to){if(!from.length)return;cancel();to.push(snap());S=JSON.parse(from.pop());sfx.undo();update();}
+$('undo').onclick=()=>travel(hist,redo);$('redo').onclick=()=>travel(redo,hist);
+$('restart').onclick=()=>{const first={t:fcDeal(deal),x:[-1,-1,-1,-1],f:[0,0,0,0],moves:0};hist=[];load(JSON.stringify(first));};
+$('close').onclick=stopShow;
+$('new').onclick=$('again').onclick=()=>newGame();
+$('deal').onchange=e=>{const n=+e.target.value;if(Number.isInteger(n)&&n>0&&n<=1e6)newGame(n);};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey)return;const id={u:'undo',z:'undo',y:'redo',h:'hint',n:'new',s:'solve'}[e.key.toLowerCase()];if(id)$(id).click();if(e.key==='Escape'){cancel();stopShow();}});
+setInterval(()=>{if(!S||won())return;const s=(Date.now()-start)/1000|0;$('time').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},500);
+addEventListener('resize',()=>S&&layout());
+try{const v=JSON.parse(localStorage.getItem(KEY)),s=v.S,all=[...s.t.flat(),...s.x.filter(c=>c>=0)];s.f.forEach((n,k)=>{for(let r=0;r<n;r++)all.push(k*13+r);});if(all.length!==52||new Set(all).size!==52)throw 0;deal=v.deal;hist=v.hist;load(JSON.stringify(s),v.el);}catch(e){newGame();}
+</script></body></html>

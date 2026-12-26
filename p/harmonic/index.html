@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harmonic Bench</title>
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="description" content="Watch spinning harmonics draw a wave — then hear it." />
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --bg: #0c0d0f;
+  --bg-elevated: #141518;
+  --bg-subtle: #1c1d22;
+  --fg: #eceae6;
+  --fg-muted: #9a9b9f;
+  --fg-subtle: #6e7076;
+  --border: color-mix(in oklab, var(--fg) 12%, transparent);
+  --border-strong: color-mix(in oklab, var(--fg) 22%, transparent);
+  --accent: #7a9e9f;
+  --accent-fg: #0c0d0f;
+  --trace: #d4c5a9;
+  --ok: #6a9a7a;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --motion-quick: 150ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100%;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto minmax(520px, 62vh) auto;
+  overflow: auto;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  min-width: 0;
+}
+
+.brand-mark-svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  padding: 6px 12px;
+  border: 1px solid color-mix(in oklab, var(--ok) 45%, var(--border));
+  border-radius: 999px;
+  background: var(--bg-elevated);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ok) 25%, transparent);
+  animation: pulse 1.6s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--ok) 0%, transparent);
+  }
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: minmax(260px, 1fr) minmax(180px, 220px);
+  gap: 12px;
+  min-height: 0;
+  padding: 4px 24px 8px;
+}
+
+.panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 16px 0;
+  flex: 0 0 auto;
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.panel-note {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg);
+  text-align: left;
+}
+
+.algo {
+  display: flex;
+  gap: 6px;
+  flex: 1 1 auto;
+  padding: 0;
+  min-width: 0;
+}
+
+.algo-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  font: 500 12px/1 var(--font-body);
+  padding: 7px 10px;
+  border-radius: 999px;
+  min-height: 32px;
+}
+
+.algo-btn:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.algo-btn.active {
+  color: var(--accent-fg);
+  background: var(--trace);
+  border-color: var(--trace);
+}
+
+.panel canvas {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: block;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.fm-simple .spec-row {
+  grid-template-columns: 1.05fr 0.95fr 1fr;
+}
+
+.spec-cell {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.fm-mode .stage {
+  grid-template-rows: minmax(0, 1fr) 268px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.dock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.text-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 600 14px/1 var(--font-body);
+}
+
+.text-btn:hover,
+.text-btn.active {
+  border-color: var(--trace);
+  color: var(--trace);
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fm-mode .sliders {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 4px;
+}
+
+.key {
+  appearance: none;
+  min-height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--fg);
+  color: var(--accent-fg);
+  font: 600 12px/1 var(--font-body);
+}
+
+.key.black {
+  background: #1a1c20;
+  color: var(--fg);
+}
+
+.key:hover {
+  filter: brightness(1.08);
+}
+
+.dock-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.waves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.play {
+  appearance: none;
+  border: 0;
+  background: var(--fg);
+  color: var(--accent-fg);
+  font: 600 16px/1 var(--font-body);
+  min-height: 52px;
+  min-width: 148px;
+  padding: 0 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.play:hover {
+  background: color-mix(in oklab, var(--fg) 88%, var(--accent));
+}
+
+.play[aria-pressed="true"] {
+  background: var(--ok);
+  color: #06110a;
+}
+
+.play-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 10px;
+  min-height: 52px;
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.chip-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chip-note {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+}
+
+.chip.active {
+  background: color-mix(in oklab, var(--trace) 16%, var(--bg-elevated));
+  border-color: var(--trace);
+}
+
+.chip.active .chip-name {
+  color: var(--trace);
+}
+
+.pitch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pitch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.freq-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.pitch output {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pitch-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--fg-subtle);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--bg-subtle);
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+    grid-template-rows: auto auto minmax(560px, 78vh) auto;
+  }
+
+  .top,
+  .stage,
+  .dock,
+  .lessons {
+  min-width: 0;
+}
+
+.row-name {
+  margin: 0;
+  padding: 0 24px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.picks {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .pick-result {
+    margin-left: 16px;
+    margin-right: 16px;
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .stage {
+    grid-template-rows: minmax(240px, 1fr) 160px;
+  }
+
+  .fm-simple .spec-row {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(120px, 1fr));
+  }
+
+  .fm-mode .stage {
+    grid-template-rows: minmax(200px, 1fr) 420px;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .panel-note {
+    text-align: left;
+  }
+
+  .dock,
+  .fm-mode .dock {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-bottom: 20px;
+  }
+
+  .sliders,
+  .fm-mode .sliders {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .keys {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .play {
+    width: 100%;
+  }
+
+  .waves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chip {
+    min-height: 48px;
+  }
+}
+
+.picks {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 24px 8px;
+  scrollbar-width: thin;
+}
+
+.pick {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.pick-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pick-hint {
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+.pick:hover {
+  border-color: var(--border-strong);
+}
+
+.pick.active {
+  border-color: var(--trace);
+  background: color-mix(in oklab, var(--trace) 16%, var(--bg-elevated));
+}
+
+.pick.active .pick-label {
+  color: var(--trace);
+}
+
+.pick-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin: 0 24px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  max-height: 148px;
+  overflow: auto;
+}
+
+.pick-result[hidden] {
+  display: none !important;
+}
+
+.pick-result p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.pick-pics {
+  display: flex;
+  gap: 8px;
+}
+
+.pick-pics img {
+  height: 112px;
+  width: auto;
+  max-width: 280px;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0c0d0f;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+</style>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="top">
+        <div class="brand">
+          <svg class="brand-mark-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.08" />
+            <path
+              d="M4 18 C8 8, 12 8, 16 18 S24 28, 28 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="brand-copy">
+            <span class="brand-mark">Harmonic Bench</span>
+            <span class="brand-sub">Pick a sound, then press Hear it</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="status" id="status" data-on="false" hidden>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text"></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="lessons">
+        <p class="row-name">Lessons</p>
+        <nav class="picks" id="picks" aria-label="Lessons"></nav>
+        <div class="pick-result" id="pick-result" hidden>
+          <p id="pick-text"></p>
+          <div class="pick-pics" id="pick-pics"></div>
+        </div>
+      </div>
+
+      <main class="stage">
+        <section class="panel machine-panel">
+          <div class="panel-head">
+            <span class="kicker">Wave</span>
+            <span class="panel-note" id="machine-note">One pure tone. Press a sound, then Hear it.</span>
+          </div>
+          <canvas id="c-machine" aria-label="Harmonic epicycles drawing a wave"></canvas>
+        </section>
+        <section class="panel bars-panel">
+          <div class="panel-head">
+            <span class="kicker" id="bar-kicker">Tones</span>
+            <div class="algo" id="algo" hidden>
+              <button type="button" class="algo-btn active" data-cm="1:1">All tones</button>
+              <button type="button" class="algo-btn" data-cm="1:2">Hollow</button>
+              <button type="button" class="algo-btn" data-cm="2:1">Octave</button>
+              <button type="button" class="algo-btn" data-cm="1:√2">Clang</button>
+            </div>
+            <span class="panel-note" id="bar-note">Just the pitch you chose.</span>
+          </div>
+          <div class="spec-row" id="spec-row">
+            <div class="spec-cell" id="bessel-cell" hidden>
+              <canvas id="c-bessel" aria-label="Bessel functions of the modulation index"></canvas>
+            </div>
+            <div class="spec-cell" id="water-cell" hidden>
+              <canvas id="c-water" aria-label="Sideband amplitude versus modulation index"></canvas>
+            </div>
+            <div class="spec-cell">
+              <canvas id="c-bars" aria-label="Spectrum"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dock">
+        <div class="dock-row">
+          <button class="play" id="play" type="button" aria-pressed="false">
+            <svg class="play-icon" id="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 10v4h3l4 4V6L7 10H4zm13.5 2a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zm-2.4-7.2v1.6a7.5 7.5 0 0 1 0 11.2v1.6a9 9 0 0 0 0-14.4z"
+                fill="currentColor"
+              />
+            </svg>
+            <span id="play-label">Hear it</span>
+          </button>
+          <button type="button" class="text-btn" id="act-scale">Scale</button>
+          <button type="button" class="text-btn" id="act-arp">Arpeggio</button>
+          <button type="button" class="text-btn" id="act-glide">Glide</button>
+          <button type="button" class="text-btn" id="act-wobble" aria-pressed="false">Wobble</button>
+          <button type="button" class="text-btn" id="act-save">Save</button>
+        </div>
+
+        <p class="dock-label">Sounds</p>
+        <div class="waves" role="group" aria-label="Sounds">
+          <button type="button" class="chip active" data-wave="sine"><span class="chip-name">Sine</span><span class="chip-note">pure</span></button>
+          <button type="button" class="chip" data-wave="triangle"><span class="chip-name">Triangle</span><span class="chip-note">soft</span></button>
+          <button type="button" class="chip" data-wave="square"><span class="chip-name">Square</span><span class="chip-note">odd</span></button>
+          <button type="button" class="chip" data-wave="sawtooth"><span class="chip-name">Saw</span><span class="chip-note">bright</span></button>
+          <button type="button" class="chip" data-wave="pulse"><span class="chip-name">Pulse</span><span class="chip-note">thin</span></button>
+          <button type="button" class="chip" data-wave="organ"><span class="chip-name">Organ</span><span class="chip-note">pipes</span></button>
+          <button type="button" class="chip" data-wave="brass"><span class="chip-name">Brass</span><span class="chip-note">horn</span></button>
+          <button type="button" class="chip" data-wave="flute"><span class="chip-name">Flute</span><span class="chip-note">air</span></button>
+          <button type="button" class="chip" data-wave="strings"><span class="chip-name">Strings</span><span class="chip-note">wide</span></button>
+          <button type="button" class="chip" data-wave="bell"><span class="chip-name">Bell</span><span class="chip-note">ring</span></button>
+          <button type="button" class="chip" data-wave="noise"><span class="chip-name">Noise</span><span class="chip-note">hiss</span></button>
+          <button type="button" class="chip" data-wave="drum"><span class="chip-name">Drum</span><span class="chip-note">hit</span></button>
+          <button type="button" class="chip" data-wave="fm"><span class="chip-name">FM</span><span class="chip-note">wobble</span></button>
+        </div>
+
+        <div class="sliders">
+          <label class="pitch">
+            <span class="pitch-top"><span class="freq-label">Pitch</span><output id="freq-out" for="freq">220 Hz</output></span>
+            <input id="freq" type="range" min="110" max="660" step="1" value="220" />
+            <span class="pitch-ends"><span>low</span><span>high</span></span>
+          </label>
+          <label class="pitch" id="tones-wrap" hidden>
+            <span class="pitch-top"><span class="freq-label">How many</span><output id="tones-out" for="tones">8</output></span>
+            <input id="tones" type="range" min="1" max="24" step="1" value="8" />
+            <span class="pitch-ends"><span>few</span><span>many</span></span>
+          </label>
+          <label class="pitch">
+            <span class="pitch-top"><span class="freq-label">Bright</span><output id="bright-out" for="bright">open</output></span>
+            <input id="bright" type="range" min="200" max="8000" step="20" value="8000" />
+            <span class="pitch-ends"><span>dark</span><span>open</span></span>
+          </label>
+          <label class="pitch">
+            <span class="pitch-top"><span class="freq-label">Grit</span><output id="grit-out" for="grit">clean</output></span>
+            <input id="grit" type="range" min="0" max="100" step="1" value="0" />
+            <span class="pitch-ends"><span>clean</span><span>crunch</span></span>
+          </label>
+          <label class="pitch" id="index-wrap" hidden>
+            <span class="pitch-top"><span class="freq-label">Strength</span><output id="index-out" for="index">1.6</output></span>
+            <input id="index" type="range" min="0" max="6" step="0.05" value="1.6" />
+            <span class="pitch-ends"><span>plain</span><span>harsh</span></span>
+          </label>
+        </div>
+
+        <div class="keys" id="keys" role="group" aria-label="Keyboard"></div>
+      </footer>
+    </div>
+
+    <script>
+
+/* harmonics.js */
+/** Additive recipes: Fourier series plus organ drawbars and inharmonic bells. */
+
+function term(n, amp, extra = {}) {
+  return { n, amp, target: amp, phase: 0, delay: 0, attack: 0.02, decay: 0.4, mode: "gate", ...extra };
+}
+
+function stagger(terms, step = 0.048) {
+  return terms.map((t, i) => ({ ...t, delay: i * step, attack: 0.035, mode: "gate" }));
+}
+
+function series(kind, count = 12) {
+  if (kind === "sine") {
+    return [term(1, 1, { label: "f", delay: 0, attack: 0.01 })];
+  }
+
+  if (kind === "triangle") {
+    const terms = [];
+    for (let k = 0; k < count; k++) {
+      const n = 2 * k + 1;
+      const sign = k % 2 === 0 ? 1 : -1;
+      terms.push(term(n, sign * 8 / (Math.PI * Math.PI * n * n), { label: String(n) }));
+    }
+    return stagger(terms, 0.04);
+  }
+
+  if (kind === "pulse") {
+    const duty = 0.2;
+    const terms = [];
+    for (let n = 1; n <= count; n++) {
+      const amp = Math.sin(n * Math.PI * duty) / (n * Math.PI);
+      if (Math.abs(amp) < 0.01) continue;
+      terms.push(term(n, amp, { label: String(n) }));
+    }
+    return stagger(terms, 0.03);
+  }
+
+  if (kind === "brass") {
+    const terms = [];
+    for (let n = 1; n <= count; n++) {
+      terms.push(term(n, 1 / Math.pow(n, 1.15), { label: String(n), detune: n % 2 ? 2 : -2 }));
+    }
+    return stagger(terms, 0.028);
+  }
+
+  if (kind === "flute") {
+    const recipe = [
+      { n: 1, amp: 1 },
+      { n: 2, amp: 0.28 },
+      { n: 3, amp: 0.1 },
+      { n: 4, amp: 0.04 },
+      { n: 5, amp: 0.02 },
+    ];
+    return recipe.slice(0, Math.max(1, Math.min(count, recipe.length))).map((d, i) =>
+      term(d.n, d.amp, { label: String(d.n), delay: i * 0.02, attack: 0.06 }),
+    );
+  }
+
+  if (kind === "strings") {
+    const terms = [];
+    const nMax = Math.min(count, 10);
+    for (let n = 1; n <= nMax; n++) {
+      const amp = 1 / n;
+      terms.push(term(n, amp * 0.7, { detune: -7, label: String(n) }));
+      terms.push(term(n, amp * 0.7, { detune: 7, label: String(n), delay: 0.01 }));
+    }
+    return terms;
+  }
+
+  if (kind === "noise") {
+    return [term(1, 1, { source: "noise", label: "noise", attack: 0.02 })];
+  }
+
+  if (kind === "drum") {
+    return [
+      term(1, 1, { mode: "perc", attack: 0.002, decay: 0.28, label: "body" }),
+      term(1.7, 0.45, { mode: "perc", attack: 0.002, decay: 0.12, label: "ping" }),
+      term(1, 0.7, { source: "noise", mode: "perc", attack: 0.001, decay: 0.16, label: "hat" }),
+    ];
+  }
+
+  if (kind === "square") {
+    const terms = [];
+    for (let k = 0; k < count; k++) {
+      const n = 2 * k + 1;
+      terms.push(term(n, 4 / (Math.PI * n), { label: String(n) }));
+    }
+    return stagger(terms, 0.055);
+  }
+
+  if (kind === "sawtooth") {
+    const terms = [];
+    for (let n = 1; n <= count; n++) {
+      terms.push(
+        term(n, 2 / (Math.PI * n), {
+          phase: n % 2 === 0 ? Math.PI : 0,
+          label: String(n),
+        }),
+      );
+    }
+    return stagger(terms, 0.042);
+  }
+
+  if (kind === "organ") {
+    // Hammond-style drawbars: 16′, 5⅓′, 8′, 4′, 2⅔′, 2′, 1⅗′, 1⅓′, 1′
+    const drawbars = [
+      { n: 0.5, amp: 0.55, label: "16′" },
+      { n: 1.5, amp: 0.32, label: "5⅓′" },
+      { n: 1, amp: 1.0, label: "8′" },
+      { n: 2, amp: 0.82, label: "4′" },
+      { n: 3, amp: 0.48, label: "2⅔′" },
+      { n: 4, amp: 0.38, label: "2′" },
+      { n: 5, amp: 0.16, label: "1⅗′" },
+      { n: 6, amp: 0.12, label: "1⅓′" },
+      { n: 8, amp: 0.22, label: "1′" },
+    ];
+    return drawbars.map((d, i) =>
+      term(d.n, d.amp, {
+        label: d.label,
+        delay: i * 0.012,
+        attack: 0.018,
+        detune: (i % 3) - 1,
+        mode: "gate",
+      }),
+    );
+  }
+
+  // Risset-style inharmonic bell: non-integer partials, high ones die first.
+  const bell = [
+    { n: 0.56, amp: 0.55 },
+    { n: 0.92, amp: 0.4 },
+    { n: 1.19, amp: 0.85 },
+    { n: 1.71, amp: 0.95 },
+    { n: 2.0, amp: 1.0 },
+    { n: 2.74, amp: 0.7 },
+    { n: 3.0, amp: 0.55 },
+    { n: 3.76, amp: 0.45 },
+    { n: 4.07, amp: 0.35 },
+    { n: 4.47, amp: 0.25 },
+    { n: 5.12, amp: 0.16 },
+  ];
+  return bell.map((d, i) =>
+    term(d.n, d.amp, {
+      label: d.n.toFixed(2),
+      delay: 0,
+      attack: 0.006,
+      decay: 2.4 / Math.max(d.n, 0.5),
+      mode: "perc",
+    }),
+  );
+}
+
+function sampleY(terms, theta) {
+  let y = 0;
+  for (const h of terms) {
+    if (h.source === "noise" || h.mode === "noise") {
+      y += h.amp * Math.sin(theta * 17.0) * Math.sin(theta * 53.0);
+    } else {
+      y += h.amp * Math.sin(h.n * theta + (h.phase || 0));
+    }
+  }
+  return y;
+}
+
+function peakAmp(terms) {
+  return terms.reduce((s, h) => s + Math.abs(h.target ?? h.amp), 0) || 1;
+}
+
+const NOTES = {
+  sine: "One pure tone. Every other sound on this page is built from these.",
+  triangle: "A soft wave. The extra tones fall off very fast.",
+  square: "Odd tones only. They click into a square.",
+  sawtooth: "Every tone, each one quieter. Bright.",
+  pulse: "A thin pulse. Lots of tones, close together.",
+  organ: "A few chosen pipes, held.",
+  brass: "Bright tones that feel like a horn.",
+  flute: "Mostly the first tone, with a little air above it.",
+  strings: "Two copies of each tone, slightly out of tune.",
+  bell: "Tones that are not in tune with each other. They ring and die.",
+  noise: "No pitch. Every frequency at once.",
+  drum: "A short hit: a low body plus a spray of noise.",
+};
+
+const BAR_NOTES = {
+  sine: "Just the pitch you chose.",
+  triangle: "Odd tones, but very quiet after the first.",
+  square: "Each bar is a sine that comes in after the last.",
+  sawtooth: "Height is 1 over the tone number.",
+  pulse: "A narrow pulse needs many tones.",
+  organ: "Some bars sit above the pitch, one sits below.",
+  brass: "The horn gets brighter as you add tones.",
+  flute: "Almost all the energy is in the first two tones.",
+  strings: "Each tone is doubled and pulled a little sharp and flat.",
+  bell: "The high ones fade first.",
+  noise: "There is no stack of tones. The wave is random.",
+  drum: "The body fades. The noise fades faster.",
+};
+
+
+/* synth.js */
+/** Additive voice: one sine per partial, with per-partial envelopes. */
+
+function centsToRatio(c) {
+  return 2 ** (c / 1200);
+}
+
+function rmsAmp(recipe) {
+  const s = recipe.reduce((acc, p) => acc + p.amp * p.amp, 0);
+  return Math.sqrt(s) || 1;
+}
+
+class AdditiveSynth {
+  constructor() {
+    this.ctx = null;
+    this.master = null;
+    this.nodes = [];
+    this.recipe = [];
+    this.f0 = 220;
+    this.gated = false;
+    this.noteOnAt = 0;
+    this.noteOffAt = 0;
+    this.noiseBuffer = null;
+    this.destination = null;
+  }
+
+  async ensure(ctx, destination) {
+    if (!this.ctx) {
+      this.ctx = ctx || new AudioContext();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.1;
+      this.destination = destination || this.ctx.destination;
+      this.master.connect(this.destination);
+    }
+    if (this.ctx.state === "suspended") await this.ctx.resume();
+    return this.ctx;
+  }
+
+  _noise() {
+    if (this.noiseBuffer) return this.noiseBuffer;
+    const n = this.ctx.sampleRate;
+    const buffer = this.ctx.createBuffer(1, n, n);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
+    this.noiseBuffer = buffer;
+    return buffer;
+  }
+
+  _level() {
+    return 0.14 / Math.max(0.55, rmsAmp(this.recipe));
+  }
+
+  _clear() {
+    for (const node of this.nodes) {
+      try {
+        node.osc.stop();
+      } catch {
+        /* already stopped */
+      }
+      try {
+        node.osc.disconnect();
+        node.gain.disconnect();
+      } catch {
+        /* already disconnected */
+      }
+    }
+    this.nodes = [];
+  }
+
+  _hz(partial, ratio = 1) {
+    return this.f0 * ratio * partial.n * centsToRatio(partial.detune || 0);
+  }
+
+  setRecipe(recipe, f0 = this.f0) {
+    this.recipe = recipe;
+    this.f0 = f0;
+    if (!this.ctx) return;
+    this._clear();
+    const t = this.ctx.currentTime;
+    this.master.gain.setTargetAtTime(this._level(), t, 0.02);
+    for (const p of recipe) {
+      const noise = p.source === "noise" || p.mode === "noise";
+      const osc = noise ? this.ctx.createBufferSource() : this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      if (noise) {
+        osc.buffer = this._noise();
+        osc.loop = true;
+      } else {
+        osc.type = "sine";
+        osc.frequency.value = this._hz(p);
+      }
+      gain.gain.value = 0;
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start();
+      this.nodes.push({ osc, gain, partial: p });
+    }
+    if (this.gated) {
+      this.noteOnAt = t;
+      this._schedule(true);
+    }
+  }
+
+  setFrequency(f0) {
+    this.f0 = f0;
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const node of this.nodes) {
+      if ((node.partial.source === "noise" || node.partial.mode === "noise") || !node.osc.frequency) continue;
+      node.osc.frequency.setTargetAtTime(this._hz(node.partial), t, 0.012);
+    }
+  }
+
+  _schedule(on) {
+    if (!this.ctx) return;
+    const t0 = this.ctx.currentTime;
+    for (const node of this.nodes) {
+      const p = node.partial;
+      const g = node.gain.gain;
+      g.cancelScheduledValues(t0);
+      const now = Math.max(g.value, 0.0001);
+      g.setValueAtTime(now, t0);
+      if (on) {
+        const start = t0 + (p.delay || 0);
+        const peak = Math.abs(p.amp);
+        g.setValueAtTime(p.mode === "perc" ? now : 0.0001, t0);
+        g.linearRampToValueAtTime(0.0001, start);
+        g.linearRampToValueAtTime(peak, start + (p.attack || 0.02));
+        if (p.mode === "perc") {
+          const decay = Math.max(0.08, p.decay || 0.5);
+          g.exponentialRampToValueAtTime(0.0001, start + (p.attack || 0.02) + decay);
+        }
+      } else {
+        g.linearRampToValueAtTime(0.0001, t0 + 0.09);
+      }
+    }
+  }
+
+  noteOn() {
+    this.gated = true;
+    this.noteOnAt = this.ctx ? this.ctx.currentTime : 0;
+    this._schedule(true);
+  }
+
+  noteOff() {
+    this.gated = false;
+    this.noteOffAt = this.ctx ? this.ctx.currentTime : 0;
+    this._schedule(false);
+  }
+
+  /** 0..1 envelope per partial, matching the audio schedule. */
+  weights(now = this.ctx ? this.ctx.currentTime : 0) {
+    return this.recipe.map((p) => {
+      if (!this.gated && p.mode !== "perc") {
+        const rel = now - this.noteOffAt;
+        if (rel < 0) return 1;
+        return Math.max(0, 1 - rel / 0.09);
+      }
+      const age = now - this.noteOnAt;
+      if (age < (p.delay || 0)) return 0;
+      const a = age - (p.delay || 0);
+      const atk = p.attack || 0.02;
+      if (a < atk) return a / atk;
+      if (p.mode === "perc") {
+        const decay = Math.max(0.08, p.decay || 0.5);
+        return Math.exp(-(a - atk) / decay);
+      }
+      return this.gated ? 1 : 0;
+    });
+  }
+}
+
+function withLiveAmps(recipe, weights) {
+  return recipe.map((p, i) => ({
+    ...p,
+    target: p.amp,
+    amp: p.amp * (weights[i] ?? 1),
+  }));
+}
+
+
+/* fm.js */
+/** Chowning FM: y = sin(2π fc t + I sin(2π fm t)), sidebands J_n(I) at fc ± n fm. */
+
+function besselJ(n, x) {
+  n = n | 0;
+  if (n < 0) return (n % 2 === 0 ? 1 : -1) * besselJ(-n, x);
+  if (x === 0) return n === 0 ? 1 : 0;
+  const ax = Math.abs(x);
+  const half = 0.5 * ax;
+  let term = 1;
+  for (let m = 1; m <= n; m++) term *= half / m;
+  let acc = term;
+  for (let k = 1; k < 80; k++) {
+    term *= -(half * half) / (k * (n + k));
+    acc += term;
+    if (Math.abs(term) < 1e-18 * (1 + Math.abs(acc))) break;
+  }
+  return x < 0 && n % 2 ? -acc : acc;
+}
+
+const CM = {
+  "1:1": {
+    id: "1:1",
+    c: 1,
+    m: 1,
+    label: "1:1",
+    story: "Harmonic: every integer partial. The textbook spectrum.",
+  },
+  "1:2": {
+    id: "1:2",
+    c: 1,
+    m: 2,
+    label: "1:2",
+    story: "fm = 2fc. Sidebands skip even slots — the clarinet recipe.",
+  },
+  "2:1": {
+    id: "2:1",
+    c: 2,
+    m: 1,
+    label: "2:1",
+    story: "Carrier at 2f. Energy sits on a sparser grid; brass-adjacent.",
+  },
+  "1:√2": {
+    id: "1:√2",
+    c: 1,
+    m: Math.SQRT2,
+    label: "1:√2",
+    story: "Inharmonic. Sidebands miss the harmonic grid — bell-like.",
+  },
+};
+
+function fmPartial(fr, amp) {
+  return {
+    n: fr,
+    amp: Math.abs(amp),
+    target: Math.abs(amp),
+    phase: amp < 0 ? Math.PI : 0,
+    label: Number.isInteger(fr) ? String(fr) : fr.toFixed(2),
+    delay: 0,
+    attack: 0.02,
+    mode: "gate",
+  };
+}
+
+/** Folded audible spectrum in units of the pitch slider. */
+function simpleSidebands(index, c = 1, m = 1, nMax = 14) {
+  const bins = new Map();
+  const order = Math.max(nMax, Math.ceil(Math.abs(index) + 3));
+  for (let n = -order; n <= order; n++) {
+    let amp = besselJ(n, index);
+    let fr = c + n * m;
+    if (fr < 0) {
+      fr = -fr;
+      amp = -amp;
+    }
+    if (fr < 1e-6) continue;
+    const key = Math.round(fr * 1e6) / 1e6;
+    bins.set(key, (bins.get(key) || 0) + amp);
+  }
+  const terms = [];
+  for (const [fr, amp] of [...bins.entries()].sort((a, b) => a[0] - b[0])) {
+    if (Math.abs(amp) < 0.015 && Math.abs(fr - c) > 0.04) continue;
+    terms.push(fmPartial(fr, amp));
+  }
+  return terms;
+}
+
+function fmTerms(index, cm = CM["1:1"]) {
+  return simpleSidebands(index, cm.c, cm.m);
+}
+
+function theory(pitch, index, cm) {
+  const fc = pitch * cm.c;
+  const fm = pitch * cm.m;
+  const delta = index * fm;
+  return {
+    fc,
+    fm,
+    delta,
+    ratio: cm.m / cm.c,
+    carson: 2 * (delta + fm),
+  };
+}
+
+function findRoot(n, a, b) {
+  let fa = besselJ(n, a);
+  for (let k = 0; k < 48; k++) {
+    const mid = 0.5 * (a + b);
+    const fm = besselJ(n, mid);
+    if (fa * fm <= 0) b = mid;
+    else {
+      a = mid;
+      fa = fm;
+    }
+  }
+  return 0.5 * (a + b);
+}
+
+function zerosOfJn(n, xMax = 6.05) {
+  const zs = [];
+  let x0 = n === 0 ? 0.05 : 0.2;
+  let y0 = besselJ(n, x0);
+  const step = 0.02;
+  for (let x = x0 + step; x <= xMax; x += step) {
+    const y = besselJ(n, x);
+    if (y0 === 0 || y0 * y < 0) zs.push(findRoot(n, x - step, x));
+    y0 = y;
+  }
+  return zs;
+}
+
+const J0_ZEROS = zerosOfJn(0);
+const J1_ZEROS = zerosOfJn(1);
+
+function besselEnergy(index, nMax = 20) {
+  let s = besselJ(0, index) ** 2;
+  for (let n = 1; n <= nMax; n++) s += 2 * besselJ(n, index) ** 2;
+  return s;
+}
+
+function recurrenceAt(index, n) {
+  const order = Math.max(1, n | 0);
+  const jm = besselJ(order - 1, index);
+  const j = besselJ(order, index);
+  const jp = besselJ(order + 1, index);
+  const left = jm + jp;
+  const right = Math.abs(index) < 1e-9 ? left : ((2 * order) / index) * j;
+  return { n: order, jm, j, jp, left, right, residual: left - right };
+}
+
+function millerStartN(x, nMax) {
+  const ax = Math.abs(x);
+  return Math.max(nMax + 18, Math.ceil(ax + nMax + 12));
+}
+
+/**
+ * Miller 1952: seed a high order, recur BACKWARD, then normalize.
+ * f_{n-1} = (2n/x) f_n - f_{n+1}
+ * scale so J_0 + 2(J_2+J_4+…) = 1  (generating function at θ=0, odds cancel).
+ */
+function millerJ(x, nMax = 12) {
+  const out = new Array(nMax + 1).fill(0);
+  if (x === 0) {
+    out[0] = 1;
+    return { values: out, N: nMax, scale: 1 };
+  }
+  const ax = Math.abs(x);
+  const N = millerStartN(ax, nMax);
+  const f = new Array(N + 2);
+  f[N + 1] = 0;
+  f[N] = 1;
+  for (let n = N; n >= 1; n--) {
+    f[n - 1] = ((2 * n) / ax) * f[n] - f[n + 1];
+    if (Math.abs(f[n - 1]) > 1e16) {
+      const inv = 1e-16;
+      for (let k = n - 1; k <= N + 1; k++) f[k] *= inv;
+    }
+  }
+  let s = f[0];
+  for (let k = 2; k <= N; k += 2) s += 2 * f[k];
+  const scale = s === 0 ? 1 : 1 / s;
+  for (let n = 0; n <= nMax; n++) {
+    let v = f[n] * scale;
+    if (x < 0 && n % 2) v = -v;
+    out[n] = v;
+  }
+  return { values: out, N, scale };
+}
+
+/** Unstable twin: same recurrence, upward from J₀, J₁. Contaminated by Yₙ for n ≳ x. */
+function forwardRecurrence(x, nMax = 12) {
+  const out = new Array(nMax + 1).fill(0);
+  out[0] = besselJ(0, x);
+  if (nMax < 1) return out;
+  out[1] = besselJ(1, x);
+  if (Math.abs(x) < 1e-12) return out;
+  for (let n = 1; n < nMax; n++) {
+    const next = ((2 * n) / x) * out[n] - out[n - 1];
+    out[n + 1] = next;
+    if (!Number.isFinite(next)) break;
+  }
+  return out;
+}
+
+function besselSnapshot(index) {
+  const j = [];
+  for (let n = 0; n <= 8; n++) j.push(besselJ(n, index));
+  const energy = besselEnergy(index);
+  const carrier = j[0] * j[0];
+  let dominant = 0;
+  let mag = Math.abs(j[0]);
+  for (let n = 1; n < j.length; n++) {
+    const a = Math.abs(j[n]);
+    if (a > mag) {
+      mag = a;
+      dominant = n;
+    }
+  }
+  const recN = Math.max(1, Math.min(5, dominant || 2));
+  const rec = recurrenceAt(index, recN);
+  const miller = millerJ(index, 10);
+  const forward = forwardRecurrence(index, 24);
+  let millerErr = 0;
+  for (let n = 0; n < j.length; n++) {
+    millerErr = Math.max(millerErr, Math.abs(miller.values[n] - j[n]));
+  }
+  let forwardBoom = 0;
+  for (let n = 3; n < forward.length; n++) {
+    if (Math.abs(forward[n]) > 1) {
+      forwardBoom = n;
+      break;
+    }
+  }
+  return { j, energy, carrier, dominant, rec, j0: j[0], miller, millerErr, forward, forwardBoom };
+}
+
+function besselInsight(index) {
+  const snap = besselSnapshot(index);
+  const millerLine = `Miller walks n=${snap.miller.N}→0, |Δ|∞=${snap.millerErr.toExponential(0)} vs series`;
+  if (index < 0.32) {
+    return "Small I: series Jₙ≈(I/2)ⁿ/n! is the seed. Miller’s 2n/I is singular at 0.";
+  }
+  if (snap.forwardBoom) {
+    return `${millerLine}. Same recurrence upward explodes by n=${snap.forwardBoom} (Yₙ contaminates).`;
+  }
+  const z0 = J0_ZEROS.find((z) => Math.abs(z - index) < 0.14);
+  if (z0) return `Zero of J₀ at ${z0.toFixed(2)}. ${millerLine}`;
+  return millerLine;
+}
+
+const WORKLET = `
+class FmOp extends AudioWorkletProcessor {
+  static get parameterDescriptors() {
+    return [
+      { name: "fc", defaultValue: 220, minValue: 20, maxValue: 8000, automationRate: "k-rate" },
+      { name: "ratio", defaultValue: 1, minValue: 0.2, maxValue: 8, automationRate: "k-rate" },
+      { name: "index", defaultValue: 1.5, minValue: 0, maxValue: 16, automationRate: "k-rate" },
+      { name: "gain", defaultValue: 0, minValue: 0, maxValue: 1, automationRate: "k-rate" },
+    ];
+  }
+  constructor() {
+    super();
+    this.phase = 0;
+  }
+  process(_inputs, outputs, params) {
+    const out = outputs[0][0];
+    if (!out) return true;
+    const fc = params.fc[0];
+    const ratio = params.ratio[0];
+    const I = params.index[0];
+    const g = params.gain[0];
+    const step = (2 * Math.PI * fc) / sampleRate;
+    const twoPi = 2 * Math.PI;
+    for (let i = 0; i < out.length; i++) {
+      this.phase += step;
+      if (this.phase > twoPi) this.phase -= twoPi;
+      const p = this.phase;
+      out[i] = Math.sin(p + I * Math.sin(ratio * p)) * g;
+    }
+    return true;
+  }
+}
+registerProcessor("fm-op", FmOp);
+`;
+
+class FmSynth {
+  constructor() {
+    this.ctx = null;
+    this.node = null;
+    this.ready = false;
+    this.gated = false;
+  }
+
+  async ensure(ctx, destination) {
+    if (!this.ctx) this.ctx = ctx || new AudioContext();
+    if (this.ctx.state === "suspended") await this.ctx.resume();
+    if (!this.ready) {
+      const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+      try {
+        await this.ctx.audioWorklet.addModule(url);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+      this.node = new AudioWorkletNode(this.ctx, "fm-op", {
+        numberOfInputs: 0,
+        numberOfOutputs: 1,
+        outputChannelCount: [1],
+      });
+      this.node.connect(destination || this.ctx.destination);
+      this.ready = true;
+    }
+    return this.ctx;
+  }
+
+  set(pitch, index, cm) {
+    if (!this.node) return;
+    const t = this.ctx.currentTime;
+    const fc = pitch * cm.c;
+    const ratio = cm.m / cm.c;
+    this.node.parameters.get("fc").setTargetAtTime(fc, t, 0.012);
+    this.node.parameters.get("ratio").setTargetAtTime(ratio, t, 0.012);
+    this.node.parameters.get("index").setTargetAtTime(index, t, 0.02);
+  }
+
+  noteOn() {
+    if (!this.node) return;
+    this.gated = true;
+    const g = this.node.parameters.get("gain");
+    const t = this.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(0.11, t + 0.03);
+  }
+
+  noteOff() {
+    if (!this.node) return;
+    this.gated = false;
+    const g = this.node.parameters.get("gain");
+    const t = this.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(0, t + 0.08);
+  }
+}
+
+const FM_NOTES = {
+  "1:1": "y = sin(2πfct + I sin(2πfmt)) with fm = fc. Bessel J_n(I) sit on every harmonic.",
+  "1:2": "fm = 2fc. Sidebands at fc ± 2n·fc skip the even harmonics — a hollow, woody tone.",
+  "2:1": "Carrier is the octave. I still only changes how many sidebands; C:M changes where they fall.",
+  "1:√2": "Irrational C:M. Components never line up with n·f0, so the ear hears clang, not pitch fusion.",
+};
+
+const FM_BAR_NOTES = {
+  "1:1": "I = Δf/fm. Carson’s band is about 2(Δf+fm). Cream = J_n>0; teal = phase inversion.",
+  "1:2": "Same J_n(I) as 1:1 — only the spacing changed. Index is strength; ratio is location.",
+  "2:1": "Same Bessel slice, stretched onto a 2f carrier. Empty slots are not missing energy; they were never addressed.",
+  "1:√2": "J_n still rule the heights. The grid is just no longer musical.",
+};
+
+
+/* machine.js */
+/** Epicycle machine + scrolling wave + harmonic bars. */
+
+
+
+
+const TRACE = "#d4c5a9";
+const ACCENT = "#7a9e9f";
+const MUTED = "#9a9b9f";
+const GRID = "rgba(236,234,230,0.12)";
+const FG = "#eceae6";
+
+function fitCanvas(canvas) {
+  const parent = canvas.parentElement;
+  const w = Math.max(120, parent ? parent.clientWidth : 400);
+  const h = Math.max(120, parent ? parent.clientHeight : 240);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.cssW === w && canvas.cssH === h && canvas.dpr === dpr) {
+    return { w, h, dpr, ctx: canvas.getContext("2d") };
+  }
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.cssW = w;
+  canvas.cssH = h;
+  canvas.dpr = dpr;
+  return { w, h, dpr, ctx };
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function drawMachine(canvas, terms, theta, fm = null) {
+  const { w, h, ctx } = fitCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const instH = fm ? Math.round(Math.min(88, h * 0.24)) : 0;
+  const topH = h - instH;
+  const split = Math.round(w * 0.48);
+  const midY = topH * 0.52;
+  const sumR = peakAmp(terms);
+  const maxR = Math.min(split * 0.38, (topH - 36) * 0.4);
+  const scale = maxR / Math.max(sumR, 1e-6);
+
+  let x = split * 0.5;
+  let y = midY;
+  const joints = [{ x, y }];
+
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, topH);
+  ctx.clip();
+
+  for (let i = 0; i < terms.length; i++) {
+    const hterm = terms[i];
+    const ang = hterm.n * theta + (hterm.phase || 0);
+    const r = Math.abs(hterm.amp) * scale;
+    const nx = x + r * Math.cos(ang);
+    const ny = y - r * Math.sin(ang);
+
+    if (r > 0.6) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.strokeStyle = i === 0 ? ACCENT : `rgba(122,158,159,${Math.max(0.2, 0.7 - i * 0.05)})`;
+      ctx.lineWidth = i === 0 ? 1.6 : 1.1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(nx, ny);
+      ctx.strokeStyle = TRACE;
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = i === 0 ? 2 : 1.2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    x = nx;
+    y = ny;
+    joints.push({ x, y });
+  }
+
+  const tip = joints[joints.length - 1];
+
+  ctx.fillStyle = TRACE;
+  for (const j of joints) {
+    ctx.beginPath();
+    ctx.arc(j.x, j.y, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.shadowColor = TRACE;
+  ctx.shadowBlur = 14;
+  ctx.beginPath();
+  ctx.arc(tip.x, tip.y, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  const waveL = split + 10;
+  const waveR = w - 18;
+  const waveW = waveR - waveL;
+  const span = 4 * Math.PI;
+
+  ctx.strokeStyle = GRID;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(waveL, midY);
+  ctx.lineTo(waveR, midY);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.setLineDash([3, 6]);
+  ctx.strokeStyle = "rgba(212,197,169,0.45)";
+  ctx.moveTo(tip.x, tip.y);
+  ctx.lineTo(waveR, tip.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.beginPath();
+  const samples = 240;
+  for (let i = 0; i <= samples; i++) {
+    const u = i / samples;
+    const th = theta - (1 - u) * span;
+    const yy = midY - scale * sampleY(terms, th);
+    const xx = waveL + u * waveW;
+    if (i === 0) ctx.moveTo(xx, yy);
+    else ctx.lineTo(xx, yy);
+  }
+  ctx.strokeStyle = TRACE;
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+
+  ctx.fillStyle = TRACE;
+  ctx.shadowColor = TRACE;
+  ctx.shadowBlur = 12;
+  ctx.beginPath();
+  ctx.arc(waveR, tip.y, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("partials", split * 0.5, 16);
+  ctx.fillText("their sum", (waveL + waveR) / 2, 16);
+  ctx.restore();
+
+  if (fm && instH > 40) drawInstFreq(ctx, fm, theta, 12, topH + 4, w - 24, instH - 10);
+}
+
+function drawInstFreq(ctx, fm, theta, x, y, w, h) {
+  const { index, ratio, fc } = fm;
+  const padL = x + 36;
+  const padR = x + w;
+  const mid = y + h * 0.5;
+  const amp = index * ratio;
+  const yAt = (rel) => mid - (rel / Math.max(amp + 0.15, 0.4)) * (h * 0.38);
+  ctx.fillStyle = MUTED;
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("instantaneous frequency", padL, y + 11);
+
+  ctx.strokeStyle = GRID;
+  ctx.beginPath();
+  ctx.moveTo(padL, yAt(0));
+  ctx.lineTo(padR, yAt(0));
+  ctx.stroke();
+
+  const span = 4 * Math.PI;
+  const samples = 220;
+  ctx.beginPath();
+  for (let i = 0; i <= samples; i++) {
+    const u = i / samples;
+    const th = theta - (1 - u) * span;
+    const rel = index * ratio * Math.cos(ratio * th);
+    const xx = padL + u * (padR - padL);
+    const yy = yAt(rel);
+    if (i === 0) ctx.moveTo(xx, yy);
+    else ctx.lineTo(xx, yy);
+  }
+  ctx.strokeStyle = ACCENT;
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+  ctx.textAlign = "right";
+  ctx.fillText(`${Math.round(fc + index * ratio * fc)}`, padL - 6, yAt(amp) + 3);
+  ctx.fillText(`${Math.round(fc)}`, padL - 6, yAt(0) + 3);
+  ctx.fillText(`${Math.round(fc - index * ratio * fc)}`, padL - 6, yAt(-amp) + 3);
+}
+
+function drawBars(canvas, terms, freqHz) {
+  const { w, h, ctx } = fitCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const n = terms.length;
+  const padL = 18;
+  const padR = 14;
+  const padT = 14;
+  const padB = 28;
+  const innerW = w - padL - padR;
+  const innerH = h - padT - padB;
+  const gap = n > 9 ? 3 : 7;
+  const bw = Math.min(46, (innerW - gap * (n - 1)) / n);
+  const total = n * bw + (n - 1) * gap;
+  const x0 = padL + Math.max(0, (innerW - total) / 2);
+  const maxA = Math.max(...terms.map((t) => Math.abs(t.target ?? t.amp)), 0.2);
+
+  ctx.strokeStyle = GRID;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT + innerH);
+  ctx.lineTo(w - padR, padT + innerH);
+  ctx.stroke();
+
+  for (let i = 0; i < n; i++) {
+    const t = terms[i];
+    const bh = (Math.abs(t.amp) / maxA) * (innerH - 4);
+    const x = x0 + i * (bw + gap);
+    const y = padT + innerH - bh;
+    const grad = ctx.createLinearGradient(0, y, 0, padT + innerH);
+    grad.addColorStop(0, TRACE);
+    grad.addColorStop(1, ACCENT);
+    ctx.fillStyle = grad;
+    roundRect(ctx, x, y, bw, Math.max(bh, 2), 4);
+    ctx.fill();
+
+    ctx.fillStyle = MUTED;
+    ctx.font = `${n > 9 ? 10 : 11}px IBM Plex Mono, ui-monospace, monospace`;
+    ctx.textAlign = "center";
+    const label = t.label || (Number.isInteger(t.n) ? String(t.n) : t.n.toFixed(1));
+    ctx.fillText(label, x + bw / 2, padT + innerH + 14);
+
+    if (n <= 9 && bw > 22) {
+      ctx.fillStyle = FG;
+      ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+      ctx.fillText(`${Math.round(freqHz * t.n)}`, x + bw / 2, Math.max(10, y - 4));
+    }
+  }
+}
+
+const BESSEL_ORDERS = 7;
+const BESSEL_IMAX = 6;
+
+function drawBesselFamily(canvas, index) {
+  const { w, h, ctx } = fitCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { l: 36, r: 36, t: 18, b: 26 };
+  const x0 = pad.l;
+  const y0 = pad.t;
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const yMin = -0.5;
+  const yMax = 1.08;
+  const xAt = (I) => x0 + (I / BESSEL_IMAX) * pw;
+  const yAt = (j) => y0 + ph - ((j - yMin) / (yMax - yMin)) * ph;
+
+  canvas.indexMap = { x0, pw, iMax: BESSEL_IMAX };
+
+  ctx.strokeStyle = GRID;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(x0, yAt(0));
+  ctx.lineTo(x0 + pw, yAt(0));
+  ctx.stroke();
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("Jₙ(I)", x0, 12);
+  ctx.textAlign = "center";
+  ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+  for (let I = 0; I <= BESSEL_IMAX; I++) {
+    ctx.fillText(String(I), xAt(I), y0 + ph + 14);
+  }
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  for (const tick of [1, 0, -0.4]) {
+    ctx.fillText(String(tick), x0 - 6, yAt(tick));
+  }
+  ctx.textBaseline = "alphabetic";
+
+  for (const z of J0_ZEROS) {
+    if (z <= 0 || z >= BESSEL_IMAX) continue;
+    ctx.setLineDash([2, 5]);
+    ctx.strokeStyle = "rgba(236,234,230,0.22)";
+    ctx.beginPath();
+    ctx.moveTo(xAt(z), y0);
+    ctx.lineTo(xAt(z), y0 + ph);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = MUTED;
+    ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("J₀=0", xAt(z), y0 + ph - 4);
+  }
+
+  const snap = besselSnapshot(index);
+  const samples = 120;
+  for (let n = 0; n < BESSEL_ORDERS; n++) {
+    const t = n / Math.max(BESSEL_ORDERS - 1, 1);
+    const color = n === 0 ? TRACE : lerpHex(TRACE, ACCENT, 0.35 + t * 0.65);
+    ctx.beginPath();
+    for (let s = 0; s <= samples; s++) {
+      const I = (s / samples) * BESSEL_IMAX;
+      const x = xAt(I);
+      const y = yAt(besselJ(n, I));
+      if (s === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = n === snap.dominant ? 2.4 : n === 0 ? 2.0 : 1.2;
+    ctx.globalAlpha = n === snap.dominant || n === 0 ? 1 : 0.72;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    const endY = yAt(besselJ(n, BESSEL_IMAX));
+    ctx.fillStyle = color;
+    ctx.font = n === snap.dominant ? "11px IBM Plex Mono, ui-monospace, monospace" : "10px IBM Plex Mono, ui-monospace, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText(`J${n}`, xAt(BESSEL_IMAX) + 4, endY + 3);
+  }
+
+  const cx = xAt(index);
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = "rgba(212,197,169,0.7)";
+  ctx.beginPath();
+  ctx.moveTo(cx, y0);
+  ctx.lineTo(cx, y0 + ph);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  for (let n = 0; n < BESSEL_ORDERS; n++) {
+    const j = besselJ(n, index);
+    const t = n / Math.max(BESSEL_ORDERS - 1, 1);
+    const onRec = index > 0.35 && (n === snap.rec.n - 1 || n === snap.rec.n || n === snap.rec.n + 1);
+    ctx.fillStyle = n === 0 ? TRACE : lerpHex(TRACE, ACCENT, 0.35 + t * 0.65);
+    ctx.beginPath();
+    ctx.arc(cx, yAt(j), onRec ? 4.4 : n === 0 ? 4 : 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = TRACE;
+  ctx.font = "11px IBM Plex Mono, ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(`I = ${index.toFixed(2)}`, cx, y0 + 10);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = MUTED;
+  ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+  if (index > 0.2 && snap.miller) {
+    const boom = snap.forwardBoom ? `  fwd blows n=${snap.forwardBoom}` : "";
+    ctx.fillText(`Miller N=${snap.miller.N}  |Δ|∞=${snap.millerErr.toExponential(0)}${boom}`, x0 + pw, 12);
+  } else {
+    const pct = Math.round(Math.max(0, snap.carrier) * 100);
+    ctx.fillText(`ΣJₙ²=${snap.energy.toFixed(3)}  J₀²=${pct}%`, x0 + pw, 12);
+  }
+}
+
+function drawSidebandSpectrum(canvas, index, pitch, cm) {
+  const { w, h, ctx } = fitCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+  const nMin = -5;
+  const nMax = 5;
+  const orders = nMax - nMin + 1;
+  const padL = 22;
+  const padR = 12;
+  const padT = 20;
+  const padB = 30;
+  const innerW = w - padL - padR;
+  const innerH = h - padT - padB;
+  const gap = 5;
+  const bw = Math.min(28, (innerW - gap * (orders - 1)) / orders);
+  const total = orders * bw + (orders - 1) * gap;
+  const x00 = padL + Math.max(0, (innerW - total) / 2);
+  const zero = padT + innerH * (1.08 / 1.58);
+  const unit = (innerH - 8) / 1.58;
+  const carson = index + 2;
+  const fc = pitch * cm.c;
+  const fm = pitch * cm.m;
+
+  const nLeft = Math.max(nMin, Math.ceil(-carson));
+  const nRight = Math.min(nMax, Math.floor(carson));
+  const xBand0 = x00 + (nLeft - nMin) * (bw + gap) - 3;
+  const xBand1 = x00 + (nRight - nMin) * (bw + gap) + bw + 3;
+  ctx.fillStyle = "rgba(122,158,159,0.12)";
+  ctx.fillRect(xBand0, padT, Math.max(0, xBand1 - xBand0), innerH);
+
+  ctx.strokeStyle = GRID;
+  ctx.beginPath();
+  ctx.moveTo(padL, zero);
+  ctx.lineTo(w - padR, zero);
+  ctx.stroke();
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("J₋ₙ=(−1)ⁿJₙ   Carson shaded", padL, 12);
+
+  for (let n = nMin; n <= nMax; n++) {
+    const j = besselJ(n, index);
+    const bh = j * unit;
+    const i = n - nMin;
+    const x = x00 + i * (bw + gap);
+    const y = bh >= 0 ? zero - bh : zero;
+    const inBand = Math.abs(n) <= carson;
+    ctx.globalAlpha = inBand ? 1 : 0.35;
+    ctx.fillStyle = j >= 0 ? TRACE : ACCENT;
+    roundRect(ctx, x, y, bw, Math.max(Math.abs(bh), 2), 3);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = n === 0 ? TRACE : MUTED;
+    ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+    ctx.textAlign = "center";
+    const lab = n === 0 ? "C" : n > 0 ? `+${n}` : String(n);
+    ctx.fillText(lab, x + bw / 2, padT + innerH + 12);
+
+    const hz = fc + n * fm;
+    if (Math.abs(j) > 0.12) {
+      ctx.fillStyle = FG;
+      const tag = hz < 0 ? `${Math.round(-hz)}↩` : `${Math.round(hz)}`;
+      ctx.fillText(tag, x + bw / 2, j >= 0 ? y - 4 : y + Math.abs(bh) + 10);
+    }
+  }
+}
+
+function indexFromPointer(canvas, clientX) {
+  const map = canvas.indexMap;
+  if (!map) return null;
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const I = ((x - map.x0) / (map.pw || 1)) * map.iMax;
+  if (!isFinite(I)) return null;
+  return Math.min(map.iMax, Math.max(0, I));
+}
+
+const WATER_N = 8;
+let waterBmp = null;
+
+function ensureWater(pw, ph) {
+  if (waterBmp && waterBmp.pw === pw && waterBmp.ph === ph) return waterBmp.c;
+  const c = document.createElement("canvas");
+  c.width = pw;
+  c.height = ph;
+  const g = c.getContext("2d");
+  const img = g.createImageData(pw, ph);
+  const data = img.data;
+  for (let py = 0; py < ph; py++) {
+    const n = (1 - py / Math.max(ph - 1, 1)) * WATER_N;
+    const n0 = Math.floor(n);
+    const n1 = Math.min(WATER_N, n0 + 1);
+    const fn = n - n0;
+    for (let px = 0; px < pw; px++) {
+      const I = (px / Math.max(pw - 1, 1)) * BESSEL_IMAX;
+      const v = (1 - fn) * Math.abs(besselJ(n0, I)) + fn * Math.abs(besselJ(n1, I));
+      const t = Math.min(1, v * 1.2);
+      const i = (py * pw + px) * 4;
+      data[i] = Math.round(20 + t * 175);
+      data[i + 1] = Math.round(21 + t * 155);
+      data[i + 2] = Math.round(24 + t * 128);
+      data[i + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  waterBmp = { pw, ph, c };
+  return c;
+}
+
+function drawWaterfall(canvas, index) {
+  const { w, h, ctx } = fitCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+  const pad = { l: 28, r: 10, t: 18, b: 24 };
+  const pw = Math.max(8, Math.round(w - pad.l - pad.r));
+  const ph = Math.max(8, Math.round(h - pad.t - pad.b));
+  const bmp = ensureWater(pw, ph);
+  ctx.drawImage(bmp, pad.l, pad.t, pw, ph);
+
+  canvas.indexMap = { x0: pad.l, pw, iMax: BESSEL_IMAX };
+
+  const cx = pad.l + (index / BESSEL_IMAX) * pw;
+  ctx.strokeStyle = "rgba(236,234,230,0.85)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(cx, pad.t);
+  ctx.lineTo(cx, pad.t + ph);
+  ctx.stroke();
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("|Jₙ| vs I", pad.l, 12);
+  ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  for (let n = 0; n <= WATER_N; n += 2) {
+    const y = pad.t + ph - (n / WATER_N) * ph;
+    ctx.fillText(String(n), pad.l - 4, y);
+  }
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "center";
+  for (let I = 0; I <= BESSEL_IMAX; I += 2) {
+    ctx.fillText(String(I), pad.l + (I / BESSEL_IMAX) * pw, pad.t + ph + 14);
+  }
+}
+
+function drawAudibleSpectrum(canvas, index, pitch, cm) {
+  const { w, h, ctx } = fitCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+  const t = theory(pitch, index, cm);
+  const terms = simpleSidebands(index, cm.c, cm.m, 16);
+  const padL = 36;
+  const padR = 14;
+  const padT = 20;
+  const padB = 26;
+  const innerW = Math.max(8, w - padL - padR);
+  const innerH = Math.max(8, h - padT - padB);
+  const peakHz = Math.max(
+    t.fc + t.delta + t.fm,
+    ...terms.map((p) => p.n * pitch),
+    pitch * 4,
+  );
+  const fMax = peakHz * 1.08;
+  const xAt = (hz) => padL + (Math.max(0, hz) / fMax) * innerW;
+  const maxA = Math.max(0.15, ...terms.map((p) => Math.abs(p.amp)));
+
+  const lo = Math.max(0, t.fc - (t.delta + t.fm));
+  const hi = t.fc + t.delta + t.fm;
+  ctx.fillStyle = "rgba(122,158,159,0.16)";
+  ctx.fillRect(xAt(lo), padT, Math.max(4, xAt(hi) - xAt(lo)), innerH);
+
+  ctx.strokeStyle = GRID;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT + innerH);
+  ctx.lineTo(w - padR, padT + innerH);
+  ctx.stroke();
+
+  ctx.setLineDash([3, 4]);
+  ctx.strokeStyle = "rgba(212,197,169,0.55)";
+  ctx.beginPath();
+  ctx.moveTo(xAt(t.fc), padT);
+  ctx.lineTo(xAt(t.fc), padT + innerH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("what you hear", padL, 13);
+
+  const bw = Math.max(6, Math.min(16, innerW / 36));
+  for (const p of terms) {
+    const hz = p.n * pitch;
+    if (!(hz > 0) || hz > fMax * 1.02) continue;
+    const x = xAt(hz);
+    const bh = Math.max(10, (Math.abs(p.amp) / maxA) * (innerH - 10));
+    ctx.fillStyle = p.amp < 0 || p.phase ? ACCENT : TRACE;
+    ctx.fillRect(x - bw / 2, padT + innerH - bh, bw, bh);
+  }
+
+  ctx.fillStyle = MUTED;
+  ctx.font = "10px IBM Plex Mono, ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("0", padL, padT + innerH + 14);
+  ctx.fillText(`C ${Math.round(t.fc)}`, xAt(t.fc), padT + innerH + 14);
+  ctx.textAlign = "right";
+  ctx.fillText(`${Math.round(fMax)} Hz`, w - padR, padT + innerH + 14);
+}
+
+function lerpHex(a, b, t) {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const ch = (p, s) => ((p >> s) & 255);
+  const mix = (s) => Math.round(ch(pa, s) + (ch(pb, s) - ch(pa, s)) * t);
+  const r = mix(16);
+  const g = mix(8);
+  const bl = mix(0);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1)}`;
+}
+
+
+/* wav.js */
+/** Offline mix of a recipe to a 16-bit WAV. No audio device required. */
+
+function cents(c) {
+  return 2 ** ((c || 0) / 1200);
+}
+
+function envAt(p, t) {
+  const delay = p.delay || 0;
+  if (t < delay) return 0;
+  const a = t - delay;
+  const atk = p.attack || 0.02;
+  if (a < atk) return a / atk;
+  if (p.mode === "perc") {
+    const decay = Math.max(0.08, p.decay || 0.4);
+    return Math.exp(-(a - atk) / decay);
+  }
+  return 1;
+}
+
+function renderSamples(recipe, freq, seconds, fm) {
+  const sr = 44100;
+  const n = Math.max(1, Math.floor(sr * seconds));
+  const y = new Float32Array(n);
+  if (fm) {
+    let phase = 0;
+    const step = (2 * Math.PI * freq * fm.c) / sr;
+    const ratio = fm.m / fm.c;
+    for (let i = 0; i < n; i++) {
+      phase += step;
+      const edge = Math.min(1, i / 200, (n - i) / 400);
+      y[i] = Math.sin(phase + fm.index * Math.sin(ratio * phase)) * edge;
+    }
+  } else {
+    for (const p of recipe) {
+      if (p.source === "noise" || p.mode === "noise") {
+        let s = 0;
+        for (let i = 0; i < n; i++) {
+          s = s * 0.96 + (Math.random() * 2 - 1) * 0.04;
+          y[i] += s * p.amp * envAt(p, i / sr);
+        }
+      } else {
+        const w = (2 * Math.PI * freq * p.n * cents(p.detune)) / sr;
+        const phase = p.phase || 0;
+        for (let i = 0; i < n; i++) {
+          y[i] += Math.sin(w * i + phase) * p.amp * envAt(p, i / sr);
+        }
+      }
+    }
+  }
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(y[i]));
+  const gain = peak > 0.001 ? 0.85 / peak : 0;
+  for (let i = 0; i < n; i++) y[i] *= gain;
+  return { samples: y, sampleRate: sr, peak };
+}
+
+function renderWav(recipe, freq, seconds = 1.2, fm = null) {
+  const { samples, sampleRate } = renderSamples(recipe, freq, seconds, fm);
+  const n = samples.length;
+  const buffer = new ArrayBuffer(44 + n * 2);
+  const view = new DataView(buffer);
+  const write = (offset, text) => {
+    for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+  write(0, "RIFF");
+  view.setUint32(4, 36 + n * 2, true);
+  write(8, "WAVE");
+  write(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  write(36, "data");
+  view.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Uint8Array(buffer);
+}
+
+
+/* app.js */
+
+
+
+
+
+
+const COUNT = 12;
+const VISUAL_HZ = 0.32;
+const FM_KINDS = new Set(["fm-simple", "fm-cascade", "fm-feedback"]);
+
+const ICONS = {
+  hear: '<path d="M4 10v4h3l4 4V6L7 10H4zm13.5 2a4.5 4.5 0 0 0-2.4-4v8a4.5 4.5 0 0 0 2.4-4zm-2.4-7.2v1.6a7.5 7.5 0 0 1 0 11.2v1.6a9 9 0 0 0 0-14.4z" fill="currentColor"/>',
+  mute: '<path d="M4 10v4h3l4 4V6L7 10H4zm15.1-3.1-1.4 1.4A4.5 4.5 0 0 1 19.5 12a4.5 4.5 0 0 1-1.1 3l1.4 1.4A6.5 6.5 0 0 0 21.5 12a6.5 6.5 0 0 0-2.4-5.1zM16 9.2l5.8 5.8-1.1 1.1L14.9 10.3 16 9.2z" fill="currentColor"/>',
+};
+
+const COUNTABLE = new Set(["triangle", "square", "sawtooth", "pulse", "brass", "flute", "strings"]);
+
+const KEYS = [
+  ["C", 262, false], ["C#", 277, true], ["D", 294, false], ["D#", 311, true],
+  ["E", 330, false], ["F", 349, false], ["F#", 370, true], ["G", 392, false],
+  ["G#", 415, true], ["A", 440, false], ["A#", 466, true], ["B", 494, false], ["C", 523, false],
+];
+
+const HOLD = `
+class Hold extends AudioWorkletProcessor {
+  constructor() { super(); this.acc = 0; this.held = 0; }
+  static get parameterDescriptors() {
+    return [{ name: "step", defaultValue: 1, minValue: 1, maxValue: 400, automationRate: "k-rate" }];
+  }
+  process(inputs, outputs, params) {
+    const input = inputs[0][0];
+    const output = outputs[0][0];
+    if (!output) return true;
+    const step = Math.max(1, params.step[0] | 0);
+    for (let i = 0; i < output.length; i++) {
+      if (this.acc % step === 0) this.held = input ? input[i] : 0;
+      output[i] = this.held;
+      this.acc++;
+    }
+    return true;
+  }
+}
+registerProcessor("hold-grit", Hold);
+`;
+
+const bus = {
+  ctx: null,
+  input: null,
+  filter: null,
+  hold: null,
+  async ensure() {
+    if (this.ctx) {
+      if (this.ctx.state === "suspended") await this.ctx.resume();
+      return this;
+    }
+    this.ctx = new AudioContext();
+    this.input = this.ctx.createGain();
+    this.filter = this.ctx.createBiquadFilter();
+    this.filter.type = "lowpass";
+    this.filter.frequency.value = 8000;
+    this.filter.Q.value = 0.7;
+    try {
+      const url = URL.createObjectURL(new Blob([HOLD], { type: "text/javascript" }));
+      try {
+        await this.ctx.audioWorklet.addModule(url);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+      this.hold = new AudioWorkletNode(this.ctx, "hold-grit");
+      this.input.connect(this.hold);
+      this.hold.connect(this.filter);
+    } catch {
+      this.input.connect(this.filter);
+    }
+    this.filter.connect(this.ctx.destination);
+    return this;
+  },
+  setBright(hz) {
+    if (!this.filter) return;
+    this.filter.frequency.setTargetAtTime(hz, this.ctx.currentTime, 0.03);
+  },
+  setGrit(amount) {
+    if (!this.hold) return;
+    const step = 1 + Math.round((amount ** 1.35) * 70);
+    this.hold.parameters.get("step").setTargetAtTime(step, this.ctx.currentTime, 0.03);
+  },
+};
+
+const state = {
+  wave: "sine",
+  frequency: 220,
+  playing: false,
+  theta: 0,
+  cm: "1:1",
+  index: 1.6,
+  count: 8,
+  vibrato: false,
+  bright: 8000,
+  grit: 0,
+  gesture: 0,
+};
+
+let recipe = series(state.wave, state.count);
+const additive = new AdditiveSynth();
+const fm = new FmSynth();
+
+const el = {
+  app: document.getElementById("app"),
+  play: document.getElementById("play"),
+  playLabel: document.getElementById("play-label"),
+  playIcon: document.getElementById("play-icon"),
+  freq: document.getElementById("freq"),
+  freqOut: document.getElementById("freq-out"),
+  index: document.getElementById("index"),
+  indexOut: document.getElementById("index-out"),
+  indexWrap: document.getElementById("index-wrap"),
+  tones: document.getElementById("tones"),
+  tonesOut: document.getElementById("tones-out"),
+  tonesWrap: document.getElementById("tones-wrap"),
+  bright: document.getElementById("bright"),
+  brightOut: document.getElementById("bright-out"),
+  grit: document.getElementById("grit"),
+  gritOut: document.getElementById("grit-out"),
+  keys: document.getElementById("keys"),
+  wobble: document.getElementById("act-wobble"),
+  algo: document.getElementById("algo"),
+  status: document.getElementById("status"),
+  statusText: document.getElementById("status-text"),
+  machineNote: document.getElementById("machine-note"),
+  barNote: document.getElementById("bar-note"),
+  barKicker: document.getElementById("bar-kicker"),
+  cMachine: document.getElementById("c-machine"),
+  cBars: document.getElementById("c-bars"),
+  cBessel: document.getElementById("c-bessel"),
+  besselCell: document.getElementById("bessel-cell"),
+  cWater: document.getElementById("c-water"),
+  waterCell: document.getElementById("water-cell"),
+};
+
+function isFm() {
+  return state.wave === "fm" || FM_KINDS.has(state.wave);
+}
+
+function cm() {
+  return CM[state.cm] || CM["1:1"];
+}
+
+function currentRecipe() {
+  if (isFm()) return fmTerms(state.index, cm());
+  return series(state.wave, state.count);
+}
+
+function liveTerms() {
+  if (isFm()) {
+    return recipe.map((p) => ({ ...p, target: p.target ?? p.amp, amp: p.amp }));
+  }
+  if (!state.playing || !additive.ctx) {
+    return recipe.map((p) => ({ ...p, target: p.amp, amp: p.amp }));
+  }
+  return withLiveAmps(recipe, additive.weights());
+}
+
+function fmHint() {
+  if (!isFm()) return null;
+  const c = cm();
+  return { index: state.index, ratio: c.m / c.c, fc: state.frequency * c.c };
+}
+
+function paintSpectrum(terms) {
+  el.app.classList.toggle("fm-simple", isFm());
+  el.besselCell.hidden = !isFm();
+  el.waterCell.hidden = !isFm();
+  for (const c of [el.cBessel, el.cWater, el.cBars]) {
+    if (c) {
+      c.cssW = 0;
+      c.cssH = 0;
+    }
+  }
+  if (isFm()) {
+    drawBesselFamily(el.cBessel, state.index);
+    drawWaterfall(el.cWater, state.index);
+    drawAudibleSpectrum(el.cBars, state.index, state.frequency, cm());
+  } else {
+    drawBars(el.cBars, terms, state.frequency);
+  }
+}
+
+function theoryCopy() {
+  const t = theory(state.frequency, state.index, cm());
+  return `Strength ${state.index.toFixed(1)}. The wobble is about ${Math.round(t.fm)} Hz.`;
+}
+
+function fmSentence() {
+  if (state.index < 0.35) return "Almost a plain tone. Raise Strength and new tones appear.";
+  if (state.index < 2) return "New tones walk outward as Strength goes up.";
+  return "Lots of extra tones. The middle one can almost vanish.";
+}
+
+function setRecipe() {
+  recipe = currentRecipe();
+  const fmOn = isFm();
+  el.app.classList.toggle("fm-mode", fmOn);
+  el.indexWrap.hidden = !fmOn;
+  el.tonesWrap.hidden = fmOn || !COUNTABLE.has(state.wave);
+  el.algo.hidden = !fmOn;
+  el.barKicker.textContent = fmOn ? "Extra tones" : "Tones";
+  if (fmOn) {
+    el.machineNote.textContent = fmSentence();
+    el.barNote.textContent = theoryCopy();
+    document.querySelectorAll("[data-cm]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cm === state.cm);
+    });
+  } else {
+    el.machineNote.textContent = NOTES[state.wave] || NOTES.sine;
+    el.barNote.textContent = BAR_NOTES[state.wave] || "";
+  }
+  if (fmOn && fm.ready) fm.set(state.frequency, state.index, cm());
+  if (!fmOn && additive.ctx) additive.setRecipe(recipe, state.frequency);
+  const terms = liveTerms();
+  paintSpectrum(terms);
+  drawMachine(el.cMachine, terms, state.theta, fmHint());
+}
+
+function updatePlayUi() {
+  const perc = !isFm() && recipe.some((p) => p.mode === "perc");
+  el.play.setAttribute("aria-pressed", String(state.playing));
+  el.playLabel.textContent = state.playing ? "Mute" : perc ? "Strike" : "Hear it";
+  el.playIcon.innerHTML = state.playing ? ICONS.mute : ICONS.hear;
+  el.status.hidden = !state.playing;
+  el.status.dataset.on = String(state.playing);
+  el.statusText.textContent = state.playing ? `${Math.round(state.frequency)} Hz` : "";
+  el.freqOut.textContent = `${Math.round(state.frequency)} Hz`;
+  el.indexOut.textContent = state.index.toFixed(1);
+}
+
+async function setPlaying(on) {
+  if (on) {
+    try {
+      const live = await bus.ensure();
+      bus.setBright(state.bright);
+      bus.setGrit(state.grit / 100);
+      if (isFm()) {
+        await fm.ensure(live.ctx, live.input);
+        additive.noteOff();
+        fm.set(state.frequency, state.index, cm());
+        fm.noteOn();
+      } else {
+        await additive.ensure(live.ctx, live.input);
+        fm.noteOff();
+        additive.setRecipe(recipe, state.frequency);
+        additive.noteOn();
+      }
+    } catch {
+      el.machineNote.textContent = "The browser blocked sound. Click again.";
+      return;
+    }
+    state.playing = true;
+    updatePlayUi();
+    return;
+  }
+  if (!state.playing) return;
+  additive.noteOff();
+  fm.noteOff();
+  state.playing = false;
+  updatePlayUi();
+}
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last = performance.now();
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (!reduced) state.theta += 2 * Math.PI * VISUAL_HZ * dt;
+  if (state.vibrato && state.playing && state.gesture === 0) {
+    const f = state.frequency * (1 + 0.012 * Math.sin(now / 1000 * Math.PI * 10));
+    if (isFm()) fm.set(f, state.index, cm());
+    else additive.setFrequency(f);
+  }
+  const terms = liveTerms();
+  drawMachine(el.cMachine, terms, state.theta, fmHint());
+  if (state.playing && !isFm()) paintSpectrum(terms);
+  requestAnimationFrame(frame);
+}
+
+el.play.addEventListener("click", (ev) => {
+  ev.preventDefault();
+  if (state.playing && !isFm() && recipe.some((p) => p.mode === "perc")) {
+    additive.noteOn();
+    return;
+  }
+  setPlaying(!state.playing);
+});
+
+document.querySelectorAll("[data-wave]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.wave = btn.dataset.wave;
+    document.querySelectorAll("[data-wave]").forEach((b) => b.classList.toggle("active", b === btn));
+    setRecipe();
+    updatePlayUi();
+    if (state.playing) setPlaying(true);
+  });
+});
+
+document.querySelectorAll("[data-cm]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.cm = btn.dataset.cm;
+    setRecipe();
+    if (state.playing && isFm()) fm.set(state.frequency, state.index, cm());
+  });
+});
+
+el.freq.addEventListener("input", () => {
+  state.frequency = Number(el.freq.value);
+  el.freqOut.textContent = `${Math.round(state.frequency)} Hz`;
+  if (state.playing) el.statusText.textContent = `${Math.round(state.frequency)} Hz`;
+  if (isFm()) {
+    fm.set(state.frequency, state.index, cm());
+    el.barNote.textContent = theoryCopy();
+  } else additive.setFrequency(state.frequency);
+  paintSpectrum(liveTerms());
+});
+
+function applyIndex(I) {
+  state.index = Math.round(I * 20) / 20;
+  el.index.value = String(state.index);
+  el.indexOut.textContent = state.index.toFixed(1);
+  recipe = currentRecipe();
+  if (isFm() && fm.ready) fm.set(state.frequency, state.index, cm());
+  if (isFm()) el.barNote.textContent = theoryCopy();
+  if (isFm()) el.machineNote.textContent = fmSentence();
+  const terms = liveTerms();
+  paintSpectrum(terms);
+  drawMachine(el.cMachine, terms, state.theta, fmHint());
+}
+
+el.index.addEventListener("input", () => {
+  applyIndex(Number(el.index.value));
+});
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function nudge(freq) {
+  state.frequency = freq;
+  el.freq.value = String(freq);
+  el.freqOut.textContent = `${Math.round(freq)} Hz`;
+  if (isFm() && fm.ready) fm.set(freq, state.index, cm());
+  else if (additive.ctx) {
+    additive.setFrequency(freq);
+    if (recipe.some((p) => p.mode === "perc")) additive.noteOn();
+  }
+  updatePlayUi();
+}
+
+async function runLine(ratios, ms) {
+  const token = ++state.gesture;
+  const root = Math.min(state.frequency, 320);
+  if (!state.playing) await setPlaying(true);
+  for (const ratio of ratios) {
+    if (token !== state.gesture) return;
+    await nudge(Math.round(Math.min(660, Math.max(110, root * ratio))));
+    await sleep(ms);
+  }
+  if (token === state.gesture) state.gesture = 0;
+}
+
+document.getElementById("act-scale").addEventListener("click", () => {
+  runLine([1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 15 / 8, 2], 260);
+});
+
+document.getElementById("act-arp").addEventListener("click", () => {
+  runLine([1, 5 / 4, 3 / 2, 2], 240);
+});
+
+document.getElementById("act-glide").addEventListener("click", async () => {
+  const token = ++state.gesture;
+  if (!state.playing) await setPlaying(true);
+  const steps = 32;
+  for (let i = 0; i <= steps; i++) {
+    if (token !== state.gesture) return;
+    const u = i / steps;
+    const fold = u < 0.5 ? u * 2 : (1 - u) * 2;
+    await nudge(Math.round(150 + (620 - 150) * fold));
+    await sleep(46);
+  }
+  if (token === state.gesture) state.gesture = 0;
+});
+
+el.wobble.addEventListener("click", () => {
+  state.vibrato = !state.vibrato;
+  el.wobble.classList.toggle("active", state.vibrato);
+  el.wobble.setAttribute("aria-pressed", String(state.vibrato));
+});
+
+document.getElementById("act-save").addEventListener("click", () => {
+  const shaped = isFm() ? { index: state.index, c: cm().c, m: cm().m } : null;
+  const bytes = renderWav(currentRecipe(), state.frequency, 1.4, shaped);
+  const blob = new Blob([bytes], { type: "audio/wav" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `harmonic-${state.wave}.wav`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+  el.machineNote.textContent = "Saved a short recording of this sound.";
+});
+
+el.tones.addEventListener("input", () => {
+  state.count = Number(el.tones.value);
+  el.tonesOut.textContent = String(state.count);
+  setRecipe();
+  updatePlayUi();
+});
+
+el.bright.addEventListener("input", () => {
+  state.bright = Number(el.bright.value);
+  el.brightOut.textContent = state.bright >= 7600 ? "open" : state.bright < 1000 ? `${state.bright} Hz` : `${(state.bright / 1000).toFixed(1)} kHz`;
+  bus.setBright(state.bright);
+});
+
+el.grit.addEventListener("input", () => {
+  state.grit = Number(el.grit.value);
+  el.gritOut.textContent = state.grit === 0 ? "clean" : String(state.grit);
+  bus.setGrit(state.grit / 100);
+});
+
+for (const [name, freq, black] of KEYS) {
+  const key = document.createElement("button");
+  key.type = "button";
+  key.className = black ? "key black" : "key";
+  key.textContent = name;
+  key.addEventListener("click", async () => {
+    state.gesture += 1;
+    if (!state.playing) await setPlaying(true);
+    await nudge(freq);
+    state.gesture = 0;
+  });
+  el.keys.appendChild(key);
+}
+
+function besselPointer(ev) {
+  if (el.besselCell.hidden) return;
+  const I = indexFromPointer(el.cBessel, ev.clientX);
+  if (I == null) return;
+  applyIndex(I);
+}
+
+el.cBessel.addEventListener("pointerdown", (ev) => {
+  el.cBessel.setPointerCapture?.(ev.pointerId);
+  besselPointer(ev);
+});
+el.cBessel.addEventListener("pointermove", (ev) => {
+  if (ev.buttons) besselPointer(ev);
+});
+el.cWater.addEventListener("pointerdown", (ev) => {
+  el.cWater.setPointerCapture?.(ev.pointerId);
+  const I = indexFromPointer(el.cWater, ev.clientX);
+  if (I != null) applyIndex(I);
+});
+el.cWater.addEventListener("pointermove", (ev) => {
+  if (!ev.buttons) return;
+  const I = indexFromPointer(el.cWater, ev.clientX);
+  if (I != null) applyIndex(I);
+});
+
+window.addEventListener("keydown", (ev) => {
+  if (ev.target.closest("input, textarea, select")) return;
+  if (ev.code !== "Space") return;
+  ev.preventDefault();
+  if (el.play.contains(ev.target)) return;
+  el.play.click();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state.playing) setPlaying(false);
+});
+
+const ro = new ResizeObserver(() => {
+  const terms = liveTerms();
+  drawMachine(el.cMachine, terms, state.theta, fmHint());
+  paintSpectrum(terms);
+});
+ro.observe(el.cMachine.parentElement);
+ro.observe(el.cBars.parentElement);
+if (el.besselCell) ro.observe(el.besselCell);
+if (el.waterCell) ro.observe(el.waterCell);
+
+setRecipe();
+updatePlayUi();
+requestAnimationFrame(frame);
+
+window.addEventListener("bench-apply", (ev) => {
+  const d = ev.detail || {};
+  if (d.wave) {
+    state.wave = d.wave;
+    document.querySelectorAll("[data-wave]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.wave === d.wave);
+    });
+  }
+  if (typeof d.frequency === "number" && Number.isFinite(d.frequency)) {
+    state.frequency = Math.min(660, Math.max(110, d.frequency));
+    el.freq.value = String(Math.round(state.frequency));
+  }
+  if (typeof d.index === "number" && Number.isFinite(d.index)) {
+    state.index = Math.min(6, Math.max(0, d.index));
+    el.index.value = String(state.index);
+  }
+  if (d.cm) {
+    state.cm = d.cm;
+  }
+  setRecipe();
+  updatePlayUi();
+  if (state.playing) setPlaying(true);
+});
+
+
+/* localbot.js */
+/** In-browser lab commands. No server — safe for GitHub Pages. */
+
+const WAVE_ALIAS = {
+  sine: "sine", sin: "sine", cosine: "cosine", cos: "cosine",
+  square: "square", sq: "square", saw: "sawtooth", sawtooth: "sawtooth",
+  tri: "triangle", triangle: "triangle", noise: "noise", white: "noise",
+  impulse: "impulse", rect: "rect", gauss: "gaussian", gaussian: "gaussian",
+  chirp: "chirp", organ: "organ", bell: "bell", dc: "dc",
+  pulse: "pulse", brass: "brass", horn: "brass", flute: "flute",
+  strings: "strings", string: "strings", drum: "drum",
+};
+
+function botTokens(raw) {
+  const out = [];
+  const re = /"([^"]*)"|(\S+)/g;
+  const src = String(raw || "").trim().replace(/^\//, "");
+  let m;
+  while ((m = re.exec(src))) out.push(m[1] != null ? m[1] : m[2]);
+  return out;
+}
+
+function numAt(toks, i, fallback) {
+  const v = Number(toks[i]);
+  return Number.isFinite(v) ? v : fallback;
+}
+
+function nextPow2(n) {
+  let p = 1;
+  while (p < n) p <<= 1;
+  return p;
+}
+
+function fftInPlace(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      const tr = re[i]; re[i] = re[j]; re[j] = tr;
+      const ti = im[i]; im[i] = im[j]; im[j] = ti;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (-2 * Math.PI) / len;
+    const wr = Math.cos(ang);
+    const wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let vr = 1;
+      let vi = 0;
+      const half = len >> 1;
+      for (let k = 0; k < half; k++) {
+        const j = i + k + half;
+        const tr = re[j] * vr - im[j] * vi;
+        const ti = re[j] * vi + im[j] * vr;
+        re[j] = re[i + k] - tr;
+        im[j] = im[i + k] - ti;
+        re[i + k] += tr;
+        im[i + k] += ti;
+        const nr = vr * wr - vi * wi;
+        vi = vr * wi + vi * wr;
+        vr = nr;
+      }
+    }
+  }
+}
+
+function i0(x) {
+  let acc = 1;
+  let term = 1;
+  const h = x * 0.5;
+  for (let k = 1; k < 30; k++) {
+    term *= (h * h) / (k * k);
+    acc += term;
+    if (term < 1e-12 * acc) break;
+  }
+  return acc;
+}
+
+function windowFn(name, n) {
+  const w = new Float64Array(n);
+  const key = (name || "hann").toLowerCase();
+  const beta = 8;
+  const i0b = i0(beta);
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0 : i / (n - 1);
+    if (key === "rectangular" || key === "rect" || key === "box") w[i] = 1;
+    else if (key === "hamming") w[i] = 0.54 - 0.46 * Math.cos(2 * Math.PI * t);
+    else if (key === "blackman") w[i] = 0.42 - 0.5 * Math.cos(2 * Math.PI * t) + 0.08 * Math.cos(4 * Math.PI * t);
+    else if (key === "bartlett") w[i] = 1 - Math.abs(2 * t - 1);
+    else if (key === "kaiser") w[i] = i0(beta * Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 2))) / i0b;
+    else w[i] = 0.5 * (1 - Math.cos(2 * Math.PI * t));
+  }
+  return w;
+}
+
+function sampleWave(kind, n, freq, fs) {
+  const baked = ["sine", "triangle", "square", "sawtooth", "pulse", "organ", "brass", "flute", "strings", "bell", "noise", "drum"];
+  if (baked.includes(kind)) {
+    const recipe = series(kind, 12);
+    const y = new Float64Array(n);
+    for (let i = 0; i < n; i++) y[i] = sampleY(recipe, 2 * Math.PI * (freq / fs) * i);
+    return y;
+  }
+  const y = new Float64Array(n);
+  const f = freq / fs;
+  if (kind === "impulse") {
+    y[0] = 1;
+    return y;
+  }
+  if (kind === "dc") {
+    y.fill(1);
+    return y;
+  }
+  if (kind === "noise") {
+    for (let i = 0; i < n; i++) y[i] = Math.random() * 2 - 1;
+    return y;
+  }
+  for (let i = 0; i < n; i++) {
+    const t = i / fs;
+    const p = 2 * Math.PI * f * i;
+    if (kind === "cosine") y[i] = Math.cos(p);
+    else if (kind === "square") y[i] = Math.sin(p) >= 0 ? 1 : -1;
+    else if (kind === "sawtooth") y[i] = 2 * ((f * i) % 1) - 1;
+    else if (kind === "triangle") y[i] = 2 * Math.abs(2 * ((f * i) % 1) - 1) - 1;
+    else if (kind === "rect") y[i] = Math.abs(((f * i + 0.25) % 1) - 0.5) < 0.15 ? 1 : 0;
+    else if (kind === "gaussian") {
+      const z = (i - n / 2) / (n * 0.04);
+      y[i] = Math.exp(-0.5 * z * z);
+    } else if (kind === "chirp") {
+      const f1 = freq * 6;
+      const k = (f1 - freq) / (n / fs);
+      y[i] = Math.sin(2 * Math.PI * (freq * t + 0.5 * k * t * t));
+    } else if (kind === "organ") {
+      const bars = [0.5, 1, 1.5, 2, 3, 4, 6, 8];
+      const amps = [0.45, 1, 0.35, 0.7, 0.4, 0.28, 0.12, 0.16];
+      let s = 0;
+      for (let b = 0; b < bars.length; b++) s += amps[b] * Math.sin(p * bars[b]);
+      y[i] = s / 2.2;
+    } else if (kind === "bell") {
+      const part = [0.56, 0.92, 1.19, 1.71, 2, 2.74, 3];
+      const amps = [0.4, 0.3, 0.8, 0.9, 1, 0.5, 0.35];
+      let s = 0;
+      for (let b = 0; b < part.length; b++) s += amps[b] * Math.sin(p * part[b]);
+      y[i] = s / 3;
+    } else y[i] = Math.sin(p);
+  }
+  return y;
+}
+
+function magSpectrum(y, winName) {
+  const n = nextPow2(y.length);
+  const re = new Float64Array(n);
+  const im = new Float64Array(n);
+  const w = windowFn(winName, y.length);
+  let wsum = 0;
+  for (let i = 0; i < y.length; i++) {
+    re[i] = y[i] * w[i];
+    wsum += w[i];
+  }
+  fftInPlace(re, im);
+  const half = n >> 1;
+  const mag = new Float64Array(half);
+  const scale = wsum || 1;
+  for (let k = 0; k < half; k++) mag[k] = Math.hypot(re[k], im[k]) / scale;
+  return { mag, n };
+}
+
+function firKernel(kind, cutoff, n, fs) {
+  const taps = n % 2 ? n : n + 1;
+  const h = new Float64Array(taps);
+  const mid = (taps - 1) / 2;
+  const fc = cutoff / fs;
+  for (let i = 0; i < taps; i++) {
+    const m = i - mid;
+    const sinc = m === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * m) / (Math.PI * m);
+    const hann = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (taps - 1)));
+    if (kind === "highpass") h[i] = ((m === 0 ? 1 : 0) - sinc) * hann;
+    else if (kind === "bandpass" || kind === "bandstop") {
+      const fc2 = Math.min(0.45, fc * 1.8);
+      const sinc2 = m === 0 ? 2 * fc2 : Math.sin(2 * Math.PI * fc2 * m) / (Math.PI * m);
+      const bp = (sinc2 - sinc) * hann;
+      h[i] = kind === "bandstop" ? ((m === 0 ? 1 : 0) * hann - bp) : bp;
+    } else h[i] = sinc * hann;
+  }
+  return h;
+}
+
+function convolve(a, b) {
+  const n = a.length + b.length - 1;
+  const y = new Float64Array(n);
+  for (let i = 0; i < a.length; i++) {
+    for (let j = 0; j < b.length; j++) y[i + j] += a[i] * b[j];
+  }
+  return y;
+}
+
+function downsampleAlias(freq, fs) {
+  const nyq = fs / 2;
+  let f = Math.abs(freq);
+  while (f > nyq) {
+    const k = Math.floor(f / fs);
+    const folded = f - k * fs;
+    f = folded > nyq ? fs - folded : folded;
+  }
+  return f;
+}
+
+const CHART_BG = "#121316";
+const CHART_FG = "#eceae6";
+const CHART_MUTE = "#9a9b9f";
+const CHART_GRID = "rgba(236,234,230,0.12)";
+const CHART_A = "#d4c5a9";
+const CHART_B = "#7a9e9f";
+
+function chartPng(title, panels) {
+  const W = 960;
+  const H = 64 + panels.length * 168;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const g = canvas.getContext("2d");
+  g.fillStyle = CHART_BG;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = CHART_FG;
+  g.font = "600 18px IBM Plex Sans, sans-serif";
+  g.fillText(title, 20, 32);
+  panels.forEach((panel, pi) => {
+    const top = 52 + pi * 168;
+    const left = 48;
+    const pw = W - 68;
+    const ph = 128;
+    g.strokeStyle = CHART_GRID;
+    g.lineWidth = 1;
+    g.strokeRect(left, top, pw, ph);
+    for (let i = 1; i < 4; i++) {
+      const y = top + (ph * i) / 4;
+      g.beginPath();
+      g.moveTo(left, y);
+      g.lineTo(left + pw, y);
+      g.stroke();
+    }
+    const ys = panel.y;
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (let i = 0; i < ys.length; i++) {
+      if (ys[i] < lo) lo = ys[i];
+      if (ys[i] > hi) hi = ys[i];
+    }
+    if (!(hi > lo)) {
+      lo -= 1;
+      hi += 1;
+    }
+    const pad = (hi - lo) * 0.08;
+    lo -= pad;
+    hi += pad;
+    g.beginPath();
+    g.strokeStyle = panel.color || CHART_A;
+    g.lineWidth = 1.6;
+    const step = Math.max(1, Math.floor(ys.length / pw));
+    for (let i = 0; i < ys.length; i += step) {
+      const x = left + (i / (ys.length - 1 || 1)) * pw;
+      const y = top + ph - ((ys[i] - lo) / (hi - lo)) * ph;
+      if (i === 0) g.moveTo(x, y);
+      else g.lineTo(x, y);
+    }
+    g.stroke();
+    if (panel.bars) {
+      const bw = Math.max(2, pw / ys.length - 1);
+      g.fillStyle = panel.color || CHART_B;
+      for (let i = 0; i < ys.length; i++) {
+        const x = left + (i + 0.5) * (pw / ys.length);
+        const y0 = top + ph - ((0 - lo) / (hi - lo)) * ph;
+        const y1 = top + ph - ((ys[i] - lo) / (hi - lo)) * ph;
+        g.fillRect(x - bw / 2, Math.min(y0, y1), bw, Math.abs(y1 - y0));
+      }
+    }
+    g.fillStyle = CHART_MUTE;
+    g.font = "12px IBM Plex Sans, sans-serif";
+    g.fillText(panel.label || "", left, top - 6);
+  });
+  return canvas.toDataURL("image/png").split(",")[1];
+}
+
+function img(name, title, panels) {
+  return { name, png: chartPng(title, panels) };
+}
+
+function reply(text, images, apply) {
+  return { text, images: images || [], apply: apply || null };
+}
+
+function parseCm(tok) {
+  const key = String(tok || "1:1").replace("sqrt2", "√2");
+  if (CM[key]) return CM[key];
+  if (key === "1:sqrt(2)") return CM["1:√2"];
+  return CM["1:1"];
+}
+
+function benchWave(kind) {
+  const chips = new Set(["sine", "triangle", "square", "sawtooth", "pulse", "organ", "brass", "flute", "strings", "bell", "noise", "drum", "fm"]);
+  return chips.has(kind) ? kind : "square";
+}
+
+function cmdHelp() {
+  return reply(
+    "**Harmonic Bench** — runs entirely in this page.\n" +
+      "`/fft square 220 hann` spectrum of a wave\n" +
+      "`/fm 2.4 1:1 220` FM sidebands, Bessel weights\n" +
+      "`/bessel 1.6`  ·  `/miller 1.6` backward recurrence\n" +
+      "`/windows`  ·  `/filter lowpass 200 square`\n" +
+      "`/series square 16`  ·  `/sampling 440 800`\n" +
+      "`/convolve square impulse`  ·  `/validate`\n" +
+      "Sending a command also loads that sound on the bench.",
+  );
+}
+
+function cmdFft(toks) {
+  const kind = WAVE_ALIAS[(toks[1] || "square").toLowerCase()] || "square";
+  const freq = Math.min(2000, Math.max(20, numAt(toks, 2, 220)));
+  const win = (toks[3] || "hann").toLowerCase();
+  const fs = 8000;
+  const n = 1024;
+  const y = sampleWave(kind, n, freq, fs);
+  const { mag } = magSpectrum(y, win);
+  const show = mag.slice(0, 180);
+  const peak = show.reduce((m, v, i) => (v > show[m] ? i : m), 0);
+  const hz = (peak * fs) / nextPow2(n);
+  return reply(
+    `**${kind}** at ${freq} Hz, **${win}** window. Peak bin near **${hz.toFixed(0)} Hz**.`,
+    [
+      img("wave", kind, [{ y, label: "time", color: CHART_A }]),
+      img("spectrum", "magnitude", [{ y: show, label: "Hz →", color: CHART_B, bars: true }]),
+    ],
+    { wave: benchWave(kind), frequency: Math.min(660, freq) },
+  );
+}
+
+function cmdFm(toks) {
+  const index = Math.min(8, Math.max(0, numAt(toks, 1, 2.4)));
+  const cm = parseCm(toks[2] || "1:1");
+  const pitch = Math.min(880, Math.max(55, numAt(toks, 3, 220)));
+  const bands = simpleSidebands(index, cm.c, cm.m, 12);
+  const ys = bands.map((b) => b.amp);
+  const labels = bands.slice(0, 8).map((b) => `${b.label || b.n}:${b.amp.toFixed(3)}`).join("  ");
+  return reply(
+    `**FM** I=${index.toFixed(2)}  ${cm.label}  pitch ${pitch} Hz.\n${cm.story}\n${labels}`,
+    [img("fm", `Jₙ(${index.toFixed(2)}) folded`, [{ y: ys, label: "partial", color: CHART_B, bars: true }])],
+    { wave: "fm", index, cm: cm.id, frequency: Math.min(660, pitch) },
+  );
+}
+
+function cmdBessel(toks) {
+  const index = Math.min(8, Math.max(0, numAt(toks, 1, 1.6)));
+  const snap = besselSnapshot(index);
+  const orders = [];
+  for (let n = 0; n <= 8; n++) orders.push(besselJ(n, index));
+  return reply(
+    `**Jₙ(${index.toFixed(2)})**  ${besselInsight(index)}\n` +
+      orders.map((v, n) => `J${n}=${v.toFixed(3)}`).join("  "),
+    [img("bessel", "Bessel orders", [{ y: orders, label: "n = 0…8", color: CHART_A, bars: true }])],
+    { wave: "fm", index, cm: "1:1" },
+  );
+}
+
+function cmdMiller(toks) {
+  const index = Math.min(6, Math.max(0.2, numAt(toks, 1, 1.6)));
+  const back = millerJ(index, 10).values;
+  const fwd = forwardRecurrence(index, 10);
+  const lines = [];
+  for (let n = 0; n <= 8; n++) {
+    const truth = besselJ(n, index);
+    lines.push(`n=${n}  J=${truth.toFixed(4)}  Miller=${(back[n] ?? 0).toFixed(4)}  forward=${(fwd[n] ?? 0).toExponential(2)}`);
+  }
+  return reply(
+    `**Miller** at I=${index.toFixed(2)}. Backward recurrence stays stable; forward blows up once n passes I.\n` +
+      lines.join("\n"),
+    [
+      img("miller", "Miller vs truth", [
+        { y: back.slice(0, 9).map((v) => Math.abs(v)), label: "|Miller|", color: CHART_B, bars: true },
+      ]),
+    ],
+    { wave: "fm", index },
+  );
+}
+
+function cmdWindows() {
+  const n = 256;
+  const names = ["rectangular", "hann", "hamming", "blackman", "kaiser"];
+  const images = names.map((name) => img(name, name, [{ y: windowFn(name, n), label: name, color: CHART_A }]));
+  return reply("**Windows.** Hann is the default. Kaiser (β=8) keeps a lower sidelobe.", images);
+}
+
+function cmdFilter(toks) {
+  const kind = (toks[1] || "lowpass").toLowerCase();
+  const cutoff = Math.min(2000, Math.max(40, numAt(toks, 2, 200)));
+  const wave = WAVE_ALIAS[(toks[3] || "square").toLowerCase()] || "square";
+  const fs = 8000;
+  const x = sampleWave(wave, 512, 220, fs);
+  const h = firKernel(kind, cutoff, 63, fs);
+  const y = convolve(x, h).slice(0, 512);
+  const spec = magSpectrum(y, "hann").mag.slice(0, 160);
+  return reply(
+    `**${kind}** FIR, cutoff **${cutoff} Hz**, input **${wave}** @ 220 Hz.`,
+    [
+      img("filtered", "filtered", [{ y, label: "time", color: CHART_A }]),
+      img("spec", "spectrum", [{ y: spec, label: "Hz →", color: CHART_B, bars: true }]),
+    ],
+    { wave: benchWave(wave) },
+  );
+}
+
+function cmdSeries(toks) {
+  const kind = (toks[1] || "square").toLowerCase() === "saw" ? "sawtooth" : (toks[1] || "square").toLowerCase();
+  const count = Math.min(32, Math.max(1, numAt(toks, 2, 8) | 0));
+  const recipe = series(kind === "sawtooth" || kind === "square" || kind === "sine" ? kind : "square", count);
+  const N = 400;
+  const y = new Float64Array(N);
+  for (let i = 0; i < N; i++) y[i] = sampleY(recipe, (i / N) * Math.PI * 2);
+  return reply(
+    `**Fourier series** ${kind}, ${recipe.length} partials. Gibbs ringing stays at the jump — more terms make it narrower, not shorter.`,
+    [img("series", kind, [{ y, label: "one period", color: CHART_A }])],
+    { wave: kind === "sawtooth" ? "sawtooth" : kind === "sine" ? "sine" : "square" },
+  );
+}
+
+function cmdSampling(toks) {
+  const tone = Math.min(4000, Math.max(20, numAt(toks, 1, 440)));
+  const fs = Math.min(8000, Math.max(100, numAt(toks, 2, 800)));
+  const alias = downsampleAlias(tone, fs);
+  const n = 240;
+  const analog = sampleWave("sine", n, tone, fs * 8);
+  const held = new Float64Array(n);
+  const step = Math.max(1, Math.round((fs * 8) / fs));
+  for (let i = 0; i < n; i++) held[i] = analog[Math.floor(i / step) * step] || 0;
+  return reply(
+    `Tone **${tone} Hz** sampled at **${fs} Hz**. Nyquist is ${(fs / 2).toFixed(0)} Hz. Heard alias: **${alias.toFixed(1)} Hz**.`,
+    [img("sampling", "samples", [{ y: held, label: "held samples", color: CHART_B }])],
+    { wave: "sine", frequency: Math.min(660, Math.max(110, alias || tone)) },
+  );
+}
+
+function cmdConvolve(toks) {
+  const aKind = WAVE_ALIAS[(toks[1] || "square").toLowerCase()] || "square";
+  const bKind = WAVE_ALIAS[(toks[2] || "impulse").toLowerCase()] || "impulse";
+  const a = sampleWave(aKind, 128, 8, 128);
+  const b = sampleWave(bKind, bKind === "impulse" ? 16 : 48, 4, 128);
+  const y = convolve(a, b);
+  return reply(
+    `**Convolution** ${aKind} ∗ ${bKind}. An impulse leaves the wave unchanged. Anything else smears it — that smear is the filter.`,
+    [img("conv", "a ∗ b", [{ y, label: "result", color: CHART_A }])],
+  );
+}
+
+function cmdValidate() {
+  const n = 32;
+  const re = new Float64Array(n);
+  const im = new Float64Array(n);
+  for (let i = 0; i < n; i++) re[i] = Math.sin((2 * Math.PI * 3 * i) / n);
+  const timePower = re.reduce((s, v) => s + v * v, 0);
+  fftInPlace(re, im);
+  let specPower = 0;
+  for (let i = 0; i < n; i++) specPower += re[i] * re[i] + im[i] * im[i];
+  const parseval = Math.abs(specPower / n - timePower);
+  const I = 1.6;
+  let bsum = 0;
+  for (let k = -24; k <= 24; k++) {
+    const j = besselJ(k, I);
+    bsum += j * j;
+  }
+  const rec = recurrenceAt(I, 1);
+  const dRec = Math.abs(rec.residual);
+  return reply(
+    "**Checks**\n" +
+      `Parseval (sine, N=32): residual ${parseval.toExponential(2)}\n` +
+      `Σ Jₙ²(${I}) = ${bsum.toFixed(6)} (want 1)\n` +
+      `Recurrence J0+J2 vs (2/I)J1 residual ${dRec.toExponential(2)}`,
+  );
+}
+
+function runBenchCommand(raw) {
+  const toks = botTokens(raw);
+  const cmd = (toks[0] || "help").toLowerCase();
+  const alias = {
+    help: "help", fft: "fft", spectrum: "fft", dft: "fft", analyze: "fft",
+    signal: "fft", wave: "fft", tone: "fft",
+    fm: "fm", chowning: "fm", sidebands: "fm",
+    bessel: "bessel", miller: "miller",
+    windows: "windows", window: "windows",
+    filter: "filter", fir: "filter",
+    series: "series", gibbs: "series",
+    sampling: "sampling", alias: "sampling",
+    convolve: "convolve", convolution: "convolve",
+    validate: "validate", check: "validate",
+  }[cmd];
+  if (!alias) return reply("Unknown command. Try `/help`.");
+  if (alias === "help") return cmdHelp();
+  if (alias === "fft") return cmdFft(toks);
+  if (alias === "fm") return cmdFm(toks);
+  if (alias === "bessel") return cmdBessel(toks);
+  if (alias === "miller") return cmdMiller(toks);
+  if (alias === "windows") return cmdWindows();
+  if (alias === "filter") return cmdFilter(toks);
+  if (alias === "series") return cmdSeries(toks);
+  if (alias === "sampling") return cmdSampling(toks);
+  if (alias === "convolve") return cmdConvolve(toks);
+  return cmdValidate();
+}
+
+
+/* bot.js */
+const PICKS = [
+  { label: "Add tones", hint: "turns square", cmd: "/series square 12", say: "One tone is a sine. Add the odd ones and it becomes a square." },
+  { label: "Sharp corner", hint: "the jump stays", cmd: "/series square 6", say: "The corner always overshoots a little. More tones only make that spike narrower." },
+  { label: "Make it dark", hint: "cut the highs", cmd: "/filter lowpass 280 sawtooth", say: "A dark filter keeps the low tone and throws away the brightness." },
+  { label: "Wrong note", hint: "sampled too slow", cmd: "/sampling 440 800", say: "Sample too slowly and 440 Hz comes back as a lower note." },
+  { label: "Soft edges", hint: "less leak", cmd: "/windows", say: "Fade the edges of a clip and the extra tones leak less." },
+  { label: "Hollow", hint: "odd wobble", cmd: "/fm 2.4 1:2 220", say: "This wobble keeps the odd tones. It sounds hollow." },
+  { label: "Clang", hint: "off the grid", cmd: "/fm 2.4 1:√2 220", say: "These tones miss the musical grid, so the sound clangs." },
+  { label: "Horn", hint: "many tones", cmd: "/fft brass 196", say: "A horn is many tones, each a bit quieter than the one below." },
+  { label: "Bell hit", hint: "then it dies", cmd: "/fft bell 220", say: "A bell uses tones that are not nice multiples. The high ones die first." },
+  { label: "Energy", hint: "nothing lost", cmd: "/validate", say: "The energy in the wave matches the energy in the tones. Nothing is lost." },
+];
+
+const picksEl = document.getElementById("picks");
+const resultEl = document.getElementById("pick-result");
+const textEl = document.getElementById("pick-text");
+const picsEl = document.getElementById("pick-pics");
+
+function showPick(pick, button) {
+  document.querySelectorAll(".pick").forEach((b) => b.classList.toggle("active", b === button));
+  let data;
+  try {
+    data = runBenchCommand(pick.cmd);
+  } catch {
+    textEl.textContent = "That one did not draw. Try another.";
+    resultEl.hidden = false;
+    return;
+  }
+  textEl.textContent = pick.say;
+  picsEl.replaceChildren();
+  for (const img of (data.images || []).slice(0, 2)) {
+    const el = document.createElement("img");
+    el.alt = pick.label;
+    el.src = `data:image/png;base64,${img.png}`;
+    picsEl.appendChild(el);
+  }
+  resultEl.hidden = false;
+  if (data.apply) {
+    window.dispatchEvent(new CustomEvent("bench-apply", { detail: data.apply }));
+  }
+}
+
+for (const pick of PICKS) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "pick";
+  button.innerHTML = `<span class="pick-label"></span><span class="pick-hint"></span>`;
+  button.querySelector(".pick-label").textContent = pick.label;
+  button.querySelector(".pick-hint").textContent = pick.hint;
+  button.addEventListener("click", () => showPick(pick, button));
+  picksEl.appendChild(button);
+}
+
+</script>
+  </body>
+</html>

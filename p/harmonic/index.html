@@ -139,7 +139,7 @@ button:not(:disabled),
 
 .stage {
   display: grid;
-  grid-template-rows: minmax(260px, 1fr) minmax(180px, 220px);
+  grid-template-rows: minmax(220px, 1fr) auto minmax(150px, 200px);
   gap: 12px;
   min-height: 0;
   padding: 4px 24px 8px;
@@ -207,6 +207,89 @@ button:not(:disabled),
   color: var(--accent-fg);
   background: var(--trace);
   border-color: var(--trace);
+}
+
+.math-panel {
+  padding: 12px 16px 14px;
+  gap: 6px;
+}
+
+.math-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.math-badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: color-mix(in oklab, var(--ok) 22%, transparent);
+  color: var(--ok);
+}
+
+.math-badge[data-ok="false"] {
+  background: color-mix(in oklab, #c46a5a 24%, transparent);
+  color: #e7b2a8;
+}
+
+.fourier {
+  width: 100%;
+  height: 250px;
+  display: block;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 28% 60%, rgba(122, 158, 159, 0.16), transparent 55%),
+    #0c0d0f;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.math-formula {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--trace);
+}
+
+.math-plug {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+
+.math-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.math-table th {
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+  padding: 6px 8px 4px 0;
+}
+
+.math-table td {
+  padding: 3px 8px 3px 0;
+  border-top: 1px solid var(--border);
+}
+
+.math-table td:first-child,
+.math-table th:first-child {
+  color: var(--fg);
 }
 
 .panel canvas {
@@ -507,7 +590,7 @@ button:focus-visible {
   }
 
   .stage {
-    grid-template-rows: minmax(240px, 1fr) 160px;
+    grid-template-rows: minmax(200px, 1fr) auto minmax(140px, 180px);
   }
 
   .fm-simple .spec-row {
@@ -516,7 +599,7 @@ button:focus-visible {
   }
 
   .fm-mode .stage {
-    grid-template-rows: minmax(200px, 1fr) 420px;
+    grid-template-rows: minmax(180px, 1fr) auto minmax(280px, 420px);
   }
 
   .panel-head {
@@ -697,6 +780,16 @@ button:focus-visible {
             <span class="panel-note" id="machine-note">One pure tone. Press a sound, then Hear it.</span>
           </div>
           <canvas id="c-machine" aria-label="Harmonic epicycles drawing a wave"></canvas>
+        </section>
+        <section class="panel math-panel" aria-label="Math check">
+          <div class="math-head">
+            <span class="kicker">Math check</span>
+            <span class="math-badge" id="math-badge" data-ok="true">Matches</span>
+          </div>
+          <p class="math-formula" id="math-formula">y(t) = sin(2π f t)</p>
+          <canvas id="c-fourier" class="fourier" aria-label="Fourier transform. The wave is wound around a circle. The glowing dot is F of omega."></canvas>
+          <p class="math-plug" id="math-plug">The numbers update with the sound.</p>
+          <table class="math-table" id="math-table"></table>
         </section>
         <section class="panel bars-panel">
           <div class="panel-head">
@@ -2213,7 +2306,469 @@ function renderWav(recipe, freq, seconds = 1.2, fm = null) {
 }
 
 
+/* mathview.js */
+/** Live check: textbook formula vs the wave on screen, via a discrete projection. */
+
+function project(y, n, phase, cycles) {
+  const N = y.length;
+  let s = 0;
+  for (let i = 0; i < N; i++) {
+    const theta = (2 * Math.PI * cycles * i) / N;
+    s += y[i] * Math.sin(n * theta + phase);
+  }
+  return (2 / N) * s;
+}
+
+function waveOf(recipe, cycles, N) {
+  const y = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const theta = (2 * Math.PI * cycles * i) / N;
+    y[i] = sampleY(recipe, theta);
+  }
+  return y;
+}
+
+function fmt(v) {
+  if (!Number.isFinite(v)) return "—";
+  const a = Math.abs(v);
+  if (a !== 0 && (a < 0.001 || a >= 100)) return v.toExponential(2);
+  return v.toFixed(4);
+}
+
+function ruleAmp(kind, n) {
+  if (kind === "sine") return n === 1 ? 1 : 0;
+  if (kind === "square") return n % 2 === 1 ? 4 / (Math.PI * n) : 0;
+  if (kind === "triangle") {
+    if (n % 2 === 0) return 0;
+    const k = (n - 1) / 2;
+    const sign = k % 2 === 0 ? 1 : -1;
+    return (sign * 8) / (Math.PI * Math.PI * n * n);
+  }
+  if (kind === "sawtooth") return (n % 2 === 0 ? -1 : 1) * (2 / (Math.PI * n));
+  if (kind === "pulse") return Math.sin(n * Math.PI * 0.2) / (n * Math.PI);
+  if (kind === "brass") return 1 / n ** 1.15;
+  if (kind === "flute") {
+    const table = { 1: 1, 2: 0.28, 3: 0.1, 4: 0.04, 5: 0.02 };
+    return table[n] || 0;
+  }
+  if (kind === "strings") return 1.4 / n;
+  return null;
+}
+
+const FORMULA = {
+  sine: "y(t) = sin(2π f t)",
+  triangle: "y(t) = Σ  8 (−1)^k / (π² n²)  sin(2π n f t)    n = 2k+1",
+  square: "y(t) = Σ  4 / (π n)  sin(2π n f t)    n = 1, 3, 5…",
+  sawtooth: "y(t) = Σ  2 (−1)^(n+1) / (π n)  sin(2π n f t)",
+  pulse: "y(t) = Σ  sin(n π · 0.2) / (n π)  sin(2π n f t)",
+  brass: "y(t) = Σ  n^(−1.15)  sin(2π n f t)",
+  flute: "y(t) = 1.00 sin + 0.28 sin(2) + 0.10 sin(3) + 0.04 sin(4) + 0.02 sin(5)",
+  strings: "y(t) = Σ  (0.70/n) sin(2π n f t)  +  (0.70/n) sin, a few cents sharp",
+  organ: "y(t) = Σ  drawbar  aₙ sin(2π n f t)     n = ½, 1, 1½, 2, 3…",
+  bell: "y(t) = Σ  aₙ sin(2π rₙ f t)     rₙ is not a whole number",
+  noise: "No series. The picture is sin(17θ) sin(53θ), a stand-in for hiss.",
+  drum: "Drawn: sin(2π f t) + 0.45 sin(2π · 1.7 f t). The speaker then lets both die.",
+  fm: "y(t) = sin( 2π f c t  +  I sin(2π f m t) )  =  Σ  Jₙ(I) sin(2π (c + n m) f t)",
+};
+
+function solve(A, b) {
+  const n = b.length;
+  const M = A.map((row, i) => [...row, b[i]]);
+  for (let col = 0; col < n; col++) {
+    let pivot = col;
+    for (let r = col + 1; r < n; r++) {
+      if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+    }
+    const swap = M[col];
+    M[col] = M[pivot];
+    M[pivot] = swap;
+    const div = M[col][col];
+    if (Math.abs(div) < 1e-10) return null;
+    for (let c = col; c <= n; c++) M[col][c] /= div;
+    for (let r = 0; r < n; r++) {
+      if (r === col) continue;
+      const factor = M[r][col];
+      if (factor === 0) continue;
+      for (let c = col; c <= n; c++) M[r][c] -= factor * M[col][c];
+    }
+  }
+  return M.map((row) => row[n]);
+}
+
+function fitWave(y, bases) {
+  const M = bases.length;
+  const N = y.length;
+  const G = Array.from({ length: M }, () => new Float64Array(M));
+  const rhs = new Float64Array(M);
+  const s = new Float64Array(M);
+  for (let i = 0; i < N; i++) {
+    for (let k = 0; k < M; k++) s[k] = bases[k](i);
+    for (let r = 0; r < M; r++) {
+      rhs[r] += y[i] * s[r];
+      for (let c = r; c < M; c++) G[r][c] += s[r] * s[c];
+    }
+  }
+  for (let r = 0; r < M; r++) {
+    for (let c = 0; c < r; c++) G[r][c] = G[c][r];
+  }
+  return solve(G.map((row) => Array.from(row)), Array.from(rhs));
+}
+
+function additiveReport(kind, recipe, freq, count) {
+  const N = 4096;
+  const cycles = 32;
+  const y = waveOf(recipe, cycles, N);
+  const grouped = new Map();
+  for (const p of recipe) {
+    const noise = p.source === "noise" || p.mode === "noise";
+    const sign = Math.cos(p.phase || 0) >= 0 ? 1 : -1;
+    const key = noise ? "noise" : String(Math.round(p.n * 1e6) / 1e6);
+    const g = grouped.get(key) || { n: p.n, noise, amp: 0, label: p.label || key };
+    g.amp += noise ? p.amp : sign * p.amp;
+    grouped.set(key, g);
+  }
+  const parts = [...grouped.values()];
+  const bases = parts.map((g) => (i) => {
+    const theta = (2 * Math.PI * cycles * i) / N;
+    return g.noise ? Math.sin(17 * theta) * Math.sin(53 * theta) : Math.sin(g.n * theta);
+  });
+  const fitted = parts.length ? fitWave(y, bases) : [];
+  const rows = [];
+  let worst = 0;
+  const visible = parts.filter((g) => !g.noise).slice(0, 6);
+  for (const g of visible) {
+    const idx = parts.indexOf(g);
+    const rule = ruleAmp(kind, g.n);
+    const expected = rule == null ? g.amp : rule;
+    const measured = fitted ? fitted[idx] : NaN;
+    const err = measured - expected;
+    worst = Math.max(worst, Math.abs(err));
+    rows.push({
+      name: g.label,
+      formula: fmt(expected),
+      wave: fmt(measured),
+      err: fmt(err),
+    });
+  }
+  if (!rows.length) rows.push({ name: "—", formula: "—", wave: "—", err: "—" });
+  const ok = worst < 1e-3;
+  return {
+    formula: FORMULA[kind] || FORMULA.sine,
+    plug: `f = ${Math.round(freq)} Hz · ${count} tones kept · largest gap ${fmt(worst)}`,
+    headers: ["tone", "formula", "in the wave", "gap"],
+    rows,
+    ok,
+    badge: ok ? "Matches" : "Off",
+  };
+}
+
+function foldedBessel(index, c, m) {
+  const bins = new Map();
+  const order = Math.max(14, Math.ceil(Math.abs(index) + 5));
+  for (let n = -order; n <= order; n++) {
+    let amp = besselJ(n, index);
+    let fr = c + n * m;
+    if (fr < 0) {
+      fr = -fr;
+      amp = -amp;
+    }
+    if (fr < 1e-4) continue;
+    const key = Math.round(fr * 1e6) / 1e6;
+    bins.set(key, (bins.get(key) || 0) + amp);
+  }
+  return [...bins.entries()].sort((a, b) => a[0] - b[0]);
+}
+
+function fmReport(freq, index, cm) {
+  const N = 8192;
+  const cycles = 48;
+  const y = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const p = (2 * Math.PI * cycles * cm.c * i) / N;
+    y[i] = Math.sin(p + index * Math.sin((cm.m / cm.c) * p));
+  }
+  const folded = foldedBessel(index, cm.c, cm.m).filter(([, a]) => Math.abs(a) >= 0.03);
+  const bases = folded.map(([fr]) => (i) => {
+    const theta = (2 * Math.PI * cycles * i) / N;
+    return Math.sin(fr * theta);
+  });
+  const fitted = folded.length ? fitWave(y, bases) : [];
+  const rows = [];
+  let worst = 0;
+  folded.slice(0, 7).forEach(([fr, amp], idx) => {
+    const measured = fitted ? fitted[idx] : NaN;
+    const err = measured - amp;
+    worst = Math.max(worst, Math.abs(err));
+    rows.push({
+      name: Number.isInteger(fr) ? `${fr}f` : `${fr.toFixed(2)}f`,
+      formula: fmt(amp),
+      wave: fmt(measured),
+      err: fmt(err),
+    });
+  });
+  const energy = besselEnergy(index, 24);
+  const rec = recurrenceAt(index, 1);
+  const recErr = Math.abs(rec.residual);
+  worst = Math.max(worst, Math.abs(energy - 1), index > 0.05 ? recErr : 0);
+  const ok = worst < 2e-3;
+  return {
+    formula: FORMULA.fm,
+    plug:
+      `f = ${Math.round(freq)} Hz · c = ${cm.c} · m = ${cm.m} · I = ${index.toFixed(2)}` +
+      ` · Σ Jₙ² = ${energy.toFixed(6)} · J₀+J₂ − (2/I)J₁ = ${fmt(rec.residual)}`,
+    headers: ["tone", "Jₙ(I)", "in the wave", "gap"],
+    rows,
+    ok,
+    badge: ok ? "Matches" : "Off",
+  };
+}
+
+function mathReport(kind, recipe, freq, count, index, cm) {
+  if (kind === "fm") return fmReport(freq, index, cm);
+  return additiveReport(kind, recipe, freq, count);
+}
+
+function paintMath(report) {
+  const badge = document.getElementById("math-badge");
+  const formula = document.getElementById("math-formula");
+  const plug = document.getElementById("math-plug");
+  const table = document.getElementById("math-table");
+  if (!badge || !formula || !plug || !table) return;
+  badge.textContent = report.badge;
+  badge.dataset.ok = String(report.ok);
+  formula.textContent = report.formula;
+  plug.textContent = report.plug;
+  table.replaceChildren();
+  const head = document.createElement("tr");
+  for (const h of report.headers) {
+    const th = document.createElement("th");
+    th.textContent = h;
+    head.appendChild(th);
+  }
+  table.appendChild(head);
+  for (const row of report.rows) {
+    const tr = document.createElement("tr");
+    for (const key of ["name", "formula", "wave", "err"]) {
+      const td = document.createElement("td");
+      td.textContent = row[key];
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+}
+
+function showMath(kind, recipe, freq, count, index, cm) {
+  paintMath(mathReport(kind, recipe, freq, count, index, cm));
+  prepareFourier(recipe);
+  bindFourier();
+}
+
+const fourier = {
+  y: null,
+  mag: null,
+  magPeak: 1,
+  peak: 1,
+  omega: 0,
+  hold: false,
+  bound: false,
+};
+
+function prepareFourier(recipe) {
+  const N = 420;
+  const y = new Float64Array(N);
+  let peak = 0.001;
+  for (let i = 0; i < N; i++) {
+    const theta = (2 * Math.PI * i) / N;
+    y[i] = sampleY(recipe, theta);
+    peak = Math.max(peak, Math.abs(y[i]));
+  }
+  const steps = 168;
+  const mag = new Float64Array(steps);
+  let magPeak = 0.001;
+  const WMAX = 12;
+  for (let k = 0; k < steps; k++) {
+    const w = (k / (steps - 1)) * WMAX;
+    let re = 0;
+    let im = 0;
+    for (let i = 0; i < N; i++) {
+      const ang = (-2 * Math.PI * w * i) / N;
+      re += y[i] * Math.cos(ang);
+      im += y[i] * Math.sin(ang);
+    }
+    mag[k] = Math.hypot(re, im) / N;
+    magPeak = Math.max(magPeak, mag[k]);
+  }
+  fourier.y = y;
+  fourier.mag = mag;
+  fourier.magPeak = magPeak;
+  fourier.peak = peak;
+  fourier.wmax = WMAX;
+}
+
+function fitFourier(canvas) {
+  const parent = canvas.parentElement;
+  const w = Math.max(280, parent ? parent.clientWidth - 32 : 640);
+  const h = 250;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.cssW !== w || canvas.cssH !== h || canvas.dpr !== dpr) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.cssW = w;
+    canvas.cssH = h;
+    canvas.dpr = dpr;
+  }
+  return { w, h, ctx: canvas.getContext("2d") };
+}
+
+function drawFourier(canvas, now) {
+  if (!canvas || !fourier.y) return;
+  if (!fourier.hold) fourier.omega = (now / 1100) % fourier.wmax;
+  const { w, h, ctx } = fitFourier(canvas);
+  const omega = fourier.omega;
+  const y = fourier.y;
+  const N = y.length;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#0c0d0f";
+  ctx.fillRect(0, 0, w, h);
+
+  const cx = w * 0.28;
+  const cy = h * 0.58;
+  const scale = (Math.min(w * 0.22, h * 0.34)) / fourier.peak;
+
+  ctx.strokeStyle = "rgba(236,234,230,0.08)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, scale * fourier.peak, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - scale * fourier.peak, cy);
+  ctx.lineTo(cx + scale * fourier.peak, cy);
+  ctx.moveTo(cx, cy - scale * fourier.peak);
+  ctx.lineTo(cx, cy + scale * fourier.peak);
+  ctx.stroke();
+
+  ctx.beginPath();
+  let reSum = 0;
+  let imSum = 0;
+  for (let i = 0; i < N; i++) {
+    const ang = (-2 * Math.PI * omega * i) / N;
+    const re = y[i] * Math.cos(ang);
+    const im = y[i] * Math.sin(ang);
+    reSum += re;
+    imSum += im;
+    const x = cx + re * scale;
+    const py = cy - im * scale;
+    if (i === 0) ctx.moveTo(x, py);
+    else ctx.lineTo(x, py);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = "rgba(212,197,169,0.9)";
+  ctx.lineWidth = 1.7;
+  ctx.stroke();
+
+  const mx = cx + (reSum / N) * scale;
+  const my = cy - (imSum / N) * scale;
+  const magNow = Math.hypot(reSum, imSum) / N;
+  ctx.strokeStyle = "rgba(122,158,159,0.7)";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(mx, my);
+  ctx.stroke();
+  ctx.shadowColor = "#7a9e9f";
+  ctx.shadowBlur = 16;
+  ctx.fillStyle = "#d8ecec";
+  ctx.beginPath();
+  ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  const near = Math.abs(omega - Math.round(omega)) < 0.07 && omega > 0.2;
+  if (near) {
+    ctx.strokeStyle = "rgba(122,158,159,0.9)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(mx, my, 11, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  const plotL = w * 0.54;
+  const plotW = w * 0.42;
+  const base = h * 0.84;
+  const plotH = h * 0.58;
+  const steps = fourier.mag.length;
+  ctx.strokeStyle = "rgba(236,234,230,0.12)";
+  ctx.beginPath();
+  ctx.moveTo(plotL, base);
+  ctx.lineTo(plotL + plotW, base);
+  ctx.stroke();
+
+  const bw = plotW / steps;
+  for (let k = 0; k < steps; k++) {
+    const wk = (k / (steps - 1)) * fourier.wmax;
+    const bh = (fourier.mag[k] / fourier.magPeak) * plotH;
+    const hot = Math.abs(wk - omega) < 0.18;
+    ctx.fillStyle = hot ? "#7a9e9f" : "rgba(212,197,169,0.55)";
+    ctx.fillRect(plotL + k * bw, base - bh, Math.max(1, bw - 0.4), bh);
+  }
+  const sx = plotL + (omega / fourier.wmax) * plotW;
+  ctx.strokeStyle = "#eceae6";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(sx, base - plotH - 6);
+  ctx.lineTo(sx, base);
+  ctx.stroke();
+
+  ctx.fillStyle = "#d4c5a9";
+  ctx.font = "500 13px IBM Plex Mono, ui-monospace, monospace";
+  ctx.fillText("F(ω) = ∫ y(t) e^(−iωt) dt", 14, 22);
+  ctx.fillStyle = "#9a9b9f";
+  ctx.font = "12px IBM Plex Sans, sans-serif";
+  ctx.fillText("wound around the origin", 14, 40);
+  ctx.fillStyle = "#eceae6";
+  ctx.font = "500 13px IBM Plex Mono, ui-monospace, monospace";
+  const label = `ω = ${omega.toFixed(2)} × pitch     |F| = ${magNow.toFixed(3)}`;
+  ctx.fillText(label, plotL, 22);
+  ctx.fillStyle = "#9a9b9f";
+  ctx.font = "12px IBM Plex Sans, sans-serif";
+  ctx.fillText(near ? "on a harmonic — the loop closes" : "drag to park a frequency", plotL, 40);
+}
+
+function bindFourier() {
+  const canvas = document.getElementById("c-fourier");
+  if (!canvas || fourier.bound) return;
+  fourier.bound = true;
+  const park = (ev) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) / rect.width;
+    if (x < 0.52) return;
+    const u = (x - 0.54) / 0.42;
+    fourier.omega = Math.max(0, Math.min(fourier.wmax || 12, u * (fourier.wmax || 12)));
+    fourier.hold = true;
+  };
+  canvas.addEventListener("pointerdown", (ev) => {
+    canvas.setPointerCapture?.(ev.pointerId);
+    park(ev);
+  });
+  canvas.addEventListener("pointermove", (ev) => {
+    if (ev.buttons) park(ev);
+  });
+  canvas.addEventListener("pointerup", () => {
+    fourier.hold = false;
+  });
+  canvas.addEventListener("pointercancel", () => {
+    fourier.hold = false;
+  });
+}
+
+
 /* app.js */
+
 
 
 
@@ -2351,6 +2906,7 @@ const el = {
   besselCell: document.getElementById("bessel-cell"),
   cWater: document.getElementById("c-water"),
   waterCell: document.getElementById("water-cell"),
+  cFourier: document.getElementById("c-fourier"),
 };
 
 function isFm() {
@@ -2435,6 +2991,7 @@ function setRecipe() {
   const terms = liveTerms();
   paintSpectrum(terms);
   drawMachine(el.cMachine, terms, state.theta, fmHint());
+  showMath(isFm() ? "fm" : state.wave, recipe, state.frequency, state.count, state.index, cm());
 }
 
 function updatePlayUi() {
@@ -2495,6 +3052,7 @@ function frame(now) {
   }
   const terms = liveTerms();
   drawMachine(el.cMachine, terms, state.theta, fmHint());
+  drawFourier(el.cFourier, now);
   if (state.playing && !isFm()) paintSpectrum(terms);
   requestAnimationFrame(frame);
 }
@@ -2535,6 +3093,7 @@ el.freq.addEventListener("input", () => {
     el.barNote.textContent = theoryCopy();
   } else additive.setFrequency(state.frequency);
   paintSpectrum(liveTerms());
+  showMath(isFm() ? "fm" : state.wave, recipe, state.frequency, state.count, state.index, cm());
 });
 
 function applyIndex(I) {
@@ -2548,6 +3107,7 @@ function applyIndex(I) {
   const terms = liveTerms();
   paintSpectrum(terms);
   drawMachine(el.cMachine, terms, state.theta, fmHint());
+  showMath("fm", recipe, state.frequency, state.count, state.index, cm());
 }
 
 el.index.addEventListener("input", () => {

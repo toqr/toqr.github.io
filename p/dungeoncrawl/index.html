@@ -11,8 +11,11 @@ input,textarea{font:12px ui-monospace,monospace;background:#1b1a20;color:#c6c0b4
 button:disabled{opacity:.4;cursor:default}td button{white-space:nowrap}
 .page td:nth-child(2):not(:last-child){text-align:left}
 #view{width:min(900px,calc(100vw - 310px),calc((100vh - 120px)*4/3))}#view #c{width:100%}@media(max-width:900px){#view{width:100%}}
+#modes{text-align:center}#modes button{font-weight:bold;padding:7px 12px}#modes [aria-pressed=true]{background:#5a4a2a;border-color:#c9a862}
+#view{width:min(900px,calc(100vw - 310px),calc((100vh - 210px)*4/3))}@media(max-width:900px){#view{width:100%}}
+#modal.dock{left:auto;width:min(470px,100%);background:#0f0e13f2;border-left:1px solid #4a4555}.dock .page{width:min(430px,90vw)}.dock textarea{max-width:90%}
 </style></head><body>
-<main><div id="view"><canvas id="c" width="640" height="480"></canvas><div id="bar">Autoplay <button data-s="0">Off</button><button data-s="1">Normal</button><button data-s="2">Faster</button><button data-s="3">Fastest</button> <button id="eq"></button> <button id="rb">✦ Rebirth</button> <button id="jr">Journal</button> <button id="stat">Stats</button> <button id="cfg">Save &amp; settings</button></div></div><aside><div id="hud"></div><canvas id="mm" width="160" height="120"></canvas><div id="log"></div>
+<main><div id="view"><canvas id="c" width="640" height="480"></canvas><div id="bar">Autoplay <button data-s="0">Off</button><button data-s="1">Normal</button><button data-s="2">Faster</button><button data-s="3">Fastest</button> <button id="eq"></button> <button id="rb">✦ Rebirth</button> <button id="shop">🛒 Shop</button> <button id="jr">Journal</button> <button id="stat">Stats</button> <button id="cfg">Save &amp; settings</button></div></div><aside><div id="hud"></div><canvas id="mm" width="160" height="120"></canvas><div id="log"></div>
 <small>WASD/Arrows move &amp; attack · Space wait<br>E stairs/search · F shoot · Q potion<br>X stance · R fireball · T frost nova · U ultimate<br>After rebirth: Shift+move dash, G warp<br>1 2 3 unlockable abilities<br>I inventory · C stats · M map · Esc pause</small></aside></main><div id="modal" role="dialog"></div>
 <script>
 'use strict';
@@ -100,27 +103,29 @@ const SLOT=t=>['sword','dagger','axe'].includes(t)?'weapon':['bow','crossbow','c
 let G=null,ui=null,fx=[],seenNow=new Set(),showMap=true,actx,shake=0,fade=0,wind=0,flashT=0,bannerText='',bannerColor='';
 function banner(t,c){bannerText=t;bannerColor=c;wind=1.4}
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},store=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const BUILD=document.querySelector('script').textContent.length;
+{const m=load('dc-meta',null);if(m&&m.build!==BUILD)try{store('dc-pre',{at:Date.now(),meta:localStorage.getItem('dc-meta'),run:localStorage.getItem('dc-run')})}catch(e){}}
 const raw=load('dc-meta',{}),num=v=>Number.isFinite(v)?v:0;
-const meta={runs:num(raw.runs),deaths:num(raw.deaths),wins:num(raw.wins),kills:num(raw.kills),best:num(raw.best),ach:Array.isArray(raw.ach)?raw.ach:[],scores:Array.isArray(raw.scores)?raw.scores.filter(Number.isFinite):[],sound:raw.sound!==false,equip:raw.equip===true,endless:num(raw.endless),endlessAuto:num(raw.endlessAuto),rebirth:num(raw.rebirth),rbFloor:num(raw.rbFloor),shake:raw.shake!==false,j:raw.j&&typeof raw.j==='object'?raw.j:{},souls:num(raw.souls),autoRb:raw.autoRb===true,tree:Object.fromEntries(Object.entries(raw.tree||{}).filter(([k,v])=>Number.isFinite(v))),life:Object.fromEntries(Object.entries(raw.life||{}).filter(([k,v])=>Number.isFinite(v)))};
+const meta={...raw,build:BUILD,runs:num(raw.runs),deaths:num(raw.deaths),wins:num(raw.wins),kills:num(raw.kills),best:num(raw.best),ach:Array.isArray(raw.ach)?raw.ach:[],scores:Array.isArray(raw.scores)?raw.scores.filter(Number.isFinite):[],sound:raw.sound!==false,equip:raw.equip===true,endless:num(raw.endless),endlessAuto:num(raw.endlessAuto),rebirth:num(raw.rebirth),rbFloor:num(raw.rbFloor),shake:raw.shake!==false,j:raw.j&&typeof raw.j==='object'?raw.j:{},souls:num(raw.souls),autoRb:raw.autoRb===true,tree:Object.fromEntries(Object.entries(raw.tree||{}).filter(([k,v])=>Number.isFinite(v))),life:Object.fromEntries(Object.entries(raw.life||{}).filter(([k,v])=>Number.isFinite(v)))};
 function sfx(f,d=.09,type='triangle',at=0){if(!meta.sound)return;try{actx=actx||new AudioContext();actx.resume();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const tune=a=>a.forEach((f,i)=>sfx(f,.3,'sine',i*.11));
 function log(t,c='#c6c0b4'){G.log.unshift([t,c]);G.log.length=Math.min(G.log.length,10)}
 function award(a){if(G?.assisted)return;if(!meta.ach.includes(a)){meta.ach.push(a);log('Achievement: '+a,'#c9a862');store('dc-meta',meta)}}
 const sets=()=>{const c={};for(const i of Object.values(G.p.eq))if(i.set)c[i.set]=(c[i.set]||0)+1;return Object.keys(c).filter(s=>c[s]>=3)};
 const stat0=k=>(G.bless===k?1.5:1)*(sets().some(s=>SETS[s]===k)?1.3:1)*(k==='atk'&&G.p.avatar>0?2:1)*((k==='hp'?0:G.p[k])+Object.values(G.p.eq).reduce((s,i)=>s+(i.s[k]||0),0));
-const stat=k=>Math.round(stat0(k)*(k==='atk'||k==='def'?1+.2*(G.rb||0):1))+(k==='crit'?3*perk('crit'):0)+bonus(k);
-const TIERS=[['Ember','#ff9a50'],['Frostborn','#80d0ff'],['Stormforged','#f0e060'],['Voidwalker','#b878ff'],['Celestial','#fff0c0'],['Eternal','#ff6090']],rtier=n=>TIERS[Math.min(n,6)-1],need=()=>Math.min(100,20+meta.rebirth*10);
+const stat=k=>Math.round(stat0(k)*(k==='atk'||k==='def'?rbMult(G.rb||0):1))+(k==='crit'?3*perk('crit'):0)+bonus(k);
+const TIERS=[['Ember','#ff9a50'],['Frostborn','#80d0ff'],['Stormforged','#f0e060'],['Voidwalker','#b878ff'],['Celestial','#fff0c0'],['Eternal','#ff6090']],rtier=n=>title(n),need=()=>Math.min(100,20+meta.rebirth*10);
 const GIFT=['Rebirth Blade and Phoenix Mantle (revives you once per floor)','All three advanced abilities from floor 1','Mythic relic ring','Mythic relic amulet','Mythic relic shield','Even greater power'];
 function relic(t,n,pw){const r=n>=3?5:4,s={};for(const k in BASE[t][1])s[k]=Math.round(BASE[t][1][k]*(2+n*.6));return{t,r,s,pw,set:'Ember',n:rtier(n)[0]+' Relic '+BASE[t][0]}}
-const NODES={dmg:['Damage','+10% damage per level',100,2],xp:['Experience','+20% XP per level',10,2],gold:['Greed','+25% gold per level',10,1],drop:['Fortune','more and better drops',10,3],crit:['Precision','+3% critical chance',10,2],start:['Mastery','one more advanced ability from floor 1',3,8],ai:['Autoplay mind','1: safer potions, quicker warps · 2: forges with gold · 3: buys tree upgrades at rebirth',3,6],reaver:['Soulreaver','exclusive starting weapon (next life)',1,15]};
-const perk=k=>meta.tree[k]||0,price=k=>Math.round(NODES[k][3]*3*Math.pow(perk(k)+1,2)*(1+meta.rebirth*.15));
+const NODES={dmg:['Damage','+10% damage per level',100,2],xp:['Experience','+20% XP per level',10,2],gold:['Greed','+25% gold per level',10,1],drop:['Fortune','more and better drops',10,3],crit:['Precision','+3% critical chance',10,2],start:['Mastery','one more advanced ability from floor 1',3,8],ai:['Autoplay mind','each level warps sooner · 1: safer potions · 3: buys soul upgrades at rebirth',3,6],reaver:['Soulreaver','exclusive starting weapon (next life)',1,15]};
+const perk=k=>meta.tree[k]||0,price=k=>Math.round(NODES[k][3]*(perk(k)+1)*(1+perk(k)*.08));
 function buy(k){if(!NODES[k]||perk(k)>=NODES[k][2]||meta.souls<price(k))return;meta.souls-=price(k);meta.tree[k]=perk(k)+1;store('dc-meta',meta)}
 function autoBuy(){for(;;){const k=Object.keys(NODES).filter(k=>perk(k)<NODES[k][2]&&price(k)<=meta.souls).sort((a,b)=>price(a)-price(b))[0];if(!k)return;buy(k)}}
 function showTree(){show(`<h2>Rebirth tree</h2><p>Souls: ${meta.souls}</p><button data-n="autobuy">Auto buy: ${meta.j.p2.autoBuy?'on':'off'}</button><div class="page"><table>${Object.entries(NODES).map(([k,[n,d,max]])=>`<tr><td><b>${n}</b> ${perk(k)}/${max}<br><small>${d}</small></td><td><button data-a="buy" data-k="${k}" ${perk(k)>=max||meta.souls<price(k)?'disabled':''}>${perk(k)>=max?'Max':price(k)+' souls'}</button></td></tr>`).join('')}</table></div><button data-a="rebirth">Back</button>`,'tree')}
 const forgeCost=()=>Math.round(60*Math.pow((G.forged||0)+1,1.5));
-function forge(){const c=forgeCost(),p=G.p;if((G.gold||0)<c)return false;G.gold-=c;G.forged=(G.forged||0)+1;p.atk+=2;p.def+=1;p.mhp+=8;p.hp+=8;ring(p,'#e8c060',55,0);log('Gear forged: +2 ATK, +1 DEF, +8 HP.','#e8c060');sfx(990,.2,'square');return true}
+function forge(){const c=forgeCost(),p=G.p;if(meta.j.gold<c)return false;meta.j.gold-=c;G.forged=(G.forged||0)+1;p.atk+=2;p.def+=1;p.mhp+=8;p.hp+=8;ring(p,'#e8c060',55,0);log('Gear forged: +2 ATK, +1 DEF, +8 HP.','#e8c060');sfx(990,.2,'square');return true}
 function showRebirth(){const n=meta.rebirth+1,ok=meta.rbFloor>=need(),out=G&&!G.over?'close':'menu';
-  show(`<h2>Rebirth</h2><p>Current tier: ${meta.rebirth?meta.rebirth+' · '+rtier(meta.rebirth)[0]:'none'}</p><h2 style="color:${rtier(n)[1]}">Next: ${n} · ${rtier(n)[0]}</h2><p>+20% attack and defense, +40 max HP, +50% XP (per tier)<br>Faster walking · Shift+move to dash · G warps to the next floor<br><b>Reward:</b> ${GIFT[Math.min(n,6)-1]}</p><p>Deepest floor this life: ${meta.rbFloor} / ${need()}</p><p>Resets level, gear, gold and floor. Keeps stats, achievements, souls and the tree.</p><p>Souls: ${meta.souls} · next rebirth pays at least ${Math.floor(meta.rbFloor/5)+meta.rebirth*2+2}</p><button data-a="tree">Rebirth tree</button><button data-a="autorb">Auto rebirth: ${meta.autoRb?'on':'off'}</button><br>${ok?'<button data-a="reborn">Be reborn</button>':''}<button data-a="${out}">Back</button>`,'rebirth')}
+  show(`<h2>Rebirth</h2><p>Current tier: ${meta.rebirth?meta.rebirth+' · '+rtier(meta.rebirth)[0]:'none'}</p><h2 style="color:${rtier(n)[1]}">Next: ${n} · ${rtier(n)[0]}</h2><p>+20% attack and defense, +40 max HP, +50% XP (per tier)<br>Faster walking · Shift+move to dash · G warps to the next floor<br><b>Reward:</b> ${GIFT[Math.min(n,6)-1]}</p><p>Deepest floor this life: ${meta.rbFloor} / ${need()}</p><p>Resets level, gear, gold and floor. Keeps stats, achievements, souls and the tree.</p><p>Souls: ${meta.souls} · next rebirth pays at least ${Math.floor(meta.rbFloor/5)+meta.rebirth*2+2}</p><button data-s="tab" data-v="soul">🛒 Soul shop</button><button data-a="autorb">Auto rebirth: ${meta.autoRb?'on':'off'}</button><br>${ok?'<button data-a="reborn">Be reborn</button>':''}<button data-a="${out}">Back</button>`,'rebirth')}
 function reborn(){if(meta.rbFloor<need())return;const got=Math.floor(meta.rbFloor/5)+meta.rebirth*2+2+Math.floor(Math.sqrt((G||saved())?.gold||0)/20);meta.souls+=got;if(perk('ai')>=3)autoBuy();meta.rebirth++;meta.rbFloor=0;store('dc-meta',meta);newGame();const[t,c]=rtier(G.rb);log(`+${got} rebirth souls.`,'#f8dc80');banner('REBORN · '+t.toUpperCase(),c);flashT=1;shake=18;for(let i=0;i<7;i++)ring(G.p,c,50+i*35,900+i*130);tune([262,330,392,523,659,784,1047])}
 function loot(bonus=0,force){
   if(!force&&Math.random()<.28)return{t:'potion'};if(!force&&Math.random()<.15)return{t:'arrows'};
@@ -156,14 +161,14 @@ function generate(){
   else if(roll<.30&&G.floor>5){for(const m of G.mobs){m.hp=m.max=Math.round(m.max*1.35);G.items.push({x:m.x,y:m.y,it:loot(20)})}log('This floor is cursed: stronger foes, richer spoils.','#d85878');banner('CURSED FLOOR','#d85878')}
   if(G.floor%5===0){G.mobs=G.mobs.filter(m=>m.x!==last.cx||m.y!==last.cy);const b=spawn(G.floor===FINAL?'eater':G.floor>100?pick([...BOSSES,'eater']):BOSSES[(G.floor/5-1)%10],last.cx,last.cy);if(G.floor>50){b.el=pick(['Blazing','Frozen']);b.hp=b.max=Math.round(b.max*1.5)}G.mobs.push(b);log(FOES[b.k][0]+' guards the stairs!','#cc6248');tune([110,104,98])}
 }
-function newGame(){auto=0;marks();recent.length=0;
+function newGame(){recent.length=0;
   G={floor:1,kills:0,pend:0,log:[],p:{x:0,y:0,hp:40,mhp:40,atk:4,def:1,crit:5,eva:5,leech:0,lvl:1,xp:0,pot:2,arrows:10,inv:[],eq:{weapon:{t:'sword',r:0,n:'Rusty Sword',s:{atk:2}}}}};
   G.rb=meta.rebirth;if(G.rb){const p=G.p,n=G.rb;p.mhp+=40*n;p.hp=p.mhp;p.atk+=4*n;p.def+=2*n;p.pot+=n;p.eq.weapon=relic('sword',n,'storm');p.eq.armor=relic('armor',n,'phoenix');if(n>=3)p.eq.ring=relic('ring',n,'haste');if(n>=4)p.eq.amulet=relic('amulet',n,'vampire');if(n>=5)p.eq.shield=relic('shield',n,'inferno');p.hp=p.mhp+stat('hp')}
   if(perk('reaver')){G.p.eq.weapon={t:'sword',r:5,s:{atk:12+6*G.rb,crit:12,leech:2},pw:'storm',n:'Soulreaver'}}
   meta.runs++;store('dc-meta',meta);log('You descend into the depths. Slay the World Eater on floor 100.');generate();close_();save();
 }
-const save=()=>{if(G&&!G.rush&&!G.tower)store('dc-run',G)};
-function saved(){const s=load('dc-run',null);return s&&Array.isArray(s.map)&&s.map.length===W*H&&Array.isArray(s.seen)&&Array.isArray(s.mobs)&&Array.isArray(s.items)&&Array.isArray(s.log)&&s.p&&s.p.hp>0&&s.p.eq&&Array.isArray(s.p.inv)&&s.mobs.every(m=>FOES[m.k])?s:null}
+let saving=0;const save=()=>{if(!saving)saving=setTimeout(()=>{saving=0;saveNow()},1500)},saveNow=()=>{if(G&&!G.over&&!G.rush&&!G.tower&&!G.wave)store('dc-run',G)};
+function saved(){const s=load('dc-run',null);if(s&&s.p){s.items||=[];s.log||=[];s.marks||=[];s.p.inv||=[];s.p.eq||={};if(!Array.isArray(s.seen))s.seen=Array(W*H).fill(0)}return s&&Array.isArray(s.map)&&s.map.length===W*H&&Array.isArray(s.seen)&&Array.isArray(s.mobs)&&Array.isArray(s.items)&&Array.isArray(s.log)&&s.p&&s.p.hp>0&&s.p.eq&&Array.isArray(s.p.inv)&&(s.mobs=s.mobs.filter(m=>FOES[m.k]))?s:null}
 function burst(x,y,c,n=10){for(let i=0;i<n;i++)fx.push({x:x*T+16,y:y*T+16,u:(Math.random()-.5)*4,v:(Math.random()-.7)*4,l:1,c,g:1,wait:lag})}
 const float=(x,y,t,c)=>fx.push({x:x*T+16,y:y*T+6,u:0,v:-.6,l:1,c,t,wait:lag});
 function hit(m,dmg){
@@ -181,7 +186,7 @@ function hit(m,dmg){
 function kill(m){
   if(!G.mobs.includes(m))return;
   if(m.k==='skeleton'&&!m.rose&&Math.random()<.35){m.rose=1;m.hp=m.max>>1;log('The skeleton reassembles!','#c9c3b0');return}
-  G.mobs.splice(G.mobs.indexOf(m),1);G.p.charge=Math.min(100,(G.p.charge||0)+8);if(Object.values(G.p.eq).some(i=>i.pw==='vampire'))G.p.hp=Math.min(G.p.mhp+stat('hp'),G.p.hp+Math.ceil((G.p.mhp+stat('hp'))*.04));ghosts.push({img:sprite(FOES[m.k][6],FOES[m.k][5]),x:m.rx??m.x*T,y:m.ry??m.y*T,s:m.boss?1.45:1,t:0,wait:lag});ring(m,FOES[m.k][5]);if(m.k==='imp'||m.el==='Blazing')cast(m,'nova');if(m.el)G.items.push({x:m.x,y:m.y,it:loot(20)});if(m.boss)for(let i=1;i<7;i++)ring({x:m.x+Math.random()*3-1.5,y:m.y+Math.random()*3-1.5},'#f0c060',60,lag+i*120);G.kills++;meta.kills++;{const g=Math.round((3+G.floor)*(1+.25*perk('gold'))*(m.boss?15:m.el?4:1));G.gold=(G.gold||0)+g;life('gold',g);float(m.x,m.y-.5,'+'+g+'g','#e8c060')}award('First Blood');log(FOES[m.k][0]+' dies.');G.p.xp+=Math.round((FOES[m.k][4]+G.floor)*(1+.5*(G.rb||0)+.2*perk('xp')));burst(m.x,m.y,FOES[m.k][5],18);
+  G.mobs.splice(G.mobs.indexOf(m),1);G.p.charge=Math.min(100,(G.p.charge||0)+8);if(Object.values(G.p.eq).some(i=>i.pw==='vampire'))G.p.hp=Math.min(G.p.mhp+stat('hp'),G.p.hp+Math.ceil((G.p.mhp+stat('hp'))*.04));ghosts.push({img:sprite(FOES[m.k][6],FOES[m.k][5]),x:m.rx??m.x*T,y:m.ry??m.y*T,s:m.boss?1.45:1,t:0,wait:lag});ring(m,FOES[m.k][5]);if(m.k==='imp'||m.el==='Blazing')cast(m,'nova');if(m.el)G.items.push({x:m.x,y:m.y,it:loot(20)});if(m.boss)for(let i=1;i<7;i++)ring({x:m.x+Math.random()*3-1.5,y:m.y+Math.random()*3-1.5},'#f0c060',60,lag+i*120);G.kills++;meta.kills++;{const g=Math.round((3+G.floor)*(1+.25*perk('gold'))*(m.boss?15:m.el?4:1));G.gold=(G.gold||0)+g;life('gold',g);float(m.x,m.y-.5,'+'+g+'g','#e8c060')}award('First Blood');log(FOES[m.k][0]+' dies.');G.p.xp+=Math.round((FOES[m.k][4]+G.floor)*(1+.5*(G.rb||0)+.2*perk('xp')+.03*(meta.j.p2.shop?.xp||0)));burst(m.x,m.y,FOES[m.k][5],18);
   if(m.k==='slime'&&!m.small)for(const[dx,dy]of D.slice(0,2)){const x=m.x+dx,y=m.y+dy;if(!solid(at(x,y))&&!mob(x,y)&&(x!==G.p.x||y!==G.p.y))G.mobs.push({...spawn('slime',x,y),hp:6,small:1})}
   if(m.boss){award('Boss Slayer');G.items.push({x:m.x,y:m.y,it:loot(30)});if(G.floor===FINAL&&!G.endless)return victory()}else if(Math.random()<.22+.02*perk('drop'))G.items.push({x:m.x,y:m.y,it:loot()});
 }
@@ -213,7 +218,7 @@ function act(kind,dx,dy){
     else if(!open_(x,y)){if(!at(x,y))return;p.x=x;p.y=y;arrive()}}
   else if(kind==='shoot'){if(!volley())return}
   else if(kind==='dash'){if(!G.rb)return msg('Dash unlocks at your first rebirth.');let n=0;while(n<2+Math.min(G.rb,3)&&!solid(at(p.x+dx,p.y+dy))&&!mob(p.x+dx,p.y+dy)){ghosts.push({img:sprite('183c3c187ebd2466',rtier(G.rb)[1]),x:p.x*T,y:p.y*T,s:1,t:.35,wait:0});p.x+=dx;p.y+=dy;arrive();n++}if(!n)return;sfx(600,.12,'sine')}
-  else if(kind==='warp'){const s=G.map.indexOf(2);if(!G.rb)return msg('Warp unlocks at your first rebirth.');if(G.mobs.some(m=>m.boss))return msg('The boss blocks your warp.');if(!warpReady())return msg('Warp is still recharging.');G.warpFloor=G.floor;ring(p,rtier(G.rb)[1],80,0);p.x=s%W;p.y=s/W|0;return act('use')}
+  else if(kind==='warp'){const s=G.map.indexOf(2);if(s<0)return msg('No stairs to warp to.');if(!G.rb)return msg('Warp unlocks at your first rebirth.');if(G.mobs.some(m=>m.boss))return msg('The boss blocks your warp.');if(!warpReady())return msg('Warp is still recharging.');G.warpFloor=G.floor;ring(p,rtier(G.rb)[1],80,0);p.x=s%W;p.y=s/W|0;return act('use')}
   else if(kind==='ult'){if((p.charge||0)<100)return msg(`Cataclysm ${p.charge|0}% charged.`);if(!cataclysm())return msg('No target in sight.');lag=0}
   else if(SPELLS[kind]){p.cd=p.cd||{};if(!has(kind))return msg(`Unlocks on floor ${SPELLS[kind].floor+1}.`);if(p.cd[kind]>0)return msg(`Ready in ${p.cd[kind]} turns.`);if(!ult(kind))return msg('No target in sight.');p.cd[kind]=SPELLS[kind].cd;lag=0}
   else if(kind==='fire'||kind==='frost'){p.cd=p.cd||{};if(p.cd[kind]>0)return msg(`Spell ready in ${p.cd[kind]} turns.`);const seen=G.mobs.filter(m=>seenNow.has(m.y*W+m.x)).sort((a,b)=>dist(a)-dist(b));
@@ -269,7 +274,7 @@ function enemies(){
     else if(m.k!=='brute'||m.t%2){step(m);if((m.k==='rogue'||m.k==='knight')&&dist(m)>1)step(m)}
   }
   if(p.hp<=0&&G.phx!==G.floor&&Object.values(p.eq).some(i=>i.pw==='phoenix')){G.phx=G.floor;p.hp=Math.round((p.mhp+stat('hp'))*.5);banner('PHOENIX!','#ff9a50');for(let i=0;i<4;i++)ring(p,'#ff9a50',60+i*30,i*90)}
-  if(p.hp<=0){if(auto&&!G.rush&&!G.tower&&(!G.endless||G.winds-->0)){p.hp=p.mhp+stat('hp');G.revives=(G.revives||0)+1;life('winds');log('Second wind!','#c9a862');banner('SECOND WIND!','#f8dc80');shake=16;for(let i=0;i<4;i++)ring(p,'#f0d080',50+i*35,i*80);for(let i=0;i<50;i++)spark(p.x*T+16,p.y*T+16,'#f8dc80',(Math.random()-.5)*9,(Math.random()-.5)*9,1)}else{p.hp=0;finish(false)}}
+  if(p.hp<=0){if(auto&&!G.rush&&!G.tower&&!G.wave&&(!G.endless||G.winds-->0)){p.hp=p.mhp+stat('hp');G.revives=(G.revives||0)+1;life('winds');log('Second wind!','#c9a862');banner('SECOND WIND!','#f8dc80');shake=16;for(let i=0;i<4;i++)ring(p,'#f0d080',50+i*35,i*80);for(let i=0;i<50;i++)spark(p.x*T+16,p.y*T+16,'#f8dc80',(Math.random()-.5)*9,(Math.random()-.5)*9,1)}else{p.hp=0;finish(false)}}
 }
 function end(){
   if(G.over)return hud();const p=G.p;if(meta.equip||auto)equipBest();
@@ -282,8 +287,8 @@ function levelUp(){tune([523,659,880]);const o=[...UPS.keys()].sort(()=>Math.ran
 function show(html,name){ui=name;const m=$('modal');m.innerHTML=html;m.style.display='grid';m.querySelector('button')?.focus()}
 function close_(){ui=null;$('modal').style.display='none';hud()}
 const back='<button data-a="close">Close</button>';
-function menu(){show(`<h1>DEPTHS OF EMBER</h1><p>One hundred floors. One life.</p>${saved()?'<button data-a="cont">Continue</button>':''}<button data-a="new">New Game</button><button data-a="rebirth">✦ Rebirth</button><button data-a="stats">Stats</button><button data-j="open">Journal</button><button data-a="settings">Settings</button><small>Move into foes to attack. E descends and searches walls for secrets.</small>`,'menu')}
-function inventory(){const p=G.p;show(`<h2>Equipment</h2>${['weapon','ranged','armor','shield','ring','amulet'].map(s=>{const i=p.eq[s];return`<p>${s}: ${i?`<span style="color:${RC[i.r]}">${i.n}</span> (${desc(i)})`:'empty'}</p>`}).join('')}<h2>Pack ${p.inv.length}/12</h2>${p.inv.map((i,n)=>`<p><span style="color:${RC[i.r]}">${i.n}</span> ${desc(i)} <button data-a="equip" data-i="${n}">Equip</button><button data-a="drop" data-i="${n}">Discard</button></p>`).join('')||'<p>Empty</p>'}<button data-a="forge">Forge gear: ${forgeCost()} gold (you have ${G.gold||0})</button><button data-a="drink">Drink potion (${p.pot})</button>${back}`,'inv')}
+function menu(){show(`<h1>DEPTHS OF EMBER</h1><p>One hundred floors. One life.</p>${saved()?'<button data-a="cont">Continue</button>':''}<button data-a="new">New Game</button><button data-a="rebirth">✦ Rebirth</button><button data-a="stats">Stats</button><button data-s="tab" data-v="gold">🛒 Shop</button><button data-j="open">Journal</button><button data-a="settings">Settings</button><small>Move into foes to attack. E descends and searches walls for secrets.</small>`,'menu')}
+function inventory(){const p=G.p;show(`<h2>Equipment</h2>${['weapon','ranged','armor','shield','ring','amulet'].map(s=>{const i=p.eq[s];return`<p>${s}: ${i?`<span style="color:${RC[i.r]}">${i.n}</span> (${desc(i)})`:'empty'}</p>`}).join('')}<h2>Pack ${p.inv.length}/12</h2>${p.inv.map((i,n)=>`<p><span style="color:${RC[i.r]}">${i.n}</span> ${desc(i)} <button data-a="equip" data-i="${n}">Equip</button><button data-a="drop" data-i="${n}">Discard</button></p>`).join('')||'<p>Empty</p>'}<button data-a="drink">Drink potion (${p.pot})</button>${back}`,'inv')}
 const character=()=>show(`<h2>Character</h2><p>Level ${G.p.lvl} · XP ${G.p.xp}/${G.p.lvl*22}</p><p>HP ${G.p.hp}/${G.p.mhp+stat('hp')}</p>${['atk','def','crit','eva','leech'].map(k=>`<p>${k}: ${stat(k)}</p>`).join('')}<p>Kills: ${G.kills}</p>${back}`,'char');
 const pause=()=>show('<h2>Paused</h2><button data-a="close">Resume</button><button data-a="settings">Settings</button><button data-a="menu">Save and quit</button>','pause');
 $('modal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
@@ -306,7 +311,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(),mv={w:[0,-1],arrowup:[0,-1],s:[0,1],arrowdown:[0,1],a:[-1,0],arrowleft:[-1,0],d:[1,0],arrowright:[1,0]}[k];
   if(!G||G.over)return;
   if(ui){if(ui!=='level'&&(k==='escape'||(k==='i'&&ui==='inv')||(k==='c'&&ui==='char')))close_();return}
-  if(mv||k===' ')e.preventDefault();if(auto&&k!=='m')setAuto(0);
+  if(mv||k===' ')e.preventDefault();if(auto&&k!=='escape')return;
   if(k==='g')return act('warp');
   if(mv&&e.shiftKey)return act('dash',...mv);
   if(mv){if(!e.repeat){act('move',...mv);held={k,mv,next:performance.now()+200}}}else if(k===' ')act('wait');else if(k==='e')act('use');else if(k==='f')act('shoot');else if(k==='q')act('potion');
@@ -315,7 +320,7 @@ addEventListener('keydown',e=>{
 const recent=[],st=()=>G.st||(G.st={dmg:0,taken:0,hits:0,crits:0,used:0});
 function hud(){
   if(!G)return;const p=G.p,m=p.mhp+stat('hp'),boss=G.mobs.find(m=>m.boss&&m.awake),bar=(v,max,c,t)=>`<div class="bar"><i style="width:${Math.max(0,v/max*100)}%;background:${c}"></i><span>${t}</span></div>`;
-  $('hud').innerHTML=`<p>Gold ${G.gold||0} · Souls ${meta.souls}</p>${G.rb?`<p style="color:${rtier(G.rb)[1]}">✦ Rebirth ${G.rb} · ${rtier(G.rb)[0]}${warpReady()?' · [G] Warp ready':''}</p>`:''}<h2>${G.floor>100?`Endless ${G.floor}`:`Floor ${G.floor}/${FINAL}`}</h2>${G.floor>100?`<p>Record ${meta.endless||'-'} · Autoplay ${meta.endlessAuto||'-'}${auto?` · Winds ${Math.max(0,G.winds)}`:''}</p>`:''}${bar(p.charge||0,100,'#8a6a2c',(p.charge>=100?'[U] CATACLYSM READY':`Ultimate ${p.charge|0}%`)+(p.combo>1?` · Combo x${p.combo}`:''))}${bar(p.hp,m,'#8c4741',`HP ${p.hp}/${m}`)}${bar(p.xp,p.lvl*22,'#4d6390',`Level ${p.lvl}`)}${boss?bar(boss.hp,boss.max,'#8a6a2c',FOES[boss.k][0]):''}<p>ATK ${stat('atk')} · DEF ${stat('def')} · Potions ${p.pot} · Arrows ${p.arrows}${G.revives?` · Second winds ${G.revives}`:''}</p><p>[R] Fireball: ${p.cd?.fire||'ready'} · [T] Frost: ${p.cd?.frost||'ready'}<br>${Object.entries(SPELLS).map(([k,s])=>`[${s.key}] ${s.n}: ${has(k)?p.cd?.[k]||'ready':'floor '+(s.floor+1)}`).join('<br>')}</p><small>DPS ${recent.reduce((a,r)=>a+r[1],0)/5|0} · Dealt ${st().dmg} · Taken ${st().taken}<br>Crit ${st().hits?st().crits*100/st().hits|0:0}% · Kills ${G.kills} · Abilities ${st().used}<br>Set bonus: ${sets().join(', ')||'none (3 matching)'}</small>`;
+  $('hud').innerHTML=`<p>Souls ${meta.souls}</p>${G.rb?`<p style="color:${rtier(G.rb)[1]}">✦ Rebirth ${G.rb} · ${rtier(G.rb)[0]}${warpReady()?' · [G] Warp ready':''}</p>`:''}<h2>${G.floor>100?`Endless ${G.floor}`:`Floor ${G.floor}/${FINAL}`}</h2>${G.floor>100?`<p>Record ${meta.endless||'-'} · Autoplay ${meta.endlessAuto||'-'}${auto?` · Winds ${Math.max(0,G.winds)}`:''}</p>`:''}${bar(p.charge||0,100,'#8a6a2c',(p.charge>=100?'[U] CATACLYSM READY':`Ultimate ${p.charge|0}%`)+(p.combo>1?` · Combo x${p.combo}`:''))}${bar(p.hp,m,'#8c4741',`HP ${p.hp}/${m}`)}${bar(p.xp,p.lvl*22,'#4d6390',`Level ${p.lvl}`)}${boss?bar(boss.hp,boss.max,'#8a6a2c',FOES[boss.k][0]):''}<p>ATK ${stat('atk')} · DEF ${stat('def')} · Potions ${p.pot} · Arrows ${p.arrows}${G.revives?` · Second winds ${G.revives}`:''}</p><p>[R] Fireball: ${p.cd?.fire||'ready'} · [T] Frost: ${p.cd?.frost||'ready'}<br>${Object.entries(SPELLS).map(([k,s])=>`[${s.key}] ${s.n}: ${has(k)?p.cd?.[k]||'ready':'floor '+(s.floor+1)}`).join('<br>')}</p><small>DPS ${recent.reduce((a,r)=>a+r[1],0)/5|0} · Dealt ${st().dmg} · Taken ${st().taken}<br>Crit ${st().hits?st().crits*100/st().hits|0:0}% · Kills ${G.kills} · Abilities ${st().used}<br>Set bonus: ${sets().join(', ')||'none (3 matching)'}</small>`;
   while(recent[0]&&recent[0][0]<performance.now()-5000)recent.shift();
   $('log').innerHTML=G.log.map(([t,c])=>`<div style="color:${c}">${t}</div>`).join('');
 }
@@ -326,7 +331,7 @@ function sprite(bits,c){
   const paint=(dx,dy,col)=>{for(let r=0;r<8;r++){const b=parseInt(bits.substr(r*2,2),16);for(let i=0;i<8;i++)if(b&128>>i){x.fillStyle=col||c;x.fillRect(2+i*4+dx,2+r*4+dy,4,4);if(!col){x.fillStyle=r<3?'#fff3':r>5?'#0004':'#0000';x.fillRect(2+i*4,2+r*4,4,4)}}}};
   for(const[dx,dy]of[[2,0],[-2,0],[0,2],[0,-2]])paint(dx,dy,'#0b0a0e');paint(0,0);cache.set(key,cv);return cv;
 }
-const glow=(x,y,r,c)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'#0000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)};
+const glows=new Map(),glow=(x,y,r,c)=>{let s=glows.get(c);if(!s){s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,c);q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,64,64);if(glows.size>200)glows.clear();glows.set(c,s)}ctx.drawImage(s,x-r,y-r,r*2,r*2)};
 const box=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
 function tile(x,y,v){
   const px=x*T,py=y*T,h=(x*73+y*151)%17;
@@ -344,9 +349,10 @@ function tile(x,y,v){
 let cam=null,last=0,held=null;
 const threats=()=>G.mobs.filter(m=>seenNow.has(m.y*W+m.x)).length;
 function look(){const p=G.p;seenNow=new Set();for(let y=p.y-8;y<=p.y+8;y++)for(let x=p.x-8;x<=p.x+8;x++)if(x>=0&&y>=0&&x<W&&y<H&&(x-p.x)**2+(y-p.y)**2<=64&&sight(p.x,p.y,x,y)){seenNow.add(y*W+x);G.seen[y*W+x]=1}}
+for(let i=0;i<shade.data.length;i+=4)shade.data.set([12,11,15],i);
 function draw(ms){
   if(auto&&G&&!G.over&&ms>autoNext){autoNext=ms+[0,220,80,0][auto]/(1+.15*(G.rb||0));autoStep()}
-  requestAnimationFrame(draw);const dt=Math.min(50,ms-last);last=ms;box('#0c0b0f',0,0,640,480);if(!G)return;
+  requestAnimationFrame(draw);if(ms-last<15)return;const dt=Math.min(50,ms-last);last=ms;box('#0c0b0f',0,0,640,480);if(!G)return;
   if(held&&ms>held.next){const c=threats();if(ui||G.over||(held.n!=null&&(c>held.n||G.p.hp<held.hp)))held=null;else{held.n=c;held.hp=G.p.hp;held.next=ms+Math.max(60,125-(G.rb||0)*14);act('move',...held.mv)}}
   const p=G.p,k=1-Math.exp(-dt/55),move=e=>{if(e.rx==null){e.rx=e.x*T;e.ry=e.y*T}const dx=e.x*T-e.rx;if(Math.abs(dx)>2)e.face=Math.sign(dx);e.rx+=dx*k;e.ry+=(e.y*T-e.ry)*k;e.ax=(e.ax||0)*(1-k*.7);e.ay=(e.ay||0)*(1-k*.7);e.flash=Math.max(0,(e.flash||0)-dt/160)};
   move(p);G.mobs.forEach(move);
@@ -357,7 +363,7 @@ function draw(ms){
   for(let y=cam[1]/T|0;y<=(cam[1]+480)/T&&y<H;y++)for(let x=cam[0]/T|0;x<=(cam[0]+640)/T&&x<W;x++)if(G.seen[y*W+x]){tile(x,y,G.map[y*W+x]);if(G.map[y*W+x]===0&&!solid(at(x,y+1))&&(x*7+y*3)%5===0)torches.push([x*T+16,y*T+14,x+y*W])}
   for(const[x,y]of torches){box('#6b5030',x-2,y,4,10);const f=Math.sin(ms/90+x)*2;box('#d9783c',x-4,y-7-f,8,8+f);box('#f0c870',x-2,y-4-f/2,4,5)}
   // smooth light: one pixel per tile, scaled up with filtering, fading as you move
-  for(let n=0;n<W*H;n++){const d=Math.hypot(n%W-p.rx/T,(n/W|0)-p.ry/T),to=!G.seen[n]?1:seenNow.has(n)?Math.min(.6,Math.max(0,d-2)/11):.7;L[n]+=(to-L[n])*k*.7;shade.data.set([12,11,15,L[n]*255],n*4)}
+  for(let n=0;n<W*H;n++){const d=Math.hypot(n%W-p.rx/T,(n/W|0)-p.ry/T),to=!G.seen[n]?1:seenNow.has(n)?Math.min(.6,Math.max(0,d-2)/11):.7;L[n]+=(to-L[n])*k*.7;shade.data[n*4+3]=L[n]*255}
   lx.putImageData(shade,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(lc,0,0,W*T,H*T);ctx.imageSmoothingEnabled=false;
   const theme=['','#3c8c64','#3c78c0','#c05030','#8c3cc0','#c8a030','#208898','#b01838','#506478','#c040a8'][((G.floor-1)/10|0)%10];if(theme){ctx.globalCompositeOperation='overlay';box(theme+'99',cam[0]-20,cam[1]-20,680,520);ctx.globalCompositeOperation='source-over'}
   for(const t of G.marks||[]){const q=.5+Math.sin(ms/90)*.5,x=t.x*T,y=t.y*T;box(t.c+(q>.5?'66':'40'),x+2,y+2,28,28);ctx.strokeStyle=t.c;ctx.lineWidth=2;ctx.strokeRect(x+2,y+2,28,28);ctx.beginPath();ctx.arc(x+16,y+16,4+q*10,0,7);ctx.stroke()}
@@ -408,12 +414,12 @@ const lord0=()=>G.mobs.some(m=>m.boss);
 function autoStep(){
   if((ui&&ui!=='victory')||!G||G.over)return;
   if(meta.autoRb&&meta.rbFloor>=need()&&(need()<100||G.endless)){const speed=auto;reborn();setAuto(speed);return}
-  if(ui)return;look();if(perk('ai')>=2)forge();if(G.floor!==floorHere){floorHere=G.floor;turnsHere=0}turnsHere++;
+  if(ui)return;look();if(G.floor!==floorHere){floorHere=G.floor;turnsHere=0}turnsHere++;
   const p=G.p,vis=G.mobs.filter(m=>seenNow.has(idx(m))),adj=G.mobs.filter(m=>dist(m)===1).sort((a,b)=>a.hp-b.hp),boss=vis.find(m=>m.boss);
   if(p.hp<(p.mhp+stat('hp'))*(perk('ai')?.6:.45)&&p.pot)return act('potion');
   if(G.kills!==lastKills){lastKills=G.kills;idle=0}else if(vis.length||adj.length)idle++;
   if(idle>60){const t=adj[0]||prey||vis[0];if(t){idle=0;log('Overcharge!','#f8dc80');ring(t,'#f8dc80',80,0);bolts.push({a:mid(p),b:mid(t),t:0});t.burn=6;hit(t,t.max*3);return hud()}}
-  if(turnsHere>1000){const t=G.mobs.find(m=>m.boss);turnsHere=700;if(t){hit(t,t.max*3);return hud()}const s=G.map.indexOf(2);p.x=s%W;p.y=s/W|0;return act('use')}
+  if(turnsHere>1000){const t=G.mobs.find(m=>m.boss);turnsHere=700;if(t){hit(t,t.max*3);return hud()}const s=G.map.indexOf(2);if(s<0)return;p.x=s%W;p.y=s/W|0;return act('use')}
   if(G.rb&&!vis.length&&turnsHere>60-15*perk('ai')&&!lord0()&&warpReady())return act('warp');
   const ready=k=>!(p.cd?.[k]>0)&&on(k);
   if(on('ult')&&(p.charge||0)>=100&&(vis.length>2||vis.some(m=>m.boss)))return act('ult');
@@ -430,7 +436,7 @@ function autoStep(){
 }
 function marks(){document.querySelectorAll('#bar [data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===auto));$('eq').textContent='Auto equip: '+(meta.equip||auto?'on':'off');$('eq').setAttribute('aria-pressed',!!(meta.equip||auto))}
 function setAuto(n){auto=n;held=null;marks();if(n&&G&&!G.over){G.assisted=1;if(ui==='level')close_();end()}}
-$('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();if(b.id==='jr'){if(!ui)journal()}else if(b.id==='stat'){if(!ui)statsPage()}else if(b.id==='cfg'){if(!ui)settings()}else if(b.id==='rb'){if(!ui)showRebirth()}else if(b.id==='eq'){meta.equip=!meta.equip;store('dc-meta',meta);marks();if(G&&!G.over&&!ui)end()}else setAuto(+b.dataset.s)};
+$('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();if(b.id==='shop'){if(!ui)shop()}else if(b.id==='jr'){if(!ui)journal()}else if(b.id==='stat'){if(!ui)statsPage()}else if(b.id==='cfg'){if(!ui)settings()}else if(b.id==='rb'){if(!ui)showRebirth()}else if(b.id==='eq'){meta.equip=!meta.equip;store('dc-meta',meta);marks();if(G&&!G.over&&!ui)end()}else{meta.auto=+b.dataset.s;store('dc-meta',meta);setAuto(meta.auto)}};
 marks();
 // ---- lifetime stats ----
 let frozen=false,tick=0;
@@ -459,7 +465,7 @@ async function tokenKey(pass,salt){
 }
 const gcm=iv=>({name:'AES-GCM',iv,additionalData:new Uint8Array(MAGIC)});
 async function makeToken(pass){
-  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),data=JSON.stringify({v:1,at:Date.now(),meta,run:G&&!G.over&&!G.rush&&!G.tower?G:saved()}).padEnd(4096);
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),data=JSON.stringify({v:1,at:Date.now(),meta,run:G&&!G.over&&!G.rush&&!G.tower&&!G.wave?G:saved()}).padEnd(4096);
   const sealed=new Uint8Array(await crypto.subtle.encrypt(gcm(iv),await tokenKey(pass,salt),new TextEncoder().encode(data)));
   return Array.from([...MAGIC,...salt,...iv,...sealed],b=>b.toString(2).padStart(8,'0')).join('').replace(/.{64}/g,'$&\n');
 }
@@ -513,7 +519,7 @@ gear=(f=>(e,ms,behind)=>{const c=book.aura;if(c&&behind){glow(0,-14,34+Math.sin(
 // backups with checksums, so damaged data is detected rather than loaded
 const sum=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
 const backups=()=>{const l=load('dc-bak',[]);return Array.isArray(l)?l:[]},intact=b=>b&&typeof b.data==='string'&&sum(b.data)===b.sum;
-function backup(){const data=JSON.stringify({v:2,meta,run:G&&!G.over&&!G.rush&&!G.tower?G:saved()});store('dc-bak',[{at:Date.now(),data,sum:sum(data)},...backups()].slice(0,5))}
+function backup(){const data=JSON.stringify({v:2,meta,run:G&&!G.over&&!G.rush&&!G.tower&&!G.wave?G:saved()});store('dc-bak',[{at:Date.now(),data,sum:sum(data)},...backups()].slice(0,5))}
 function restore(b){if(!intact(b))return;const d=JSON.parse(b.data);frozen=true;G=null;auto=0;store('dc-meta',d.meta);store('dc-run',d.run||null);location.reload()}
 try{JSON.parse(localStorage.getItem('dc-meta'))}catch(e){restore(backups().find(intact))}
 setInterval(()=>{if(!frozen&&G&&!G.over)backup()},180000);
@@ -541,7 +547,7 @@ $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(
 for(const k of['mats','fk','top','look','hid','skills','sets'])book[k]=obj(book[k]);book.fights=Array.isArray(book.fights)?book.fights:[];
 if(!book.turnFix){delete book.rec.bossT;for(const k in book.mon)delete book.mon[k].best;book.turnFix=1}
 const M=book.mats;M.shard=+M.shard||0;M.core=+M.core||0;
-const cur=()=>G&&!G.over&&!G.rush,SKILL=['fire','frost','chain','meteor','avatar','ult'],slotN=()=>book.slot||0,off=()=>book.skills[slotN()]||(book.skills[slotN()]=[]),on=k=>!off().includes(k);
+const cur=()=>G&&!G.over&&!G.rush&&!G.tower&&!G.wave,SKILL=['fire','frost','chain','meteor','avatar','ult'],slotN=()=>book.slot||0,off=()=>book.skills[slotN()]||(book.skills[slotN()]=[]),on=k=>!off().includes(k);
 const FAC={Greenskins:[['goblin','brute','king','hoard'],'shoot'],Undead:[['skeleton','wraith','necro','lord','reaper'],'fire'],Elementals:[['slime','mage','golem','queen','titan','colossus'],'chain'],Outlaws:[['archer','rogue'],'move'],Demons:[['imp','drake','knight','wyrm','demon','herald','emperor','eater'],'frost']},facOf=k=>Object.keys(FAC).find(n=>FAC[n][0].includes(k));
 FOES.hoard=['Treasure Goblin',40,1,1,30,'#ffd860','42c3bd7e3c3c2466',999];
 let src='move';
@@ -559,7 +565,7 @@ finish=(f=>win=>{const b=G.mobs.find(m=>m.boss&&m.d0!=null);if(!win&&b)fight(b,f
 generate=(f=>()=>{f();const p=G.p,free=G.map.map((v,i)=>v===1?i:-1).filter(i=>i>=0);
   if(G.rush){const b=G.mobs.find(m=>m.boss);G.mobs=[b];G.items=[];const c=free.find(i=>{const d=Math.abs(i%W-b.x)+Math.abs((i/W|0)-b.y);return d>2&&d<6})??free[0];p.x=c%W;p.y=c/W|0;p.rx=null}
   else if(G.floor>2&&Math.random()<.04){const c=pick(free);if(!mob(c%W,c/W|0)){G.mobs.push(spawn('hoard',c%W,c/W|0));banner('A TREASURE GOBLIN IS HIDING','#ffd860')}}})(generate);
-function startRush(){if(!cur())return;save();G=JSON.parse(JSON.stringify(G));G.rush=1;G.floor=5;G.p.hp=G.p.mhp+stat('hp');close_();generate();banner('BOSS RUSH','#ff6050')}
+function startRush(){if(!cur())return;saveNow();G=JSON.parse(JSON.stringify(G));G.rush=1;G.floor=5;G.p.hp=G.p.mhp+stat('hp');close_();generate();banner('BOSS RUSH','#ff6050')}
 function endRush(won){const n=won?20:G.floor/5-1;setAuto(0);G=saved();cam=null;G.p.rx=null;L.fill(1);if(won){gain(loot(0,5));save()}store('dc-meta',meta);show(`<h2>Boss Rush ${won?'conquered':'over'}</h2><p>Bosses beaten: ${n}/20</p><button data-a="close">Return to your run</button>`,'rush')}
 // loot filter and loadout locks
 gain=(f=>it=>{if(it.s&&it.r<(book.filter||0)){if(book.sell)G.gold=(G.gold||0)+25*(it.r+1);else M.shard+=2*(it.r+1);return true}return f(it)})(gain);
@@ -638,19 +644,19 @@ hud=(f=>()=>{f();if(G)$('hud').insertAdjacentHTML('beforeend',`<p><b>${BIOMES[bi
 autoStep=(f=>()=>{if(G&&!G.over&&!ui){const r=G.p.hp/(G.p.mhp+stat('hp'));G.stance=r<.4?2:r>.75?1:3}f()})(autoStep);
 // ---- companions, classes, mastery, runes, artifacts, quests, tower, secrets ----
 const P=book.p2=obj(book.p2);for(const k of['pet','use','el','arts','tro','runes'])P[k]=obj(P[k]);P.sock=Array.isArray(P.sock)?P.sock:[];P.quests=Array.isArray(P.quests)?P.quests:[];
-const CLASS={Warrior:['+25% HP, +15% defense',{hp:.25,def:.15}],Ranger:['+50% ranged damage, +10 crit',{crit:10}],Mage:['+30% ability damage',{}],Summoner:['companions and summons +50%',{}]};
+const CLASS={Warrior:['+60% HP, +30% defense, +60% melee',{hp:.6,def:.3}],Ranger:['+120% ranged damage, +20 crit',{crit:20}],Mage:['+80% ability damage',{}],Summoner:['pets and summons +150%',{}]};
 const RUNE={Might:{atk:.06},Ward:{def:.06},Life:{hp:.08},Eye:{crit:3},Wind:{eva:2}};
 const ART={'Sun Idol':{atk:.1},'Moon Mirror':{crit:5},'Iron Heart':{hp:.15},'Old Aegis':{def:.12},'Fox Charm':{eva:4},'War Horn':{atk:.08},'Deep Pearl':{hp:.1},'Star Shard':{atk:.12}};
 const PETS={Wisp:['#90e0ff',()=>true,'free'],Hound:['#d09060',()=>meta.kills>=500,'500 kills'],Drake:['#ff7050',()=>lv('bosses')>=10,'10 bosses'],Golem:['#b0b0a0',()=>meta.rebirth>=1,'1 rebirth']};
 function bonus(k){const q=meta.j.p2;if(!q||!G)return 0;const s={atk:0,def:0,hp:0,crit:0,eva:0},add=(o,n=1)=>{for(const i in o)s[i]+=o[i]*n};
-  add(CLASS[q.cls]?.[1]);for(const a in q.arts)add(ART[a]);for(const r of q.sock)add(RUNE[r],Math.min(5,q.runes[r]||0));s.atk+=.01*Object.keys(q.tro).length;
+  for(const c of q.classes||[])add(CLASS[c]?.[1]||{});for(const k of['atk','def','hp'])s[k]+=.03*(q.shop?.[k]||0);for(const a in q.arts)add(ART[a]);for(const r of q.sock)add(RUNE[r],Math.min(5,q.runes[r]||0));s.atk+=.01*Object.keys(q.tro).length;
   return k==='atk'||k==='def'?Math.round(stat0(k)*s[k]):k==='hp'?Math.round(G.p.mhp*s.hp):s[k]||0}
 const cap=()=>60+10*meta.rebirth,ELEM={fire:'Fire',meteor:'Fire',frost:'Frost',chain:'Storm',move:'Steel',shoot:'Steel'},mastery=e=>Math.min(20,Math.floor(Math.cbrt((P.el[e]||0)/1000))),evo=k=>(P.use[k]||0)>=500?3:(P.use[k]||0)>=100?2:1;
 const week=Math.floor((Date.now()/864e5+3)/7),EVENT=[['Blood Moon','monsters hit 20% harder, bosses pay 3 souls'],['Gold Rush','double gold'],['Rune Festival','triple rune drops'],['Soul Tide','bosses pay 3 souls']][week%4];
-hit=(f=>(m,d)=>{const e=ELEM[src],n=recent.length;let x=1+(e?mastery(e)*.02:0)+(evo(src)-1)*.3;if(P.cls==='Mage'&&!['move','shoot','pet','ally'].includes(src))x+=.3;if(P.cls==='Ranger'&&src==='shoot')x+=.5;if(P.cls==='Summoner'&&['pet','ally'].includes(src))x+=.5;if(G.mod==='Glass')x*=1.5;
+hit=(f=>(m,d)=>{const e=ELEM[src],n=recent.length;let x=1+(e?mastery(e)*.02:0)+(evo(src)-1)*.3;if(cls('Mage')&&!['move','shoot','pet','ally'].includes(src))x+=.8;if(cls('Ranger')&&src==='shoot')x+=1.2;if(cls('Warrior')&&src==='move')x+=.6;if(G.mod==='Glass')x*=1.5;
   f(m,Math.round(d*x));if(e&&recent.length>n)P.el[e]=(P.el[e]||0)+recent[n][1]})(hit);
 hurt=(f=>(m,pw,how)=>f(m,Math.round(pw*(G.mod==='Glass'?1.5:1)),how))(hurt);
-const petLv=()=>P.pet[P.on]||0,petName=(n,l=P.pet[n]||0)=>(l>=10?'Elder ':l>=5?'Greater ':'')+n;
+const petLv=()=>P.pet[P.on]||0,petName=(n,l=P.pet[n]||0)=>(l>=200?'Eternal ':l>=150?'Divine ':l>=100?'Godly ':l>=75?'Astral ':l>=50?'Mythic ':l>=25?'Ancient ':l>=10?'Elder ':l>=5?'Greater ':'')+n;
 function allies(){const p=G.p,seen=G.mobs.filter(m=>seenNow.has(m.y*W+m.x)).sort((a,b)=>dist(a)-dist(b));if(!seen.length)return;const was=src,strike=(m,mul,c)=>{if(!G.mobs.includes(m))return;bolts.push({a:mid(p),b:mid(m),t:180,c});hit(m,Math.ceil(stat('atk')*mul))};
   if(PETS[P.on]){src='pet';const l=petLv();strike(seen[0],.12+.03*l+(l>=10?.2:l>=5?.1:0),PETS[P.on][0])}if(p.summon>0){src='ally';seen.slice(0,3).forEach(m=>strike(m,.35,'#c0a0ff'))}src=was}
 act=(f=>(k,...a)=>{const g=G,turn=st().turns;f(k,...a);if(g!==G||G.over||st().turns===turn)return;if(['fire','frost','chain','meteor'].includes(k))P.use[k]=(P.use[k]||0)+1;allies();if(G.p.summon>0)G.p.summon--;
@@ -658,8 +664,8 @@ act=(f=>(k,...a)=>{const g=G,turn=st().turns;f(k,...a);if(g!==G||G.over||st().tu
 function summon(){if(!G||G.over||ui)return;const p=G.p;p.cd=p.cd||{};if(p.cd.summon>0)return msg(`Spirits return in ${p.cd.summon} turns.`);p.cd.summon=25;p.summon=8;ring(p,'#c0a0ff',80,0);sfx(500,.4,'sine');log('Three spirits answer your call.','#c0a0ff');hud()}
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='z')summon()});
 autoStep=(f=>()=>{if(G&&!G.over&&!ui&&!(G.p.cd?.summon>0)&&G.mobs.some(m=>seenNow.has(m.y*W+m.x)))summon();f()})(autoStep);
-gear=(f=>(e,ms,behind)=>{f(e,ms,behind);if(behind)return;if(PETS[P.on]){const l=petLv(),s=l>=10?1:l>=5?.8:.6;ctx.drawImage(sprite('0042667edb7e3c24',PETS[P.on][0]),-34,-26+Math.sin(ms/240)*4,36*s,36*s)}
-  if(G.p.summon>0)for(let i=0;i<3;i++){const a=ms/350+i*2.09;glow(Math.cos(a)*30,-18+Math.sin(a)*12,11,'#c0a0ffdd')}})(gear);
+gear=(f=>(e,ms,behind)=>{f(e,ms,behind);if(behind)return;if(0){const l=petLv(),s=l>=10?1:l>=5?.8:.6;ctx.drawImage(sprite('0042667edb7e3c24',PETS[P.on][0]),-34,-26+Math.sin(ms/240)*4,36*s,36*s)}
+  if(G.p.summon>0)for(let i=0;i<3;i++){const a=petClock/350+i*2.09;glow(Math.cos(a)*30,-18+Math.sin(a)*12,11,'#c0a0ffdd')}})(gear);
 const FIND=['Colossal','Volatile','Twin'];ELITE.Mutant='#b0ff40';
 FOES.hollow=['The Hollow King',190,13,5,900,'#60f0c0','a5ffdb7eff7e66c3',999];FOES.maiden=['The Mirror Maiden',170,15,4,900,'#f0c0ff','18bddbff7e5a99c3',999];PAT.hollow='all';PAT.maiden='cross';
 generate=(f=>()=>{f();if(G.rush)return;const p=G.p,free=()=>{const s=G.map.map((v,i)=>v===1&&!mob(i%W,i/W|0)&&Math.abs(i%W-p.x)+Math.abs((i/W|0)-p.y)>4?i:-1).filter(i=>i>=0),i=pick(s);return[i%W,i/W|0]},chests=n=>{for(let i=0;i<n;i++)set(...free(),5)};
@@ -681,7 +687,7 @@ kill=(f=>m=>{const had=G.mobs.includes(m),gold=G.gold||0;f(m);if(!had||G.mobs.in
   if(m.boss){P.tro[m.k]=(P.tro[m.k]||0)+1;if(Math.random()<.2||G.hidden===G.floor)addArt();if(EVENT[1].includes('3 souls'))meta.souls+=3;if(G.hidden===G.floor){gain(loot(0,5));meta.souls+=10+(G.floor/5|0)}}
   const w=G.p.eq.weapon;if(w){w.kills=(w.kills||0)+1;const s=[100,500,1500].indexOf(w.kills);if(s>=0){for(const k in w.s)w.s[k]=Math.ceil(w.s[k]*1.25);w.n=['Awakened','Ascendant','Mythborn'][s]+' '+w.n.replace(/^(Awakened|Ascendant) /,'');banner('WEAPON EVOLVED',RC[w.r])}}})(kill);
 // challenge tower runs on a copy of your character, like Boss Rush
-function startTower(){if(!cur())return;save();G=JSON.parse(JSON.stringify(G));G.tower=1;G.floor=8;G.hidden=0;G.p.hp=G.p.mhp+stat('hp');close_();generate();banner('CHALLENGE TOWER','#80e0ff')}
+function startTower(){if(!cur())return;saveNow();G=JSON.parse(JSON.stringify(G));G.tower=1;G.floor=8;G.hidden=0;G.p.hp=G.p.mhp+stat('hp');close_();generate();banner('CHALLENGE TOWER','#80e0ff')}
 finish=(f=>win=>{if(!G.tower)return f(win);const n=G.tower-1;setAuto(0);G=saved();cam=null;G.p.rx=null;L.fill(1);show(`<h2>Tower run over</h2><p>Floors cleared: ${n}</p><button data-a="close">Return to your run</button>`,'tower')})(finish);
 newGame=(f=>(...a)=>{f(...a);G.ng=P.ngp||0;generate();save()})(newGame);
 const QUEST=[['Defeat','enemies',()=>meta.kills,120],['Defeat','bosses',()=>lv('bosses'),3],['Climb','floors',()=>lv('floors'),12],['Land','critical hits',()=>lv('crits'),80],['Use','abilities',()=>lv('spells'),60],['Find','items',found,12]];
@@ -691,8 +697,7 @@ const today=new Date().toDateString();if(P.day!==today){P.streak=P.day===new Dat
 setInterval(()=>{if(frozen)return;quests();if(P.autoBuy)autoBuy();if(G&&!G.over){const p=G.p;if(p.lvl>=cap()&&p.xp>=p.lvl*22){p.xp=0;meta.souls++}}},1000);
 const nb=(n,v,text,off)=>`<button data-n="${n}" data-v="${v}" ${off?'disabled':''}>${text}</button>`,list=o=>Object.entries(o).map(([k,v])=>`${k} ×${v}`).join(', ')||'none yet';
 Object.assign(TABS,{hero:'Hero',world:'World'});
-PAGES.hero=()=>`<h2>Class</h2>${table(Object.entries(CLASS).map(([n,[d]])=>[`${n}<br><small>${d}</small>`,nb('cls',n,P.cls===n?'Chosen':'Choose')]))}<p>Level cap ${cap()} (+10 per rebirth; extra XP becomes souls)</p>
-<h2>Companions</h2>${table(Object.entries(PETS).map(([n,[c,ok,need]])=>{const l=P.pet[n]||0,cost=5*(l+1);return[`<span style="color:${c}">${petName(n)}</span> ${l}/15<br><small>${ok()?'evolves at 5 and 10':need}</small>`,ok()?nb('on',n,P.on===n?'Following':'Call')+nb('train',n,l>=15?'Max':cost+' souls',l>=15||meta.souls<cost):'locked']}))}
+PAGES.hero=()=>`<h2>Class</h2>${table(Object.entries(CLASS).map(([n,[d]])=>[`${n}<br><small>${d}</small>`,nb('cls',n,cls(n)?'✓ Active':'Choose')]))}<p>Level cap ${cap()} (+10 per rebirth; extra XP becomes souls)</p>
 <p><small>Press Z to summon three spirits.</small></p><h2>Runes (3 sockets)</h2>${Object.keys(RUNE).map(r=>nb('sock',r,`${P.sock.includes(r)?'◆':'◇'} ${r} ${P.runes[r]||0}`,!P.runes[r])).join('')}
 <h2>Mastery and evolution</h2>${table(['Fire','Frost','Storm','Steel'].map(e=>[e,`level ${mastery(e)}/20 · +${mastery(e)*2}%`]).concat(['fire','frost','chain','meteor'].map(k=>[k,`form ${'I'.repeat(evo(k))} · ${P.use[k]||0} casts`])))}
 <h2>Artifacts ${Object.keys(P.arts).length}/8</h2><p>${Object.keys(ART).map(a=>P.arts[a]?a:'???').join(' · ')}</p><h2>Boss trophies (+1% attack each)</h2><p>${Object.entries(P.tro).map(([k,v])=>`${FOES[k]?.[0]} ×${v}`).join(', ')||'none yet'}</p>
@@ -701,5 +706,147 @@ PAGES.world=()=>`<p>Daily gift: day ${P.streak} streak, +${P.gift} souls</p><h2>
 <h2>Challenge Tower</h2><p>Clear each floor. No second winds. Best: ${P.best||0}</p>${nb('tower','','Enter the tower',!cur())}<h2>New Game++</h2><p>Tougher monsters, more gold, from your next run.</p>${[0,1,2,3].map(n=>nb('ng',n,(P.ngp||0)===n?`★ +${n}`:'+'+n,n>0&&!meta.wins&&!book.runs.some(r=>r.res==='Cleared'))).join('')}<p><small>Unlocks after clearing floor 100.</small></p>`;
 const NACT={cls:v=>P.cls=v,on:v=>P.on=v,train:v=>{const l=P.pet[v]||0,c=5*(l+1);if(l<15&&meta.souls>=c){meta.souls-=c;P.pet[v]=l+1}},sock:v=>{const i=P.sock.indexOf(v);i<0?P.sock.length<3&&P.sock.push(v):P.sock.splice(i,1)},look:v=>book.skin=v,ng:v=>P.ngp=+v,autobuy:()=>{P.autoBuy=!P.autoBuy;if(P.autoBuy)autoBuy()},tower:()=>startTower()};
 $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;const{n,v}=b.dataset,y=$('modal').querySelector('.page')?.scrollTop,was=ui;NACT[n](v);store('dc-meta',meta);if(n==='tower')return;hud();was==='tree'?showTree():journal(n==='ng'?'world':'hero');const pg=$('modal').querySelector('.page');if(pg&&was!=='tree')pg.scrollTop=y});
+// ---- safety net: nobody may stand in a wall or out of reach ----
+function unstick(){if(!G||G.over)return;const p=G.p,open=(x,y)=>x>0&&y>0&&x<W-1&&y<H-1&&!solid(at(x,y));
+  if(!open(p.x,p.y)){const i=G.map.findIndex((v,i)=>v===1&&open(i%W,i/W|0));p.x=i%W;p.y=i/W|0;p.rx=null;cam=null}
+  const r=new Set([p.y*W+p.x]),q=[...r];for(let h=0;h<q.length;h++)for(const[a,b]of D){const x=q[h]%W+a,y=(q[h]/W|0)+b,n=y*W+x;if(open(x,y)&&!r.has(n)){r.add(n);q.push(n)}}
+  const free=()=>{const l=q.filter(i=>G.map[i]===1&&!mob(i%W,i/W|0));return pick(l.filter(i=>Math.abs(i%W-p.x)+Math.abs((i/W|0)-p.y)>3))??pick(l)};
+  for(const m of G.mobs)if(!r.has(m.y*W+m.x)){const i=free();if(i!=null){m.x=i%W;m.y=i/W|0;m.rx=null;m.awake=1}}
+  if(!G.tower&&!G.wave&&!G.rush){const s=G.map.indexOf(2);if(!r.has(s)){const i=free();if(i!=null)G.map[i]=2}}}
+// ---- rebirth ranks ----
+const RANKS=[[1,'Ember'],[2,'Frostborn'],[3,'Stormforged'],[4,'Voidwalker'],[5,'Celestial'],[6,'Bloodsworn'],[7,'Starforged'],[8,'Dreadlord'],[9,'Archon'],[10,'Eternal'],[25,'Mythwalker'],[50,'Sunbreaker'],[100,'Godslayer'],[200,'Worldshaper'],[500,'Timeweaver'],[1000,'Cosmarch'],[2000,'Voidsovereign'],[3000,'Primordial'],[4000,'Omniscient'],[5000,'The Infinite']];
+const rank=n=>RANKS.reduce((a,r,i)=>n>=r[0]?i:a,0),rbMult=n=>n?1+.4*Math.min(n,25)+Math.sqrt(Math.max(0,n-25)):1;
+const hex=(h,l)=>'#'+[0,8,4].map(n=>{const k=(n+h/30)%12,c=l-.9*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(c*255).toString(16).padStart(2,'0')}).join('');
+function title(n){const i=rank(n);return[RANKS[i][1]+(n>5000?` +${n-5000}`:''),hex((20+i*67)%360,.62+i%3*.08)]}
+const soulsFor=n=>Math.ceil(2*Math.exp(Math.min(n,700)/60)),slots=()=>[0,2,5,10].filter(n=>meta.rebirth>=n).length,classSlots=()=>[0,5,25,100].filter(n=>meta.rebirth>=n).length;
+// ---- classes, roaming pets, permanent gold ----
+P.classes=Array.isArray(P.classes)?P.classes:P.cls?[P.cls]:[];P.team=Array.isArray(P.team)?P.team:P.on?[P.on]:[];P.shop=obj(P.shop);book.gold=+book.gold||0;
+const cls=n=>P.classes.includes(n),SHOP={atk:'Attack',def:'Defense',hp:'Health',xp:'Experience'},shopCost=k=>Math.round(400*Math.pow(1.18,P.shop[k]||0));
+const bank=()=>{if(G?.gold){book.gold+=G.gold;G.gold=0}};
+NACT.cls=v=>{const i=P.classes.indexOf(v);if(i>=0)P.classes.splice(i,1);else{P.classes.push(v);while(P.classes.length>classSlots())P.classes.shift()}if(G)G.p.hp=G.p.mhp+stat('hp')};
+NACT.on=v=>{const i=P.team.indexOf(v);if(i>=0)P.team.splice(i,1);else{P.team.push(v);while(P.team.length>slots())P.team.shift()}};
+NACT.gold=k=>{const c=shopCost(k);if(book.gold>=c){book.gold-=c;P.shop[k]=(P.shop[k]||0)+1}};
+const roam={};
+allies=()=>{const p=G.p,seen=G.mobs.filter(m=>seenNow.has(m.y*W+m.x)).sort((a,b)=>dist(a)-dist(b));if(!seen.length)return;const was=src,strike=(from,m,mul,c)=>{if(!G.mobs.includes(m))return;bolts.push({a:from,b:mid(m),t:150,c});hit(m,Math.ceil(stat('atk')*mul*(cls('Summoner')?2.5:1)))};
+  src='pet';P.team.slice(0,slots()).forEach((n,i)=>{const l=P.pet[n]||0,o=roam[n];if(PETS[n])strike(o?[o.x,o.y]:mid(p),seen[i%seen.length],.15+.04*Math.min(l,15)+.012*Math.max(0,l-15),PETS[n][0])});if(p.summon>0){src='ally';seen.slice(0,3).forEach(m=>strike(mid(p),m,.35,'#c0a0ff'))}src=was};
+drawEffects=(f=>dt=>{f(dt);const p=G.p;[].forEach(n=>{if(!PETS[n])return;const o=roam[n]||(roam[n]={x:p.rx,y:p.ry,tx:0,ty:0,w:0});o.w-=dt;if(o.w<0){o.w=700+Math.random()*900;const a=Math.random()*6.283,d=50+Math.random()*60;o.tx=Math.cos(a)*d;o.ty=Math.sin(a)*d}
+  if(Math.hypot(o.x-p.rx,o.y-p.ry)>260){o.x=p.rx;o.y=p.ry}o.x+=(p.rx+16+o.tx-o.x)*dt/420;o.y+=(p.ry+16+o.ty-o.y)*dt/420;const s=24+Math.min(24,(P.pet[n]||0)*.25);glow(o.x,o.y,s,PETS[n][0]+'55');ctx.drawImage(sprite('0042667edb7e3c24',PETS[n][0]),o.x-s/2,o.y-s/2+Math.sin(performance.now()/200+s)*3,s,s)})})(drawEffects);
+gear=(f=>(e,ms,behind)=>{const n=G.rb||0;if(behind&&n){const i=rank(n),c=title(n)[1];for(let k=0;k<Math.min(5,i/4|0);k++){ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.setLineDash([3+k*2,6]);ctx.lineDashOffset=(k%2?1:-1)*ms/40;ctx.beginPath();ctx.arc(0,-16,34+k*7,0,7);ctx.stroke();ctx.setLineDash([])}if(Math.random()<i*.02)spark(e.rx+16+Math.random()*60-30,e.ry+30,c,0,-1-Math.random()*2,1)}f(e,ms,behind);
+  if(!behind)P.classes.forEach((c,i)=>{ctx.font='bold 12px monospace';ctx.fillStyle={Warrior:'#ff8060',Ranger:'#80e080',Mage:'#80b0ff',Summoner:'#d0a0ff'}[c];ctx.textAlign='center';ctx.fillText({Warrior:'⚔',Ranger:'➹',Mage:'✦',Summoner:'☽'}[c],-14+i*10,-42)})})(gear);
+act=(f=>(...a)=>{f(...a);bank();unstick()})(act);
+generate=(f=>()=>{f();const hard=G.rush?1.6+(P.wins||0)*.3:G.tower?1.5+G.tower*.04:1;for(const m of G.mobs){m.hp=m.max=Math.round(m.max*hard);m.atk=Math.round(m.atk*(1+(hard-1)*.6))}unstick()})(generate);
+// ---- endless waves ----
+function spawnFoe(boss){const p=G.p,edge=G.map.map((v,i)=>v===1&&Math.abs(i%W-p.x)+Math.abs((i/W|0)-p.y)>9&&!mob(i%W,i/W|0)?i:-1).filter(i=>i>=0),i=pick(edge);if(i===undefined||G.mobs.length>40)return;
+  const m=spawn(boss?pick(BOSSES):pick(Object.keys(FOES).filter(k=>FOES[k][7]<=G.floor)),i%W,i/W|0),h=Math.exp(Math.min(G.wave,600)/28);m.hp=m.max=Math.round(m.max*h*(boss?1:.8));m.atk=Math.round(m.atk*(1+(h-1)*.5));m.awake=1;m.boss=!!boss;G.mobs.push(m);ring(m,FOES[m.k][5],50,0)}
+function nextWave(){G.floor=Math.min(99,G.wave*2+1);for(let i=0;i<Math.min(30,4+G.wave);i++)spawnFoe();if(G.wave%10===0)spawnFoe(true);banner('WAVE '+G.wave,'#ff8060')}
+function startWave(){if(!cur())return;saveNow();G=JSON.parse(JSON.stringify(G));Object.assign(G,{wave:1,mobs:[],items:[],marks:[],hidden:0,mod:null,seen:Array(W*H).fill(0)});G.map=Array.from({length:W*H},(_,i)=>{const x=i%W,y=i/W|0;return x>1&&y>1&&x<W-2&&y<H-2&&!(x%7===3&&y%6===3)?1:0});Object.assign(G.p,{x:20,y:15,rx:null,hp:G.p.mhp+stat('hp')});cam=null;close_();nextWave();hud()}
+act=(f=>(...a)=>{const g=G,turn=st().turns;f(...a);if(g!==G||!G.wave||G.over||st().turns===turn)return;for(const m of G.mobs)m.awake=1;if(st().turns%5===0)spawnFoe();
+  if(!G.mobs.length){const s=soulsFor(G.wave);meta.souls+=s;P.wave=Math.max(P.wave||0,G.wave);log(`Wave ${G.wave} cleared: +${s} souls.`,'#f8dc80');G.p.hp=Math.min(G.p.mhp+stat('hp'),G.p.hp+Math.round((G.p.mhp+stat('hp'))*.35));G.wave++;nextWave()}hud()})(act);
+finish=(f=>win=>{if(!G.wave)return f(win);const n=G.wave-1;setAuto(0);G=saved();cam=null;G.p.rx=null;L.fill(1);store('dc-meta',meta);show(`<h2>Overrun at wave ${n+1}</h2><p>Waves cleared: ${n} · Best: ${P.wave||0}</p><button data-a="close">Return to campaign</button>`,'waveend')})(finish);
+// endless floors pay souls that ramp up the deeper you go
+milestone=(f=>()=>{f();const e=G.floor-100;if(e>0&&!G.tower)meta.souls+=soulsFor(e)})(milestone);
+// ---- game modes, always visible, with auto repeat ----
+let mode='campaign',speed=0,wait=0,armed=0;
+function enter(k){if(G&&(G.rush||G.tower||G.wave))G=saved();if(!G)G=saved();close_();if(!G||G.over)newGame();cam=null;G.p.rx=null;L.fill(1);mode=k;({campaign:()=>hud(),waves:startWave,rush:startRush,tower:startTower})[k]()}
+const modes=document.createElement('div');modes.id='modes';$('view').append(modes);
+let painted;const put=v=>{if(v!==painted){painted=v;modes.innerHTML=v}},paint=()=>put([['campaign','▶ Campaign'],['waves','∞ Endless Waves'],['rush','☠ Boss Rush'],['tower','♜ Tower']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${mode===k}">${n}</button>`).join('')+`<button data-m="repeat" aria-pressed="${!!P.repeat}">⟳ Auto repeat ${P.repeat?'on':'off'}</button><button data-m="reset">${Date.now()-armed<4000?'Click again to reset':'↺ Reset run'}</button><br><small>Best wave ${P.wave||0} · Boss Rush ${book.rush||0}/20 · Tower ${P.best||0}</small>`);paint();
+modes.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();const k=b.dataset.m;
+  if(k==='repeat'){P.repeat=!P.repeat;store('dc-meta',meta)}else if(k==='reset'){if(Date.now()-armed>=4000){armed=Date.now();paint();return}armed=0;const s=auto;close_();mode='campaign';newGame();setAuto(s)}else{const s=auto;enter(k);setAuto(s)}paint()};
+setInterval(()=>{if(frozen)return;bank();if(auto)speed=auto;unstick();if(!G?.rush&&!G?.tower&&!G?.wave&&mode!=='campaign'&&!['rush','tower','waveend'].includes(ui))mode='campaign';
+  if(P.repeat&&['rush','tower','waveend','end'].includes(ui)){if(++wait>=4){wait=0;const s=speed;if(ui==='end'){close_();newGame()}else enter(mode);setAuto(s)}}else wait=0;paint()},1000);
+// ---- autoplay must never freeze ----
+let lastT=-1,same=0;
+autoStep=(f=>()=>{if(!G||G.over||ui&&ui!=='victory')return f();const t=st().turns;f();if(ui)return;if(G&&st().turns===t){if(++same>5){same=0;const d=D.filter(([a,b])=>!solid(at(G.p.x+a,G.p.y+b)));act('move',...pick(d.length?d:D))}}else same=0})(autoStep);
+reborn=(f=>()=>{const before=meta.rebirth,extra=Math.max(0,Math.floor((meta.rbFloor-need())/10))+Math.floor(before*.05);const ok=meta.rbFloor>=need();f();if(ok&&extra){meta.rebirth+=extra;newGame();store('dc-meta',meta);banner(`+${extra+1} REBIRTHS · ${title(meta.rebirth)[0].toUpperCase()}`,title(meta.rebirth)[1])}})(reborn);
+hud=(f=>()=>{f();if(!G)return;$('hud').insertAdjacentHTML('afterbegin',`<p>${G.wave?`<b>WAVE ${G.wave}</b> · ${G.mobs.length} foes<br>`:''}Gold ${Math.floor(book.gold).toLocaleString()}${G.rb?` · <span style="color:${title(G.rb)[1]}">power ×${rbMult(G.rb).toFixed(1)}</span>`:''}<br><small>Class: ${P.classes.join(' + ')||'none (Journal → Hero)'}</small></p>`)})(hud);
+{const h=PAGES.hero;PAGES.hero=()=>`<p>Rebirth ${meta.rebirth}: ${classSlots()} class slot(s), ${slots()} pet slot(s).<br><small>Classes unlock at rebirth 5, 25, 100. Pets at 2, 5, 10 (call and train them in the Shop).</small></p>${h()}`}
+// ---- one shop for everything that costs something ----
+const SHOPTABS={gold:'Gold',soul:'Souls',pets:'Pets',forge:'Forge'},asShop=s=>s.replace(/data-[jn]="(\w+)"/g,'data-s="$1"');
+const petRows=()=>table(Object.entries(PETS).map(([n,[c,ok,need]])=>{const l=P.pet[n]||0,cost=petCost(l);return[`<span style="color:${c}">${petName(n)}</span> ${l}/200<br><small>${ok()?(l>=200?'fully grown':`${P.petXp[n]||0}/${petNeed(l)} to next level`):need}</small>`,ok()?nb('on',n,P.team.includes(n)?'✓ Roaming':'Call')+nb('train',n,l>=200?'Max':cost+' souls',l>=200||meta.souls<cost)+nb('train10',n,'+10',l>=200||meta.souls<cost):'locked']}));
+const SHOPPAGE={
+  gold:()=>`<button data-s="goldauto">Auto buy: ${P.goldAuto?'on':'off'}</button><h2>Permanent</h2>${table(Object.entries(SHOP).map(([k,n])=>[`${n} +${(P.shop[k]||0)*3}%`,nb('gold',k,shopCost(k).toLocaleString()+' gold',book.gold<shopCost(k))]))}<h2>This life only</h2>${cur()?`<p><button data-s="reforge" ${book.gold<forgeCost()?'disabled':''}>Forge gear (+2 ATK, +1 DEF, +8 HP): ${forgeCost().toLocaleString()} gold</button></p>`:'<p>Start a campaign run first.</p>'}`,
+  soul:()=>`<button data-s="autobuy">Auto buy: ${P.autoBuy?'on':'off'}</button>${table(Object.entries(NODES).map(([k,[n,d,max]])=>[`<b>${n}</b> ${perk(k)}/${max}<br><small>${d}</small>`,`<button data-s="soul" data-v="${k}" ${perk(k)>=max||meta.souls<price(k)?'disabled':''}>${perk(k)>=max?'Max':price(k)+' souls'}</button>`]))}`,
+  pets:()=>`<p>${slots()} pet slot(s). More at rebirth 2, 5 and 10.</p>${petRows()}`,
+  forge:()=>asShop(PAGES.forge())};
+function shop(tab='gold'){show(`<h2>🛒 Shop</h2><p>Gold ${Math.floor(book.gold).toLocaleString()} · Souls ${meta.souls.toLocaleString()} · Shards ${M.shard} · Cores ${M.core}</p><div>${Object.entries(SHOPTABS).map(([k,n])=>`<button data-s="tab" data-v="${k}">${k===tab?`<b>${n}</b>`:n}</button>`).join('')}</div><div class="page" data-tab="${tab}">${asShop(SHOPPAGE[tab]())}</div><button data-a="${out()}">Close</button>`,'shop')}
+$('modal').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;const{s,v}=b.dataset;if(s==='tab')return shop(v);
+  const page=$('modal').querySelector('.page'),tab=page.dataset.tab,y=page.scrollTop;
+  if(s==='soul')buy(v);else if(s==='reforge')forge();else(ACT[s]||NACT[s])(v);
+  store('dc-meta',meta);save();hud();shop(tab);$('modal').querySelector('.page').scrollTop=y});
+delete TABS.forge;
+// ---- keeping progress safe across updates ----
+try{navigator.storage?.persist?.()}catch(e){}
+{const f=PAGES.files;PAGES.files=()=>f()+(load('dc-pre',null)?`<h2>Before the last update</h2><p>Saved automatically on ${new Date(load('dc-pre',{}).at).toLocaleString()}.</p><button data-p="1">Restore it</button>`:'')}
+$('modal').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.textContent==='Restore it'){b.textContent='Replace current progress?';return}
+  const s=load('dc-pre',null);if(!s?.meta)return;frozen=true;G=null;auto=0;try{localStorage.setItem('dc-meta',s.meta);s.run?localStorage.setItem('dc-run',s.run):localStorage.removeItem('dc-run')}catch(x){}location.reload()});
+// ---- autoplay is a saved choice: only the Off button turns it off ----
+meta.auto=[0,1,2,3].includes(meta.auto)?meta.auto:1;marks();
+sfx=(f=>(...a)=>{if(!document.hidden)f(...a)})(sfx);
+let tickAt=performance.now(),owed=0,parked=0;
+function pump(){const now=performance.now(),dt=now-tickAt;tickAt=now;if(frozen)return;
+  if(G&&!G.over&&ui!=='menu'&&auto!==meta.auto)setAuto(meta.auto);
+  // result screens don't leave autoplay waiting (Auto repeat handles its own restarts)
+  if(meta.auto&&!P.repeat&&['rush','tower','waveend','end','victory'].includes(ui)){parked+=dt;if(parked>6000){parked=0;const dead=ui==='end';close_();if(dead)newGame()}}else parked=0;
+  // hidden tabs stop drawing, so play the missed steps here
+  if(!document.hidden||!auto||!G||G.over){owed=0;return}
+  owed=Math.min(owed+dt,8000);const each=[0,220,80,16][auto];
+  const stop=now+40;while(performance.now()<stop&&owed>=each&&G&&!G.over&&(!ui||ui==='victory'||FREE.has(ui))){owed-=each;autoStep()}
+  pr=[];fx=[];rings=[];ghosts=[];slashes=[];bolts=[];fade=0;wind=0;flashT=0}
+try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),200)']))).onmessage=pump}catch(e){setInterval(pump,200)}
+// pick up where you left off after a reload
+setTimeout(()=>{if(meta.auto&&ui==='menu'&&saved()){G=saved();cam=null;G.p.rx=null;L.fill(1);close_();setAuto(meta.auto)}},0);
+// ---- pets grow to level 100 by fighting; souls are only a shortcut ----
+P.petXp=obj(P.petXp);
+const petCost=l=>5+2*Math.min(l,100),petNeed=l=>8+2*Math.min(l,100);
+kill=(f=>m=>{const had=G.mobs.includes(m);f(m);if(!had||G.mobs.includes(m))return;
+  for(const n of P.team.slice(0,slots())){let l=P.pet[n]||0;if(l>=200)continue;let x=(P.petXp[n]||0)+(m.boss?10:m.el?3:1);
+    while(l<200&&x>=petNeed(l)){x-=petNeed(l);l++;if([5,10,25,50,75,100,150,200].includes(l))banner(petName(n,l).toUpperCase()+' EVOLVED',PETS[n][0])}P.pet[n]=l;P.petXp[n]=l>=200?0:x}})(kill);
+NACT.train=v=>{const l=P.pet[v]||0;if(l<200&&meta.souls>=petCost(l)){meta.souls-=petCost(l);P.pet[v]=l+1}};
+NACT.train10=v=>{for(let i=0;i<10;i++)NACT.train(v)};
+// ---- menus dock beside the game and autoplay carries on ----
+const FREE=new Set(['shop','journal','stats','tree','rebirth','settings','vault','inv','char','records','snd']);
+show=(f=>(html,name)=>{f(html,name);$('modal').className=FREE.has(name)?'dock':''})(show);
+autoStep=(f=>()=>{if(!FREE.has(ui))return f();const keep=ui;ui=null;f();if(ui===null&&$('modal').style.display!=='none')ui=keep})(autoStep);
+setInterval(()=>{if(frozen)return;
+  if(ui==='shop'){const t=$('modal').querySelector('h2+p');if(t)t.textContent=`Gold ${Math.floor(book.gold).toLocaleString()} · Souls ${meta.souls.toLocaleString()} · Shards ${M.shard} · Cores ${M.core}`}
+  if(P.goldAuto)autoGold()
+  if(ui==='shop'&&!$('modal').matches(':hover')){const pg=$('modal').querySelector('.page'),y=pg.scrollTop;shop(pg.dataset.tab);$('modal').querySelector('.page').scrollTop=y}},1500);
+function autoGold(){for(let i=0;i<50;i++){const k=Object.keys(SHOP).sort((a,b)=>shopCost(a)-shopCost(b))[0];if(book.gold<shopCost(k))break;NACT.gold(k)}}
+NACT.goldauto=()=>{P.goldAuto=!P.goldAuto;if(P.goldAuto)autoGold()};
+// ---- pets: faster with level, hunting the whole map from 50, trails that grow ----
+let petClock=0;const tempo=()=>[1,1,1.8,3][auto]||1;
+const hunter=n=>(P.pet[n]||0)>=50,at2=m=>[m.x*T+16,m.y*T+16],near=o=>G.mobs.slice().sort((a,b)=>Math.hypot(a.x*T+16-o.x,a.y*T+16-o.y)-Math.hypot(b.x*T+16-o.x,b.y*T+16-o.y))[0];
+allies=()=>{const p=G.p,seen=G.mobs.filter(m=>seenNow.has(m.y*W+m.x)).sort((a,b)=>dist(a)-dist(b)),was=src,strike=(from,m,mul,c)=>{if(!m||!G.mobs.includes(m))return;bolts.push({a:from,b:mid(m),t:150,c});hit(m,Math.ceil(stat('atk')*mul*(cls('Summoner')?2.5:1)))};
+  src='pet';P.team.slice(0,slots()).forEach((n,i)=>{if(!PETS[n])return;const l=P.pet[n]||0,o=roam[n];let t=seen[i%(seen.length||1)],from=o&&o.x!=null?[o.x,o.y]:mid(p);
+    if(hunter(n)){const c=o&&near(o);if(c&&Math.hypot(c.x*T+16-o.x,c.y*T+16-o.y)<110)t=c;else if(document.hidden&&!t)t=pick(G.mobs)}
+    strike(from,t,.15+.04*Math.min(l,15)+.012*Math.max(0,l-15),PETS[n][0])});
+  if(p.summon>0){src='ally';seen.slice(0,3).forEach(m=>strike(mid(p),m,.35,'#c0a0ff'))}src=was};
+const dot=(x,y,r,c,a)=>{ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1},heroTrail=[];
+drawEffects=(f=>dt=>{const p=G.p,now=(petClock+=dt*tempo());
+  // hero trail lengthens and brightens with level
+  heroTrail.unshift([p.rx+16,p.ry+22]);heroTrail.length=Math.min(heroTrail.length,4+Math.min(22,p.lvl/3|0));const hc=title(Math.max(1,G.rb||1+(p.lvl/10|0)))[1];
+  if(p.lvl>=5)heroTrail.forEach(([x,y],i)=>i>1&&Math.hypot(x-p.rx-16,y-p.ry-22)>6&&dot(x,y,9*(1-i/heroTrail.length),hc,.35*(1-i/heroTrail.length)));
+  P.team.slice(0,slots()).forEach((n,k)=>{if(!PETS[n])return;const l=P.pet[n]||0,c=PETS[n][0],o=roam[n]||(roam[n]={});if(o.x==null||!o.tr){Object.assign(o,{x:p.rx,y:p.ry,tx:p.rx,ty:p.ry,w:0,tr:[]})}
+    o.w-=dt*tempo();const far=Math.hypot(o.tx-o.x,o.ty-o.y)<14;
+    if(o.w<0||far){o.w=hunter(n)?2600:700+Math.random()*900;
+      if(hunter(n)){const m=G.mobs.length&&Math.random()<.8?pick(G.mobs):null;if(m)[o.tx,o.ty]=at2(m);else{const i=pick(G.map.map((v,i)=>v===1?i:-1).filter(i=>i>=0));o.tx=(i%W)*T+16;o.ty=(i/W|0)*T+16}}
+      else{const a=Math.random()*6.283,d=45+Math.random()*(50+l);o.tx=p.rx+16+Math.cos(a)*d;o.ty=p.ry+16+Math.sin(a)*d}}
+    if(!hunter(n)&&Math.hypot(o.x-p.rx,o.y-p.ry)>220){o.tx=p.rx+16;o.ty=p.ry+16}
+    const d=Math.hypot(o.tx-o.x,o.ty-o.y)||1,step=Math.min(d,(.07+l*.0024)*dt*tempo());o.x+=(o.tx-o.x)/d*step;o.y+=(o.ty-o.y)/d*step;
+    o.tr.unshift([o.x,o.y]);o.tr.length=Math.min(o.tr.length,5+Math.min(45,l/4|0));
+    const s=24+Math.min(30,l*.2),len=o.tr.length,rainbow=i=>`hsl(${(now/6+i*14)%360},95%,68%)`;
+    ctx.globalCompositeOperation='lighter';o.tr.forEach(([x,y],i)=>{if(i)dot(x,y,s*.3*(1-i/len),l>=100?rainbow(i):c,.45*(1-i/len))});
+    glow(o.x,o.y,s*(l>=25?1.3:1),c+'66');ctx.globalCompositeOperation='source-over';
+    if(l>=25&&Math.random()<.15+l/600)spark(o.x+Math.random()*16-8,o.y+Math.random()*16-8,l>=100?pick(['#fff','#ffd860','#ff70d0','#70f0ff']):c,(Math.random()-.5),(Math.random()-.5)-.4,.8);
+    if(l>=50)for(let i=0;i<Math.min(6,2+(l-50)/30|0);i++){const a=now/260+i*6.283/Math.min(6,2+(l-50)/30|0);dot(o.x+Math.cos(a)*s*.75,o.y+Math.sin(a)*s*.45,3,l>=100?rainbow(i*4):'#fff',.9)}
+    if(l>=75&&Math.random()<.04)bolts.push({a:[o.x,o.y],b:[o.x+Math.random()*80-40,o.y+Math.random()*80-40],t:190,c});
+    if(l>=100){ctx.strokeStyle=rainbow(k*5);ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.lineDashOffset=now/30;ctx.beginPath();ctx.arc(o.x,o.y,s*.85,0,7);ctx.stroke();ctx.setLineDash([])}
+    if(l>=150){ctx.fillStyle=c+'33';for(let i=0;i<8;i++){const a=now/900+i*.785;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.arc(o.x,o.y,s*1.7,a,a+.18);ctx.fill()}}
+    ctx.drawImage(sprite('0042667edb7e3c24',c),o.x-s/2,o.y-s/2+Math.sin(now/200+k)*3,s,s)});
+  f(dt)})(drawEffects);
+// ---- smoothness: redraw the side panel at most 8x a second and keep effect lists short ----
+{const draw_=hud;let due=0;hud=()=>{if(due)return;due=setTimeout(()=>{due=0;draw_()},125)}}
+act=(f=>(...a)=>{f(...a);for(const l of[bolts,slashes,ghosts,rings,pr])if(l.length>60)l.splice(0,l.length-60);if(recent.length>150)recent.splice(0,recent.length-150);if(G?.items.length>60)G.items.splice(0,G.items.length-60)})(act);
+for(const t of['pagehide','visibilitychange'])addEventListener(t,()=>{if(!frozen){saveNow();if(t==='pagehide')store('dc-meta',meta)}});
 menu();requestAnimationFrame(draw);
 </script></body></html>
